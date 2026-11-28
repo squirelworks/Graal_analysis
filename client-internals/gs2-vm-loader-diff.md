@@ -84,7 +84,7 @@ The label covers two different images. The Mac VM row is the 2006-09-19 build th
 
 ### Linux 4.20r6
 
-The publication of this ELF says the editor matched a sanitized handoff and did not re-open the executable. Treat the rows as partial even where the note tags them **[bin]**.
+The original publication of this ELF matched a sanitized handoff without the editor re-opening the executable. A [later selected fresh read](linux-420r6-reader-fusion.md#fresh-selected-fusion-and-dispatch-corroboration-2026-11-29) corroborates the in-place fusion pass and opcode 11's distinct executor route for the same identity; it does not re-establish every row or execute those paths. Other dimensions retain their partial/open limits, and the separately dated numeric-text and wait-consumer studies keep their own evidence. **[bin]**
 
 | Dimension | Grade | What this build does |
 | --- | --- | --- |

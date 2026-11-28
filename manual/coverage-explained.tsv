@@ -5897,3 +5897,4 @@ client-internals/early-windows-callback-variants.md	EARLY-IMPORT-HELPERS-2026112
 client-internals/early-windows-callback-variants.md	EARLY-REVISION-RESOURCE-METHOD-20261129	Owner-held evidence identifier for selected static resource/method receipts; not a native type or protocol field.
 client-internals/first-graal-movement-2026-11-09.md	FIRST-GRID-TRANSITION-20261129	Owner-held evidence identifier for a selected static movement/grid-transition path; not a native state or wire field.
 protocol/udp-p2p.md	LINUX403-CONFIG-UDP-GATE-20261129	Owner-held evidence identifier for a selected static configuration/socket gate; not a configuration key or packet field.
+client-internals/linux-420r6-reader-fusion.md	LINUX420-FUSION-DISPATCH-20261129	Owner-held evidence identifier for selected fresh static fusion/dispatch receipts; not a VM tag or source-language feature.
