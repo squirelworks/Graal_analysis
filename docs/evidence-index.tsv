@@ -195,3 +195,4 @@ EARLY-REVISION-RESOURCE-METHOD-20261129	windows	selected-two-input-static-resour
 FIRST-GRID-TRANSITION-20261129	windows	selected-native-static-movement-helper-caller-storage-and-coordinate-setter-path
 LINUX403-CONFIG-UDP-GATE-20261129	linux	selected-native-static-configuration-byte-and-datagram-socket-initialization-gate
 LINUX420-FUSION-DISPATCH-20261129	linux	selected-native-static-fusion-instructions-indexed-accessor-and-executor-table-corroboration
+L404-PROPERTY-CONVERSION-20261129	linux	selected-native-static-property-wrapper-binding-numeric-conversion-and-string-write-dispatch
