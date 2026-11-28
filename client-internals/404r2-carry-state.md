@@ -34,11 +34,29 @@ universal drop or unhide operation. Source: `W404-NATIVE`.
 
 ## Timing and input limits
 
+### Selected pickup-bound field identity
+
+`[bin]` A fresh static read of the retained recovered Windows engine image binds
+the script name `playerglovepower` to a getter whose guarded success path returns
+the selected object's signed integer field as a number. The pickup path reads
+the field at the same object-relative position and increments the value before
+using it for its pattern bound. This identifies the selected bound with the
+named glove-power field, rather than the separate carried-category field.
+Source: `W404-PICKUP-FIELD-20261129`.
+
+`[bin]` The input is an analysis image recovered from an earlier mapped-memory
+capture, with reconstructed section metadata; it is not an untouched on-disk
+engine. This follow-up reads selected instructions and registration data only.
+It does not establish defaults, accepted ranges, all writers, full loop behavior,
+equivalence with older glove formulas, or runtime results. No client was run
+for this follow-up.
+
 `[bin]` The pickup countdown is initialized to five, but its relationship to
 simulation updates, animation frames and elapsed time is unmeasured here.
 Neither a five-frame lift nor a 250-millisecond duration follows from that
 initial value. Physical key mapping, distance per real-time tick and the
-pickup-bound field's meaning were not measured. Source: `W404-NATIVE`.
+pickup-bound field's runtime behavior were not measured. The selected static
+name binding is described above. Source: `W404-NATIVE`.
 
 `[cap]` The Windows startup and offline captures did not verify cutting,
 lifting, hiding, throwing, walking or collision. The instrumented offline
@@ -54,7 +72,8 @@ input observations. None is a substitute measurement for this 4.04r2 input.
 
 - [x] ~~Separate pickup action, carried category and carrying flag in the static handoff.~~
   The relationships above establish this distinction.
-- [ ] Identify the pickup-bound field before comparing it with older glove formulas.
+- [x] ~~Identify the selected pickup-bound field.~~ The named getter and pickup read bind it to glove power in the retained recovered Windows image.
+- [ ] Compare older glove formulas only after independently binding each input; defaults, ranges and runtime behavior remain open.
 - [ ] Trace the configured physical key-to-action path.
 - [ ] Measure simulation, animation and rendering clocks before converting countdowns to time.
 - [ ] Capture a complete scene and before/after state for each selected interaction.

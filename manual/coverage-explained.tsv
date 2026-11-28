@@ -5899,3 +5899,4 @@ client-internals/first-graal-movement-2026-11-09.md	FIRST-GRID-TRANSITION-202611
 protocol/udp-p2p.md	LINUX403-CONFIG-UDP-GATE-20261129	Owner-held evidence identifier for a selected static configuration/socket gate; not a configuration key or packet field.
 client-internals/linux-420r6-reader-fusion.md	LINUX420-FUSION-DISPATCH-20261129	Owner-held evidence identifier for selected fresh static fusion/dispatch receipts; not a VM tag or source-language feature.
 client-internals/linux-404r2-api-ownership.md	L404-PROPERTY-CONVERSION-20261129	Owner-held evidence identifier for selected native numeric property forwarding; not an API name or conversion rule.
+client-internals/404r2-carry-state.md	W404-PICKUP-FIELD-20261129	Owner-held evidence identifier for selected recovered-image field binding; not a script property or protocol value.
