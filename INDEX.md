@@ -528,7 +528,7 @@ Sources: GServer-v2 and gs2-parser (GPLv3), gs2lib, graal-serverlist, OpenGS1 (M
 - `protocol/packet-ids.md` — full PLO/PLI tables with 2.05 coverage (59 handled ids).
 - [PLO 194 client reset](protocol/plo-194-resetclient.md) — empty `PLO_RESETCLIENT` (was CLEARWEAPONS); clear amount by generation; `login*`-keep lead unconfirmed.
 - `protocol/player-props.md` — PLPROP, NPCPROP, and BDPROP ids and encodings; 2.05 knows 0–42, 50, 51.
-- `protocol/file-transfer.md`, `protocol/chat-pm-rc.md`, `protocol/listserver.md`, `protocol/udp-p2p.md`.
+- `protocol/file-transfer.md`, `protocol/chat-pm-rc.md`, `protocol/listserver.md`, `protocol/udp-p2p.md` (including a selected Linux 4.03 rev1 configuration/socket gate, with default, voice and runtime questions open).
 - `formats/level-binary.md`, `formats/gmap.md`.
 - `npc-library/gs1-reference-205.md`, `client-internals/client-architecture-205.md`.
 - Corrections, listed in CONSOLIDATED.md: login key, PLAYERPROPS movement, directions, the GR-V1 bit stream, BoardModify, no GS1 bytecode in 2.05.

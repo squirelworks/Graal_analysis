@@ -630,7 +630,7 @@ protocol/scripted-weapons-5x-status.md	cited	2.5	2.4; E	5.00r7/5.12 script deliv
 protocol/server-fuzz-c2s-targets.md	excluded			C→S server-fuzz targets, harness pointer and per-build run status incl. the 2026-11-19 GServer 1.28b2 run (no crashes), the 2026-11-24 solo no-canary confirm that unauthenticated S→C id 8 is a canary OTHERPLPROPS artifact, and the 2026-11-24 per-case guest-account reset re-run of post-login idsweep+body (no sticky NPCWEAPONADD); framing/login facts are already cited from gserv-1999.md and listserver.md
 protocol/session-opcodes-cleaned.md	excluded		2.4; 2.5; A	early summary of framing and receive ids; superseded by protocol/codec-and-framing.md and protocol/packet-ids.md
 protocol/shoot-5007.md	cited	2.4; 2.5	2.5	
-protocol/udp-p2p.md	cited	2; 2.8; 2.9	2.9	
+protocol/udp-p2p.md	cited	2; 2.8; 2.9	2.9	Selected Linux 4.03 rev1 configuration-byte/socket gate carried in 2.9; configured default, second-gate identity, voice linkage, Windows and runtime remain open.
 protocol/unknown-ids-2026-11-06.md	cited	2.4; 2.5	2.4; 2.5	
 protocol/unknowns-ledger.md	cited	E;2.1;2.5	E	running tally of the probe work (status per id and prop), cited for the probe status in App. E
 protocol/unpacked-6113-wire.md	cited	1; 2.10	1; 2.10	§1.8.7 and §2.10.6 carry the generation-5 LCG, the missing token, and the 0xFE send slots; the file-magic table stays in the note
