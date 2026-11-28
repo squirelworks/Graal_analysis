@@ -40,6 +40,18 @@ Runtime observations use owned isolated Linux guest/process workflows with no se
 - [x] ~~Trace the selected marker-246 text wrapper, numeric fallback and independent cursor advance.~~ See the dated follow-up.
 - [ ] Test loaded-library/environment grammar, malformed/truncated input, multiple-marker overwrites and source/public-call semantics.
 
+## Fresh selected fusion and dispatch corroboration (2026-11-29)
+
+[bin] A later direct static read matched the retained executable to the identity above, then read the fusion instructions, indexed accessor, reader call site and raw executor tables. This is separate from the original editor's sanitized-handoff review and from the dated numeric-text and wait-consumer studies. Evidence: `LINUX420-FUSION-DISPATCH-20261129`. No client, script, compiler or VM was run.
+
+[bin] The selected reader completion path calls the fusion pass. That pass obtains indexed record pointers through a bounds-checking accessor with a fallback pointer; the accessor does not resize the collection. Matched cases write the first record's tag and advance the scan by two or three positions. The successor records remain stored: this pass does not remove or renumber collection entries. When the current first tag is 11, it misses the rewrite predicates and advances without changing that tag.
+
+[bin] Fresh instructions corroborate the internal 200–233 range. Examples include `(20, 60)` without a following 50 becoming first tag 200, `(20, 60, 50)` becoming 216, `(60, 50)` becoming 208 and `(46, 30)` becoming 233. These are internal record patterns, not source-language expressions or observed transmitted bytecode.
+
+[bin] The executor's raw dispatch uses an unsigned upper bound of 233. Entry 11 selects a distinct stack-check and operand-reading body rather than the common continuation route. All entries 200–233 also have targets different from that continuation; this is route presence, not a fresh semantic audit of every target. It does not establish executed waits, resume values, cancellation, mathematical behaviour or ABI equivalence.
+
+[bin] This answers G083's bounded fresh-read question for the selected ELF. Position retention is scoped to this pass; broader loader validity, other builds and runtime remain open. Prior G118/G119 results retain their own evidence and are not new findings of this check.
+
 ## Evidence provenance
 
 - `LNX420-R6-READER-MARKERS` — researcher-supplied original private-carrier SHA-256 `eeae38810ac8f04fc80b4fa49e8d66ba7b298c3480cdc6ffaa91846e22f7e1a6`.
