@@ -283,18 +283,18 @@ These questions are about what a client does in play: timing, walking, combat, i
 
 ### E#611 Windows 4.04r2 pickup semantics and input qualification
 
-**Question.** What 4.04r2's pickup-bound field means and which key reaches it. The pickup state is recovered statically, but no interaction was captured [bin][cap] (client-internals/404r2-carry-state.md).
+**Question.** How 4.04r2's named glove-power bound behaves. The initial static/startup evidence did not capture an interaction; the separately dated lab rows below retain their own results [bin][cap] (client-internals/404r2-carry-state.md).
 
 | Part | Discussion | Source |
 | --- | --- | --- |
 | Evidence | Static recovery separates the pickup action, the carried category and the carrying flag | [bin][cap] (client-internals/404r2-carry-state.md) |
-| Open | The meaning of the pickup-bound field, the asset behind a provisional second cut pattern, and whether the second A throws or drops (the key itself is now known: A) | [bin] (client-internals/404r2-carry-state.md#open-questions) |
+| Open | Defaults, accepted ranges and older-formula equivalence for the named glove-power bound, the asset behind a provisional second cut pattern, and whether the second A throws or drops (the key itself is now known: A) | [bin] (client-internals/404r2-carry-state.md#open-questions) |
 | Evidence | The countdown cannot give elapsed timing without the clocks of → §4.1.7 | [bin] (client-internals/404r2-carry-state.md#timing-and-input-limits) |
 | Tried (2026-11-20) | The same Win10 offline session never reached a liftable object before the client closed, so no lift, carry or throw was captured | [lab] (protocol/lab-appe-hostb-2026-11-20d.md#windows-404r2-offline-scene-on-win10-e610-e611-partly-run) |
 | Tried again (2026-11-20) | About 13 more starts on the same guest, with bush tiles added beside the tutorial start, never reached the login window: each stopped at the start-up callback crash, so this guest gives no repeatable scene | [lab] (protocol/lab-appe-hostb-2026-11-20d.md#windows-404r2-offline-scene-on-win10-e610-e611-partly-run) |
 | Evidence (2026-11-20) | Under Wine (OpenGL renderer) offline play is repeatable. A is the pickup key (D and S do nothing under the tutorial's `disableweapons`): one tap lifts a bush and changes its tiles, walking carries, and a second tap ends the carry. The stock offline files have no lift or carry animation, and the carried or thrown bush is never drawn, so a throw cannot be told from a drop on screen | [lab] (protocol/lab-appe-hosta-2026-11-20e.md#windows-404r2-pickup-in-offline-mode-under-wine-e611) |
-| Best guess | The bound field is the carried object's kind, set when the lift starts. Confidence: low | [inf] (client-internals/404r2-carry-state.md#open-questions) |
-| Settles it | A semantic read of the field, then a debugger or memory read of it around each action in the Wine scene | [inf] (client-internals/404r2-carry-state.md#open-questions) |
+| Evidence | Selected registration/getter and pickup reads in the retained recovered Windows image identify the bound with `playerglovepower`, distinct from the carried category; defaults, accepted ranges, older formulas and runtime remain open | [bin] (client-internals/404r2-carry-state.md#selected-pickup-bound-field-identity) |
+| Settles it | Bind the remaining writers and accepted values, then measure the field around actions in a separately authorized scene | [inf] (client-internals/404r2-carry-state.md#open-questions) |
 | Outlook | Read, then Lab | [inf] (client-internals/404r2-carry-state.md#open-questions) |
 
 ## E.7 Servers, listserver, RC and NC

@@ -196,3 +196,4 @@ FIRST-GRID-TRANSITION-20261129	windows	selected-native-static-movement-helper-ca
 LINUX403-CONFIG-UDP-GATE-20261129	linux	selected-native-static-configuration-byte-and-datagram-socket-initialization-gate
 LINUX420-FUSION-DISPATCH-20261129	linux	selected-native-static-fusion-instructions-indexed-accessor-and-executor-table-corroboration
 L404-PROPERTY-CONVERSION-20261129	linux	selected-native-static-property-wrapper-binding-numeric-conversion-and-string-write-dispatch
+W404-PICKUP-FIELD-20261129	windows	selected-recovered-image-static-script-registration-getter-and-pickup-field-read
