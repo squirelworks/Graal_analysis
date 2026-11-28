@@ -95,6 +95,29 @@ that player is left out of the nearby list this channel uses, so peers
 send them no UDP (TCP via the server still applies). Dropped on later
 builds. Behaviour note: `plo-181-player-noudp.md`. **[bin]**
 
+## Selected Linux 4.03 rev1 configuration gate
+
+A static follow-up matched the selected Linux input's file identity to the retained
+manifest entry catalogued as 4.03 rev1. It does not establish Windows behaviour,
+every 4.03 revision or runtime success. Evidence:
+`LINUX403-CONFIG-UDP-GATE-20261129`. No original client or socket was run. **[file][bin]**
+
+The selected configuration lookup for `noudp` passes its result through a conversion
+helper and stores the result in one byte. The paired configuration-writing path
+reads that byte alongside the same key. A separate initialization path tests it:
+if it or another, still-unnamed byte is nonzero, the path clears a selected result
+slot and returns. Only when both are clear does the shown branch initialize a
+socket object and reach an imported IPv4 datagram-socket creation attempt.
+After initialization, that result slot receives a value from a separate helper;
+it is not a direct copy of the imported socket call's return value. **[bin]**
+
+This binds a configuration-controlled socket path, not a fresh-install default.
+Default-configuration generation, initialization writers and aliases, the second
+gate's identity and any voice-controlled change remain unbound. Initial zeroed
+storage alone does not establish the configured default. The documentary claim
+that UDP is off by default from 4.03 and enabled for voice chat therefore remains
+open under G071; no voice or network runtime was exercised. **[bin][doc]**
+
 ## Open
 - Which client sends id 23 (2.05 only receives it).
 - Whether 2.1 to 2.31 kept this channel on the wire (3.04 did, see above). In 2.22, `noudp=true` is the default, and voice chat also used UDP.

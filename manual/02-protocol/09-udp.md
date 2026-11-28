@@ -5,6 +5,8 @@ A channel between clients that the game server never sees; the server only relay
 
 > Status: draft.
 
+A separately identified Linux input catalogued as 4.03 rev1 has a selected `noudp` lookup/conversion path that stores one byte, and a paired writing path reading that byte with the same key. A socket initialization path returns after clearing a result slot when that byte or a second unnamed byte is nonzero. With both clear, the shown branch reaches an imported IPv4 datagram-socket creation attempt; a separate helper supplies the later result-slot value after initialization, not the direct socket return. This does not settle fresh-install/default configuration, initialization aliases, the second gate, voice linkage, Windows or runtime behaviour. Initial zero storage is not a configured-default result; G071 remains partial. [file][bin] (protocol/udp-p2p.md#selected-linux-403-rev1-configuration-gate)
+
 ## 2.9.1 Setup and addressing
 
 From 1.28 beta 2, clients can send some traffic straight to each other over UDP, past the server. The rules below say which builds have the channel, how it is set up and how peers find each other's ports [2.05] (protocol/udp-p2p.md).
