@@ -220,7 +220,7 @@ client-internals/ledges-push-pull.md	cited	4.2; 4.5	4.2
 client-internals/level-editor-205.md	cited	4.9; 8.1	4.9	
 client-internals/linux-304-executable-build.md	cited	1; 10	1; 10	Build/dependency evidence in §1.8.4 and §10.1.10; voice/OpenAL questions remain explicit. Detailed sizes, banner stamps and installer naming stay in the source.
 client-internals/linux-304-startup-reader.md	cited	10	10	exact-input identities, provenance and selected recovery coverage remain in source note; behavioral findings and limits carried
-client-internals/linux-404r2-api-ownership.md	cited	8.3; E	8.3; E	experiment setup and digest bookkeeping remain in source note; bounded results and limits carried
+client-internals/linux-404r2-api-ownership.md	cited	8.3; E	8.3; E	declaration correction and selected numeric property forwarding carried; identity bookkeeping and other semantics remain in source
 client-internals/linux-404r2-embedded-scripts.md	cited	8.4; E	8.4; E	experiment setup and digest bookkeeping remain in source note; bounded results and limits carried
 client-internals/linux-404r2-events.md	cited	8; 8.3; E	8.3; E	experiment setup and digest bookkeeping remain in source note; bounded results and limits carried
 client-internals/linux-404r2-sleep.md	cited	8.3; E	8.3; E	experiment setup and digest bookkeeping remain in source note; bounded results and limits carried

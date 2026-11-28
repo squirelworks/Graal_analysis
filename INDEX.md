@@ -362,7 +362,7 @@ When you add a note, add a line for it here in the same pull request.
 
 - [Linux 4.04r2 object-script delivery](protocol/linux-404r2-receive-scope.md) — static message-131 container-reader path, selected transport/raw-100 boundary and separate message-193 lookup candidate; the 97-case switch count remains separate from complete handled-message coverage and cache policy.
 
-- [Correct Linux 4.04r2 script API declaration ownership](client-internals/linux-404r2-api-ownership.md) — Correct a derived ownership error without changing raw output or total declarations. Script API membership remains separate from native layout and behavior.
+- [Correct Linux 4.04r2 script API declaration ownership](client-internals/linux-404r2-api-ownership.md) — Correct derived ownership without changing declaration totals; a selected native numeric property-write path separately shows small finite values forwarded as a zero string. Other bindings, inheritance and runtime remain open.
 
 - [Windows 4.04r2 carry states](client-internals/404r2-carry-state.md) — static pickup, carrying and hiding relationships, with timing, input and runtime limits; carried into manual §4.5.
 

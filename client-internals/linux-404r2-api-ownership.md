@@ -22,6 +22,25 @@ This is a correction of derived metadata, not changed client behavior. Other
 catalog versions have their own correction records; these counts do not apply
 automatically to them.
 
+## Selected numeric property-write conversion
+
+`[bin]` A fresh static read of the same selected Linux input binds a native
+property-wrapper table to the name `TSimObjectProperty`. Its selected numeric-write
+entry takes a double, compares its absolute value with `0.0001`, then forwards a
+string through the wrapper's string-write entry. For ordinary finite inputs below
+that magnitude, the forwarded string is `"0"`; equality and larger magnitudes take
+the numeric-formatting helper path with the original signed value, not its
+absolute value. Both paths retain the other argument passed
+to the string-write entry. Source: `L404-PROPERTY-CONVERSION-20261129`.
+
+`[bin]` This is a selected native conversion boundary, not a declaration-only
+inference. The string-write entry has its own context and field-lookup gates;
+forwarding a value does not prove that a named property accepts it or changes.
+Exact formatting grammar, locale, non-finite inputs, inherited member dispatch,
+all other bindings and runtime effects remain open. The read does not establish
+native layout from the published script hierarchy or transfer this behavior to
+other releases.
+
 ## What membership does not establish
 
 Published scripting declarations identify a script-facing surface. They are not
@@ -33,5 +52,5 @@ collection-level index. Its complete-catalog coverage is distinct from correct
 semantic grouping and from tested implementation behavior.
 
 - [x] ~~Restore root-object declarations to their owning catalog group.~~ The corrected counts above retain the total.
-- [ ] Validate binding effects, conversions and inherited members separately.
+- [ ] Validate binding effects, conversions and inherited members separately. The selected numeric property-write conversion above is static evidence for one boundary only.
 - [ ] Review each other build's correction record before using its counts.

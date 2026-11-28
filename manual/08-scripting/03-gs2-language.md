@@ -175,6 +175,7 @@ Linux 4.04r2 publishes a catalogue of script types and globals. The table gives 
 | --- | --- | --- | --- |
 | Correct declaration grouping | 176 published types and 332 globals; 38 declarations belong to the root script object rather than globals | Total declaration count unchanged; this corrects derived metadata, not runtime behavior | [test] (client-internals/linux-404r2-api-ownership.md#declaration-ownership-correction) |
 | Evidence class | Client-published scripting surface | Binding effects, conversions, inherited behavior and native C++ layout are not established by declaration membership | [test] (client-internals/linux-404r2-api-ownership.md#what-membership-does-not-establish) |
+| Selected native conversion | The named `TSimObjectProperty` wrapper forwards ordinary finite numbers with absolute value below `0.0001` as `"0"`; equality and larger magnitudes take its numeric-formatting path | String-write gates can still prevent a change; exact formatting, non-finite inputs, inheritance, other bindings and runtime effects remain open | [bin] (client-internals/linux-404r2-api-ownership.md#selected-numeric-property-write-conversion) |
 
 Other catalog builds require their own correction records; these counts are not generalized. Standard-library semantics remain open → App. E#207. [test] (client-internals/linux-404r2-api-ownership.md#declaration-ownership-correction)
 
