@@ -5902,3 +5902,5 @@ client-internals/linux-404r2-api-ownership.md	L404-PROPERTY-CONVERSION-20261129	
 client-internals/404r2-carry-state.md	W404-PICKUP-FIELD-20261129	Owner-held evidence identifier for selected recovered-image field binding; not a script property or protocol value.
 tools/classic-tools/developer-component-2001.md	DEV-EXISTING-LEVEL-READER-20261129	Owner-held evidence identifier for selected static existing-level reader boundaries; not a file signature or format revision.
 tools/classic-tools/developer-component-2001.md	DEV-RED-TREE-STAMPS-20261129	Owner-held evidence identifier for selected static red-tree stamp mapping; not a tile value or image format.
+
+tools/classic-tools/developer-component-2001.md	DEV-ANIMATION-FLAGS-20261129	Owner-held evidence identifier for selected exact-editor static reset, flag-reader and conditional-writer records; not an animation keyword or format revision.
