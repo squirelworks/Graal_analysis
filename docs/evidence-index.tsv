@@ -200,3 +200,4 @@ W404-PICKUP-FIELD-20261129	windows	selected-recovered-image-static-script-regist
 LNX-POS-603-NETWORK-POSITIVE-1	linux	published-sanitized-handoff-document
 LNX-POS-603-NETWORK-POSITIVE-2	linux	published-sanitized-handoff-document
 DEV-EXISTING-LEVEL-READER-20261129	windows	selected-native-static-existing-level-initializer-header-reader-and-current-name-writer
+DEV-RED-TREE-STAMPS-20261129	windows	selected-native-static-mask-neighbor-stamp-tile-and-level-cell-writer-mapping

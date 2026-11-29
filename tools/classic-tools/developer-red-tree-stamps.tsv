@@ -1,0 +1,19 @@
+order	condition	x_offset	y_offset	width	height	row_major_tiles
+1	always	1	1	6	5	1169,1170,1171,1172,1173,1174,1185,1186,1187,1188,1189,1190,1201,1202,1203,1204,1205,1206,1217,1218,1219,1220,1221,1222,1233,1234,1235,1236,1237,1238
+2	upper-right	4	0	3	1	1156,3598,3599
+3	not upper-right	4	0	3	1	1156,1157,1158
+4	upper-right and not right	7	1	1	2	3615,3631
+5	not upper-right and not right	7	1	1	2	1175,1191
+6	not right	7	3	1	3	1207,1223,1239
+7	not right and not lower-right	7	6	1	2	111,127
+8	not lower-right	5	6	2	4	1253,1254,125,126,141,142,157,-1
+9	lower-left and not lower-right	4	6	1	1	1252
+10	upper-left	1	0	3	1	3596,3597,1155
+11	not upper-left	1	0	3	1	1153,1154,1155
+12	upper-left and not left	0	1	1	2	3614,3630
+13	not upper-left and not left	0	1	1	2	1168,1184
+14	not left	0	3	1	3	1200,1216,1232
+15	not left and not lower-left	0	6	1	2	104,120
+16	not lower-left	1	6	2	4	1249,1250,121,122,137,138,-1,154
+17	not lower-left and lower-right	3	6	1	1	1251
+18	not lower-left and not lower-right	3	6	2	4	1251,1252,1461,1462,139,140,155,156
