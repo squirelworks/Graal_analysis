@@ -146,7 +146,7 @@ When you add a note, add a line for it here in the same pull request.
 
 - [Windows 2.22 control PM paths](protocol/windows-222-pm-static.md) — selected composer/send intent, receive defaults and sender lookup; modified control only, remote-roster trigger and visible result still open.
 
-- [The 2001 Windows developer component](tools/classic-tools/developer-component-2001.md) — component versions, existing-level reader/writer boundaries, selected eighteen-call red-tree mapping and animation flag read/write paths; full grammar, name preservation and native output remain open.
+- [The 2001 Windows developer component](tools/classic-tools/developer-component-2001.md) — component versions, existing-level reader/writer boundaries, selected eighteen-call red-tree mapping and animation flag, sprite/default and frame serialization paths; full grammar, name preservation and native output remain open.
 
 - [Classic+ 1.13 login-construction boundary](client-internals/classic-113-login-construction.md) — analyst-seeded static caller/helper observations beyond the known token; field identities, emitted bytes, framing and native acceptance remain unknown.
 
@@ -671,7 +671,7 @@ Raw decompiles stay out of this repository. These notes are derived from public 
 - [Shared Mac v5 animation-group acceptance and cleanup](client-internals/macos-v5-animation-group-lifecycle.md) — exact-input static behavior and runtime limits.
 - [PowerPC receive framing and partial-group advancement](protocol/macos-ppc-receive-framing.md) — exact-input static behavior and runtime limits.
 - [PowerPC receive decompression and workspace policy](protocol/macos-ppc-receive-decompression.md) — per-build output acceptance, the zlib versions the wrappers pass, and the v5 4 MiB retry cutoff, which is not an output limit; static.
-- [Mac PowerPC gmap readers and 4.04r2 board dispatch](formats/gmap-heights-mac-ppc.md) — `HEIGHTMAP` and named `HEIGHTS` storage in four native readers, the `RANDOMSEEDS` boundary, a v3 height writer and header-driven board dispatch; static.
+- [Mac PowerPC gmap readers and 4.04r2 board dispatch](formats/gmap-heights-mac-ppc.md) — `HEIGHTMAP` and named `HEIGHTS` storage in four native readers, the `RANDOMSEEDS` boundary, a v3 height writer, header-driven board dispatch and selected PPC packed-token/text BOARD consumers; static, with full reader/runtime limits open.
 - [Mac PowerPC graphics setup, transport, events and resources](client-internals/mac-ppc-runtime-surface-2026-11-09.md) — AGL context and fullscreen retry, socket and journal wrappers, machine identity, the 4.04r2 3D mission stages, the v5 event-name bridge, resource routing and the packaged-resource survey; static. G129 property-read + MD5-hex: [mac-ppc-machine-identity-property.md](client-internals/mac-ppc-machine-identity-property.md).
 - [Mac PowerPC machine-identity property read and hash (G129)](client-internals/mac-ppc-machine-identity-property.md) — `IOMACAddress` six-byte read + MD5-hex settled on 4.04r2 / 4.20r6 / v5; login comma-list call graph still open.
 - [Unpacked Windows 6.03 weapon-cache success](formats/windows-603-weapon-cache.md) — exact-input static behavior with independently authored static-derived fixture contracts; no new original-client run.

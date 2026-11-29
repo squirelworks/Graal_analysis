@@ -7,4 +7,4 @@ k5	default weapon wire ids vs images	partly closed	selected 2.05 rev 2 static ta
 k6	level cache GWEBL001	closed	formats/gwebl001-cache.md [2.05][test]
 k7	file-index scan order for same names	closed	04-name-index-case-link.md [bin]; newer time in 2.22, first hit in 2.05 rev 2
 k8	pre-2.1 re-send of file check	closed	decomp-findings-2026-10-25-e/01-request-lists.md settled-list C [bin]
-k9	maps folder rule in 2.1 to 2.16	unknown	2026-11-01 archive listing still has no client between the 2.1 test builds and 2.22
+k9	maps folder rule in 2.1 to 2.16	partly closed	shared G047 evidence: seven selected 2.1-family new-file classifiers compared (02-save-folders-by-build.md#layouts); earliest introduction and retail 2.12-2.16 remain unverified, not a current global holdings census
