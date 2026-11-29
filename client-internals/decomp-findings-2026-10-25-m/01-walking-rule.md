@@ -42,6 +42,12 @@ y + 2, edges included, opened or not); then the tile, which blocks unless its
 id is in one of the two passable lists of `arrays.dat` (arrays 0 and 1). The
 first list and the 1.5 x 2 list were not identified.
 
+The tile-list question in this batch's original open list is settled by the
+later [2.05 rev 2 tile-type study](../decomp-findings-2026-10-28-b/01-tile-type-tests.md#the-default-tileset):
+array 0 is passable and array 1 is liquid; the default-tileset wall test requires
+absence from both. This reconciles existing published evidence, not a new
+native read or an independent check of those bindings in the other builds.
+
 ## Decision
 
 Points 0 to 3 are the step test. If all four are free the step is kept
