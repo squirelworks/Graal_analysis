@@ -212,8 +212,9 @@ after `SPRITE `. It left-pads the identifier and four integer strings to
 minimum lengths of four, and the image string to a minimum length of fifteen,
 with separate spaces between fields. These are minimum string lengths, not
 truncation or maximum accepted field sizes. The descriptive tail is appended
-without a new quoting/escaping operation on this selected path; complete
-tokenization and numeric conversion remain outside the finding. **[bin]**
+without a new quoting/escaping operation on this selected path. The selected
+declaration reader and numeric-conversion boundary are traced below; this writer
+does not establish a complete input grammar. **[bin]**
 
 The writer visits eight parameter-default slots and five attribute-default
 slots in ascending order. A nonempty slot produces `DEFAULTPARAM` or
@@ -244,6 +245,28 @@ complete `WAIT`/`PLAYSOUND` grammar. The existing `ANIEND` and virtual output
 boundary above remains unchanged; graphics, playback and durable output are
 unproved by this static reading. **[bin]**
 
+### Selected SPRITE declaration reader
+
+After removing the command token, the selected `SPRITE` branch requires at
+least six remaining tokens before allocating a record. Fewer tokens go to the
+common line cleanup. The first token becomes the integer sprite identifier,
+the second becomes its image string, and the next four become ordered integer
+fields. The selected successful-conversion path has no additional local sign,
+positivity or rectangle-consistency check before storing those fields and
+appending the record. Their graphics units and downstream consumers are not
+rebound here. An optional seventh token starts the descriptive tail; this is
+separate from the writer's minimum padding. **[bin]**
+Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
+All five required numeric fields use the same converter. Its selected numeric
+leaf has decimal/sign and hexadecimal-prefix branches, end-of-string checks
+and overflow/status branches. A successful status returns the parsed integer;
+an unsuccessful status constructs an error and enters exception dispatch. This
+is not a default-zero fallback. Downstream catches, cleanup of a partially built
+record and the resulting line or whole-file outcome are not established. No
+runtime acceptance examples, complete numeric-domain guarantee or other-build
+grammar follows from this static path. **[bin]**
+
 ## Limits and implementation use
 
 - [x] Trace the selected Generate World action to the colour classifier and
@@ -256,6 +279,7 @@ unproved by this static reading. **[bin]**
 - [x] Trace the selected exact-editor flag reader and conditional writer;
   [bounded result](#selected-animation-flag-read-and-write-paths).
 - [x] ~~Bind selected exact-editor sprite fields, default-slot emission and frame placement serialization.~~ [Bounded writer contract](#selected-sprite-default-and-frame-serialization).
+- [x] ~~Trace the selected SPRITE declaration's required fields and numeric error edge.~~ [Reader boundary](#selected-sprite-declaration-reader).
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
