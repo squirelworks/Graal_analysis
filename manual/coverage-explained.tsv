@@ -5908,3 +5908,4 @@ torque/304-draw.md	LNX304-SHOWIMAGE-FLAG-PATHS	Owner-held evidence identifier fo
 version-profiles/windows-v4-import-provenance.md	WIN404-ARCHIVED-PACKAGE-20261129	Owner-held archive provenance receipt identifier, not a version token or file-format keyword.
 formats/gmap-heights-mac-ppc.md	MAC-PPC-404-BOARD-DECODE-20261129	Owner-held evidence identifier for selected PPC board-reader instruction and identity records; not a file magic or format revision.
 tools/classic-tools/developer-component-2001.md	DEV-ANIMATION-FRAMES-20261129	Owner-held evidence identifier for selected exact-editor sprite/default/frame serialization records; not an animation keyword or format revision.
+client-internals/404r2-carry-state.md	W404-CUT-EFFECT-20261130	Owner-held evidence identifier for selected recovered-original cut-effect instruction and identity records; not an asset name or format token.

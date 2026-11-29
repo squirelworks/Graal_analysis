@@ -14,6 +14,24 @@ Its first pattern and replacement also occur in the pickup path. That pickup
 category is the category tested by the bush property. This connects the native
 bush board-edit and pickup paths; it is not a captured successful sword cut.
 
+### Selected second-pattern effect path
+
+`[bin]` In the selected recovered-image cut path, a match to the second pattern
+passes that same pattern index to a direct helper. The helper creates an entity,
+stores the index in it and appends it to the level's selected entity collection.
+A selected draw routine reads that stored index to choose a sprite-sequence table
+entry. The second index also takes the branch that supplies `crush.wav` to a
+separate helper. This binds a selected effect-construction and draw-selection
+path, not observed rendering or sound playback. Source: `W404-CUT-EFFECT-20261130`.
+
+`[bin]` The entity constructor obtains its image handle from a global whose
+asset filename is not bound here. The second pattern's tile and replacement IDs
+agree with the older tall-grass table after accounting for storage order, but
+that agreement does not identify this build's image asset. The tall-grass asset
+label, complete callback behavior and runtime result remain open. The input is
+the recovered original mapped-memory analysis image, with runtime modifications
+and repaired section metadata; it is not a pristine on-disk engine.
+
 ## Pickup, carrying and hiding
 
 `[bin]` Source `W404-NATIVE` separates three state relationships:
@@ -77,8 +95,10 @@ input observations. None is a substitute measurement for this 4.04r2 input.
 - [ ] Trace the configured physical key-to-action path.
 - [ ] Measure simulation, animation and rendering clocks before converting countdowns to time.
 - [ ] Capture a complete scene and before/after state for each selected interaction.
-- [ ] Verify the provisional second cut-pattern asset mapping and effect callback
-  before publishing a tall-grass identity for this build.
+- [x] ~~Bind the selected second-pattern index to effect construction and its draw-sequence consumer.~~
+  The [selected path](#selected-second-pattern-effect-path) also binds the submitted sound literal.
+- [ ] Verify the second-pattern image asset and remaining callback behavior
+  before publishing a tall-grass identity or runtime result for this build.
 
 Evidence identities and researcher-supplied digests are in the
 [source index](../docs/evidence-index.tsv). No raw artifact or private access
