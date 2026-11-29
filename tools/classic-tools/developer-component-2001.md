@@ -175,7 +175,13 @@ On the selected read path, the three flag keywords set separate Boolean fields.
 The single-direction case also changes a local direction-count value from its
 initial four to one. The `SETBACKTO` branch checks whether an argument remains
 after the keyword was removed, then copies the first remaining token into its
-target string. Complete tokenization, quoting, malformed input, repeated-command
+target string. The selected line splitter trims bytes at or below ASCII space
+from both ends, splits at the first literal space, and trims the remainder before
+continuing. Its complete selected body has no quote-state branch: a space inside
+quotes is still a separator on this path, and adjacent or edge spaces do not
+produce empty tokens. Interior non-space control bytes are not established as
+delimiters by this space search. This binds the first-argument behavior above,
+not a general quoted-string grammar. Malformed input, repeated-command
 precedence and downstream playback behavior are not established. **[bin]**
 
 The selected reset helper clears those three fields and the target string before
