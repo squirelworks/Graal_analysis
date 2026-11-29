@@ -37,7 +37,7 @@ client-internals/board-respawn.md	cited	4.5; 5	4.5; 5
 client-internals/body-colours-and-attributes.md	cited	2.6	2.6	
 client-internals/build-catalogue.md	cited	0; 1; 2.1; 2.2; E	1; C	Appendix C not needed: App. C indexes eras and points to the canonical sections; this per-build file is carried in §1.8 (and the sections listed), and App. C points to §1.8.8 (coverage audit 2026-11-04)
 client-internals/build-diff-204-205.md	cited	8.2; 4.11	4	
-client-internals/carry-hide-and-glove.md	cited	4.5	4	
+client-internals/carry-hide-and-glove.md	cited	4.5; E	4	; selected 2.05 carry/glove follow-up qualified separately from E323 2.22 in Appendix E
 client-internals/chat-text.md	cited	2.8; 4.6	4	
 client-internals/classic-113-login-construction.md	cited	2.3; E	2.3; E	Selected caller/forwarding and prefix/copy observations carried; short-path object append, field identity, vector/wire and runtime gates remain open; no mobile profile or native acceptance inferred.
 client-internals/client-architecture-205.md	cited	6; 4.11	4	
