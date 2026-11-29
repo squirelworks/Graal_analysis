@@ -349,7 +349,7 @@ When you add a note, add a line for it here in the same pull request.
 - [Stock TGE 1.1 reference (Marble Blast Gold demo)](torque/stock-tge-reference-mbg-2026-11-25.md) — stock-Torque reference only, not Graal evidence: a static read and live loopback run of a non-Graal TGE 1.1 program, set beside Graal 4.04r2 and 5.12 values that each cite their own Graal read or lab.
 - [Windows 4.04r2 3D filtering](torque/404r2-resource-filter.md) — short script-extension checks and positive native mission paths, with local-reader reachability still open.
 
-- [Windows 4.04r2 gmap heights](formats/gmap-heights-404r2.md) — coarse and named per-level blocks in the gmap reader, with a separately scoped Mac file fixture.
+- [Windows 4.04r2 gmap heights](formats/gmap-heights-404r2.md) — coarse and named per-level reader blocks, a separately scoped Mac fixture and explicit derived-converter preservation; native rendering and server handling remain open.
 - [Which gmap readers take `HEIGHTS`](formats/gmap-heights-by-component-2026-11-19.md) — the 3D engine components and the merged 6.x client read per-level heights; the 4.x/5.x Linux 2D engine does not.
 
 - [macOS extracted-resource identity](version-profiles/macos-resource-identity.md) — regular-file comparison within the v3/v5 archive groups, with historical-label and container limits retained.
