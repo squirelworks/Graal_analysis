@@ -12,6 +12,14 @@ it does is set the player's facing to that direction. A step is half a tile
 times a speed factor (1.0 on foot); the step vectors are (0, -0.5), (-0.5, 0),
 (0, 0.5), (0.5, 0). Positions are doubles, in tiles.
 
+The original speed-state questions are answered for **2.05 rev 2** by the
+prior [E302 carrying/riding lab](../../protocol/lab-appe-hostb-2026-11-20c.md#walking-speed-on-205-e302)
+and [sleep-factor static/lab follow-up](../../protocol/lab-appe-hostb-2026-11-20d.md#walking-speed-factor-04-on-205-e302).
+The selected priority is riding, hidden, sleep-slot match, shield power at
+least three, then default. Tested carrying and water controls keep factor 1.0;
+0.8 belongs to riding and 0.4 to the sleep-slot match. These are prior results,
+not a new run or an independent recheck of the state bindings in other builds.
+
 ## The probe points
 
 Six points per facing, as offsets from the sprite's top-left, read at the
