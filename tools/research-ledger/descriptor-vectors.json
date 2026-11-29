@@ -1,0 +1,48 @@
+{
+  "provenance": "Independently authored structural vectors. First two bytes are opaque placeholders, not a claimed native integer encoding. H is supplied after decoding. Bodies are arbitrary authored bytes, not GS2 programs. Rejection is this diagnostic tool policy, not observed native behavior.",
+  "claim_id": "linux603-descriptor-length",
+  "vectors": [
+    {
+      "id": "descriptor-and-body",
+      "payload_hex": "0000616263dead",
+      "decoded_descriptor_length": 3,
+      "expected": "slice",
+      "body_offset": 5,
+      "body_hex": "dead"
+    },
+    {
+      "id": "empty-descriptor",
+      "payload_hex": "00007f",
+      "decoded_descriptor_length": 0,
+      "expected": "slice",
+      "body_offset": 2,
+      "body_hex": "7f"
+    },
+    {
+      "id": "exact-end",
+      "payload_hex": "00006162",
+      "decoded_descriptor_length": 2,
+      "expected": "slice",
+      "body_offset": 4,
+      "body_hex": ""
+    },
+    {
+      "id": "prefix-truncated",
+      "payload_hex": "00",
+      "decoded_descriptor_length": 0,
+      "expected": "tool-reject"
+    },
+    {
+      "id": "descriptor-truncated",
+      "payload_hex": "000061",
+      "decoded_descriptor_length": 2,
+      "expected": "tool-reject"
+    },
+    {
+      "id": "negative-length",
+      "payload_hex": "0000",
+      "decoded_descriptor_length": -1,
+      "expected": "tool-reject"
+    }
+  ]
+}

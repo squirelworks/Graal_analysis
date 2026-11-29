@@ -28,6 +28,10 @@ The home page is one screen with three parts:
 
 The note page is the reader, with a strip of the notes that link here and the notes this page links to.
 
+## Related public claim index
+
+The [GS2 claim/evidence ledger](../../docs/gs2-claim-ledger.md) links selected public claims to their source, evidence ID, manual location and open question. It uses this existing note navigator for reading sources; it does not create another server or catalog service.
+
 ## Tests
 
 ```

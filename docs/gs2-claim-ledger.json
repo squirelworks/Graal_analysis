@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "provenance": "Derived only from already-published notes, not a fresh native or artifact-identity audit. Input labels point to source-qualified identities; no new hash aliases or raw evidence records are asserted.",
+  "claims": [
+    {
+      "claim_id": "linux603-descriptor-length",
+      "input_scope": "Linux 6.03r7 x64, source-labelled selected executable; identity/provenance qualified in linked public note",
+      "status": "published-observation",
+      "evidence_scope": "published wire reassembly plus reader-byte boundary audit",
+      "source": "protocol/linux-603-network-gs2.md",
+      "source_quote": "body begins at H+2",
+      "evidence_ids": [
+        "LNX-POS-603-NETWORK-POSITIVE-1",
+        "LNX-POS-603-NETWORK-POSITIVE-2"
+      ],
+      "manual": "manual/08-scripting/04-gs2-bytecode.md#848-network-gs2-on-linux-603",
+      "question": "E202/E207",
+      "claim": "Decoded H counts descriptor bytes; body starts at H+2, after the two prefix bytes.",
+      "limits": "Not a prefix encoding, malformed-input, all-build or full transport equivalence claim.",
+      "superseded_by": "",
+      "source_date": "2026-11-09"
+    },
+    {
+      "claim_id": "linux603-old-absolute-boundary",
+      "input_scope": "Linux 6.03r7 x64, source-labelled selected executable; identity/provenance qualified in linked public note",
+      "status": "superseded",
+      "evidence_scope": "prior interpretation explicitly corrected by source",
+      "source": "protocol/linux-603-network-gs2.md",
+      "source_quote": "The earlier instruction to encode",
+      "evidence_ids": [
+        "LNX-POS-603-NETWORK-POSITIVE-2"
+      ],
+      "manual": "manual/08-scripting/04-gs2-bytecode.md#848-network-gs2-on-linux-603",
+      "question": "E202/E207",
+      "claim": "Earlier instruction used H+2 as the transmitted descriptor length.",
+      "limits": "Historical interpretation retained for navigation; do not use as current sender expectation.",
+      "superseded_by": "linux603-descriptor-length",
+      "source_date": "2026-11-09"
+    },
+    {
+      "claim_id": "linux603-class-reader",
+      "input_scope": "Linux 6.03r7 x64, source-labelled selected executable; identity/provenance qualified in linked public note",
+      "status": "published-observation",
+      "evidence_scope": "proxy-origin delivery and class reader observation",
+      "source": "protocol/linux-603-network-gs2.md",
+      "source_quote": "No class execution was observed or claimed.",
+      "evidence_ids": [
+        "LNX-POS-603-NETWORK-POSITIVE-1"
+      ],
+      "manual": "manual/08-scripting/04-gs2-bytecode.md#848-network-gs2-on-linux-603",
+      "question": "E202/E207",
+      "claim": "Authored class body reached the reader and returned records 20 and 7.",
+      "limits": "Class parsing does not establish execution, normal server compilation or cache acceptance.",
+      "superseded_by": "",
+      "source_date": "2026-11-09"
+    },
+    {
+      "claim_id": "linux603-weapon-executor",
+      "input_scope": "Linux 6.03r7 x64, source-labelled selected executable; identity/provenance qualified in linked public note",
+      "status": "published-observation",
+      "evidence_scope": "registered weapon reader/executor observation",
+      "source": "protocol/linux-603-network-gs2.md",
+      "source_quote": "not evidence that the script returned 42",
+      "evidence_ids": [
+        "LNX-POS-603-NETWORK-POSITIVE-1"
+      ],
+      "manual": "manual/08-scripting/04-gs2-bytecode.md#848-network-gs2-on-linux-603",
+      "question": "E202/E207",
+      "claim": "Matching reader/executor program identity entered 0, reached 20 then 7, and returned.",
+      "limits": "Native return 3 is opaque; script return value and triggering event remain unknown.",
+      "superseded_by": "",
+      "source_date": "2026-11-09"
+    },
+    {
+      "claim_id": "linux603-continuation",
+      "input_scope": "Linux 6.03r7 x64, source-labelled selected executable; identity/provenance qualified in linked public note",
+      "status": "published-observation",
+      "evidence_scope": "same-program continuation-position observation",
+      "source": "protocol/linux-603-network-gs2.md",
+      "source_quote": "about 86 ms, not a verified 150 ms wall-clock delay",
+      "evidence_ids": [
+        "LNX-POS-603-NETWORK-POSITIVE-1"
+      ],
+      "manual": "manual/08-scripting/04-gs2-bytecode.md#848-network-gs2-on-linux-603",
+      "question": "E202/E207",
+      "claim": "A later entry for the owned program resumed at position 2 after the sleep handler.",
+      "limits": "No full snapshot/sleep/scheduler semantics or timing guarantee.",
+      "superseded_by": "",
+      "source_date": "2026-11-09"
+    },
+    {
+      "claim_id": "linux603-cache-crc-domain",
+      "input_scope": "Linux 6.03r7 x64, source-labelled selected executable; identity/provenance qualified in linked public note",
+      "status": "published-static",
+      "evidence_scope": "published selected writer/reader static path",
+      "source": "formats/linux-6x-class-cache.md#how-the-writer-and-reader-order-the-work",
+      "source_quote": "checks the CRC before it calls its inverse-side block helper.",
+      "evidence_ids": [
+        "LNX603-CLASS-CACHE-20261109"
+      ],
+      "manual": "manual/03-formats/08-caches.md",
+      "question": "E202",
+      "claim": "CRC covers the stored transformed body, before inverse-side processing.",
+      "limits": "No cipher identification or executed positive cache round-trip.",
+      "superseded_by": "",
+      "source_date": "2026-11-09"
+    },
+    {
+      "claim_id": "linux603-cache-caller-gate",
+      "input_scope": "Linux 6.03r7 x64, source-labelled selected executable; identity/provenance qualified in linked public note",
+      "status": "published-static",
+      "evidence_scope": "selected caller gate reread",
+      "source": "formats/linux-6x-class-cache.md#caller-gates-and-the-next-cache-observation",
+      "source_quote": "positive helper status from a fresh reader invocation",
+      "evidence_ids": [
+        "LNX603-CACHE-CALLER-GATES-20261122"
+      ],
+      "manual": "manual/03-formats/08-caches.md",
+      "question": "E202",
+      "claim": "Positive helper status and a fresh reader call are distinct gates; pending name can suppress another request.",
+      "limits": "Notification calls do not establish event delivery; no second request does not prove a cache hit.",
+      "superseded_by": "",
+      "source_date": "2026-11-22"
+    },
+    {
+      "claim_id": "linux603-positive-cache",
+      "input_scope": "Linux 6.03r7 x64, source-labelled selected executable; identity/provenance qualified in linked public note",
+      "status": "unknown",
+      "evidence_scope": "not measured by these published probes",
+      "source": "formats/linux-6x-class-cache.md#limits",
+      "source_quote": "Cache fixtures, request and response completion, malformed files and script execution were not tested.",
+      "evidence_ids": [
+        "LNX603-CLASS-CACHE-20261109",
+        "LNX603-CACHE-CALLER-GATES-20261122"
+      ],
+      "manual": "manual/03-formats/08-caches.md",
+      "question": "E202",
+      "claim": "Positive cache acceptance is not established by this source set.",
+      "limits": "Network-delivered execution cannot fill the cache-hit measurement cell.",
+      "superseded_by": "",
+      "source_date": "2026-11-09"
+    }
+  ],
+  "as_of": "2026-11-29"
+}
