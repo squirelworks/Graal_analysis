@@ -156,6 +156,8 @@ Caller-seeded analysis separately corroborates the generation routine's dimensio
 
 The selected existing-file initializer branch passes its generated output path through a stream helper and calls the reader with the same level object. The reader selects its text-level path from the eight-byte `GLEVNW01` content header, otherwise taking a classic path with `GR-V1.02`/`GR-V1.03` comparisons. The later write stage uses the current object's filename extension instead. Name preservation across intervening helpers, complete parsing/merge behavior, dynamic stream effects and native output remain open; no runtime test was performed [bin] (tools/classic-tools/developer-component-2001.md#selected-existing-level-reader-boundary).
 
+The selected red-tree stage now has a complete static eighteen-call stamp mapping: a six-by-five base and neighbor-dependent edge/corner overlays on the staggered six-tile mask grid. The mask's selected-colour sample and eight-by-ten scan gate active cells; the shared helper clips to world bounds, skips negative entries and stores sixteen-bit tile values at level-local cells. The numeric companion retains every selected condition, offset, dimension and row-major tile value. This is static mapping, not native output, rendered appearance or merge validation [bin] (tools/classic-tools/developer-component-2001.md#selected-red-tree-mask-and-stamp-mapping).
+
 GraalLevelGen builds levels from a picture. The rules below give how the picture is read [doc] (tools/classic-tools/graal-level-gen.md#what-the-operator-does).
 
 | Rule | Source |
