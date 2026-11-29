@@ -21,7 +21,7 @@ This static result covers the Windows 2.05 rev 2 executable with researcher-supp
 | Option | Observed consumer behavior |
 | --- | --- |
 | 16 | Face the dominant displacement axis; ties choose vertical. Probes use the resulting facing. |
-| 4 | Invoke broad blocking, temporarily making the moving NPC nonblocking to exclude itself. The query includes remote players, NPCs, bombs, an unidentified object collection, tiles and a conditional local-player body test. Eligibility remains partial. |
+| 4 | Invoke broad blocking, temporarily making the moving NPC nonblocking to exclude itself. The query includes remote players, NPCs, bombs, a chest-backed object collection, tiles and a conditional local-player body test. Selected chest-list and wrapper gates are traced below; full eligibility remains partial. |
 | 32 | Use the terrain-category predicate also reached by the `onwater` expression, corroborated by its name record and evaluator instructions. Classic-board tile IDs from 64 up to but not including 288 (64 ≤ id < 288) qualify; another board path uses a membership table. This is not a generic wall query. |
 | 8 | Queue `movementfinished` on normal completion or collision cancellation, without directly running its body. |
 | 64 | Select automatic character animation as described below. |
@@ -42,8 +42,19 @@ This static result covers the Windows 2.05 rev 2 executable with researcher-supp
 
 `[2.05][bin]` These are call-count and entry-selection transitions, not elapsed seconds. The selected updater contains event-processing calls before its final threshold comparison, so this description does not assert absence of callback side effects or re-entry. Its callers, real cadence, asset-defined thresholds, visible restart behavior and correspondence to flags in other editors/builds remain open. The earlier movement-step lab does not establish this animation updater's frequency.
 
+## Selected chest-list blocking and wrapper gates
+
+`[2.05][bin]` A further selected read identifies the formerly unnamed collection in this broad point query. The level text reader constructs a record for `CHEST`, parses its coordinate fields and appends it to the same list that the point query scans. The selected writer iterates that list with a `CHEST ` prefix. These producer, consumer and raw-literal bindings are retained under `MOVE-CHEST-BLOCKING-205R2-20261129` in [the evidence index](../docs/evidence-index.tsv); no client execution occurred.
+
+`[2.05][bin]` For ordinary finite coordinates, the selected list query returns the first record whose closed rectangle contains the point: from its stored x through x + 2, and y through y + 2, including the edges. The extent is bound to the original stored floating constant. It returns a negative result when no record matches. This selected query does not test an opened-state field; that is not a claim that every opened chest remains present, blocks in every other path, or behaves the same in other builds.
+
+`[2.05][bin]` The move option-4 wrapper first requires both the supplied local-player pointer and a resolved level to be nonnull. On its selected normal path it saves the moving actor's self-exclusion byte, sets it, sets a separate shared query byte, runs broad blocking, restores the actor byte and clears the shared byte. This reading does not establish exception-safe restoration or all aliasing/callback effects. The level resolver itself has an alternate context-selection branch; it is not assumed to always select the actor's own stored level.
+
+`[2.05][bin]` Only if broad blocking returned false does this wrapper consider the separate local-player body test. That call additionally requires a nonzero actor flag and equality of the actor and supplied player's selected level/context fields. The flag's complete producer/meaning and the body predicate's full geometry remain separate. Other collection eligibility, complete numeric-domain behavior, runtime collision and all other broad-query callers remain open.
+
+- [x] ~~Identify the chest-backed list and selected option-4 wrapper gates.~~
 - [x] ~~Bind the selected animation entry index, update counter and end-of-list transitions.~~
 - [x] ~~Decode the bounded 2.05r2 move queue and option consumer.~~
 - [ ] Measure caller scheduling frequency/catch-up and later event execution.
-- [ ] Complete collision eligibility, unidentified collection and remaining option/state coverage.
+- [ ] Complete the remaining actor/collection collision predicates and option/state coverage.
 - [ ] Establish overflow/nonfinite behavior and animation timing.
