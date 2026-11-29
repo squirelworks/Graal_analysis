@@ -25,7 +25,7 @@ _LEVELGEN = re.compile(
     r'^.+_([A-Za-z])-([0-9]+)\.(nw|graal|zelda)$',
     re.IGNORECASE,
 )
-_BLOCKS = ('HEIGHTMAP', 'RANDOMSEEDS')
+_BLOCKS = ('HEIGHTMAP', 'RANDOMSEEDS', 'HEIGHTS')
 
 
 @dataclass

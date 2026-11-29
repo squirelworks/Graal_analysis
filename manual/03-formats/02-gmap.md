@@ -80,6 +80,8 @@ In the three older Mac readers, `RANDOMSEEDS` stops columns below width but lets
 
 For Windows 4.04r2's matching-level branch, storage is limited to nine rows and nine values per row with fixed nine-value strides. Fewer than 81 supplied values do not by themselves cause rejection; excess values are not stored by this branch. Missing-cell defaults and numeric-error handling remain unmeasured. [bin] (formats/gmap-heights-404r2.md#reader-support)
 
+The derived level converter preserves named `HEIGHTS <level>` blocks through `HEIGHTSEND` as opaque bodies alongside coarse heights and random seeds. Authored parser/writer tests preserve repeated blocks and numeric spelling, isolate body text from top-level settings, and require a missing terminator to raise truncation. Line whitespace is canonicalized; these tool rules establish neither native numeric validation nor rendering, server handling or historical writer output [src][test] (formats/gmap-heights-404r2.md#derived-converter-preservation).
+
 An earlier version of the gmap note said 2.05 had no `GRMAP001` string; that was wrong, and the build catalogue also lists it for 2.05 [2.05] (formats/gmap.md#205).
 
 **Settled question, formerly E#606: Whether a gmap carries `HEIGHTS` blocks.** Whether gmaps hold per-level `HEIGHTS` blocks as well as the coarse `HEIGHTMAP`, beyond the builds already read, was open; a read of the gmap parser in each engine component settled it [bin] (formats/gmap-heights-by-component-2026-11-19.md).
