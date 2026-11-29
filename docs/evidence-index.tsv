@@ -1,4 +1,5 @@
 source_id	platform	evidence_kind
+MAC-PPC-404-BOARD-DECODE-20261129	macos	selected-exact-input-static-packed-token-byte-reader-and-text-board-stores
 TILEDEF-RECORDS-205R2-222-20261129	windows	selected-exact-input-static-definition-record-overlay-consumer-comparison
 MOVE-CHEST-BLOCKING-205R2-20261129	windows	selected-exact-input-static-chest-list-producer-point-query-and-move-wrapper
 MOVE-ANIMATION-205R2-20261129	windows	selected-exact-input-static-animation-setter-updater-and-render-index-path

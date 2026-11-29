@@ -93,7 +93,27 @@ unopened setup helper.
 - There is no `GR-V1.04` comparison in this routine.
 - An unknown header that is not `GLEVNW01` also takes the common path.
 
-[inf] So these comparisons are not a whitelist of accepted versions, and they do not show that 1.04 files are rejected. The value 12 or 13 is not proven to be a tile bit width. Its meaning needs the helper that receives it. This routine chooses a path; it is not a decoder.
+[inf] So these comparisons are not a whitelist of accepted versions, and they do not show that 1.04 files are rejected. This dispatcher alone did not establish the meaning of 12 or 13. The selected downstream reading below now binds it to packed token extraction, not an unqualified literal tile-ID width.
+
+## Selected packed board helper
+
+[bin] A further execution-free reading of the same exact retained Mac 4.04r2-labelled input follows the common board helper, its byte reader and the selected text handler. Fresh identity, original byte ranges and PowerPC instruction records are associated with `MAC-PPC-404-BOARD-DECODE-20261129` in [the evidence index](../docs/evidence-index.tsv). This does not authenticate the archive's release label or transfer results to the other three Mac inputs.
+
+[bin] The helper uses the supplied 12 or 13 to construct a low-bit token mask and a highest-token-bit control mask. It accumulates unsigned input bytes into a bit buffer, extracts a token from its low bits and consumes the supplied number of bits. The parameter therefore controls the packed **token width**. Because a token includes a control bit, it is not simply the width of every literal tile value.
+
+[bin] A control token loads a repetition count from its low eight bits and can set a latched paired-value flag. The count-one path performs a single 16-bit store before the paired-state branch is considered. Other selected branches repeat one value or retain a first value and emit first/second pairs. Single-value paths stop at a count of 4096 entries; the pair path checks room for two. The helper tests completion against that output count. This is a finite normal-path reading, not a complete grammar for every control-token sequence.
+
+[bin] The separate input helper copies bytes, advances its cursor and returns a byte count; it does not perform the bit extraction. Its copy is bound to the executable's `memcpy` import. The board helper does not inspect each returned byte count, and the dispatcher proceeds to later helpers without using the board helper's completion result as an immediate rejection gate. Thus these selected paths establish neither defined short-input behavior nor whole-file acceptance, destination allocation or rendering. No files were executed or malformed cases tested.
+
+## Selected text BOARD record path
+
+[bin] The selected text handler compares its header against `GLEVNW01` and `GSERVL01`. Its header and token helpers check equal string lengths and use the bound `strlen` and `memcmp` imports; the header helper returns the inverse Boolean of the token helper. This establishes the shown comparisons, not complete line reading, normalization, case handling or file acceptance.
+
+[bin] After removing a `BOARD` token, the selected branch requires at least five remaining fields. It converts the first four and retrieves the fifth as row text. In the ordinary BOARD field order, those results are x, y, width, target index and encoded row. The fourth result is used: it participates in a collection-size request and indexed lookup, and the selected path continues only with a nonnull target record. The full collection/allocation helper remains untraced; arbitrary layer compatibility is not established.
+
+[bin] The selected row path compares x and y with 0 through 63, requires a positive width, compares x plus width with 64, and checks that the row text has at least twice the width. For each position it looks up two characters in a shared mapping object. Two nonnegative lookup results are combined as first shifted left six bits plus second, then stored as a 16-bit value at the target row position. The exact mapping alphabet and its initialization are not bound here, so this is not a fresh complete base64-alphabet or numeric-domain specification. Stores are incremental; no all-or-none row behavior is claimed.
+
+[bin] The original function-size metadata did not cover the handler's normal loop exits. Additional selected instructions bind the shared normal return; trailing instructions belonging to the next function are excluded. Other record branches, exception effects, full tokenizer/conversion semantics, accepted malformed input and successful loading remain outside this result. The packed helper and text BOARD path are separate from the gmap height storage and runtime questions above.
 
 ## Limits
 
@@ -106,7 +126,8 @@ unopened setup helper.
 - [ ] Positive control: an unchanged reader, reached naturally, returns successfully on a known-good map. Then vary only the height data in a one-cell map written for the test. Record storage and rendering separately.
 - [x] ~~Check the `RANDOMSEEDS` row comparison against retained assembly in v3, 4.04r2 and 4.20r6.~~ [Assembly follow-up](#randomseeds-assembly-follow-up).
 - [ ] Trace caller-enforced dimensions and input extent, and constructor or prior-buffer state, for the assembly-confirmed `RANDOMSEEDS` boundary.
-- [ ] Open the board helper that receives 12 or 13, and the `GLEVNW01` handler.
+- [x] ~~Open the board helper that receives 12 or 13, and the `GLEVNW01` handler.~~ [Packed-token role](#selected-packed-board-helper) and [selected text BOARD stores](#selected-text-board-record-path); finite static paths only.
+- [ ] Establish the remaining text-record callees, mapping alphabet, complete conversion/reader behavior and runtime acceptance separately.
 
 ## Evidence
 
@@ -116,6 +137,7 @@ owner-held.
 
 - `MAC-PPC-V3-GMAP-SCRIPT-20261109-R1`
 - `MAC-PPC-404-GMAP-BOARD-20261109-R1`
+- `MAC-PPC-404-BOARD-DECODE-20261129`
 - `MAC-PPC-420-GMAP-SCRIPT-20261109-R1`
 - `MAC-PPC-V5-GMAP-GANI-20261109-R1` (its gmap part; the animation part is in
   [the v5 animation-group note](../client-internals/macos-v5-animation-group-lifecycle.md))
