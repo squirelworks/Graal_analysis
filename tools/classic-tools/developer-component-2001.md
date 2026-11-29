@@ -120,6 +120,33 @@ loading or other generation helpers, nor that arbitrary input names are retained
 Dynamic stream effects, merge correctness, exception paths and native file output
 remain open. No generator was executed for this follow-up. **[bin]**
 
+## Selected animation flag read and write paths
+
+The animation editor from this exact component has a selected text-reader path
+for `LOOP`, `CONTINUOUS`, `SINGLEDIRECTION` and `SETBACKTO`. The paired component
+representations contain the same editor bytes; no grammar from a later editor
+is transferred here. This is a bounded instruction and literal-data read, not
+an executed import or save. **[bin]** Evidence: `DEV-ANIMATION-FLAGS-20261129`.
+
+On the selected read path, the three flag keywords set separate Boolean fields.
+The single-direction case also changes a local direction-count value from its
+initial four to one. The `SETBACKTO` branch checks whether an argument remains
+after the keyword was removed, then copies the first remaining token into its
+target string. Complete tokenization, quoting, malformed input, repeated-command
+precedence and downstream playback behavior are not established. **[bin]**
+
+The selected reset helper clears those three fields and the target string before
+the reader processes its lines. The writer checks the same fields independently
+and submits enabled keyword lines in `LOOP`, `CONTINUOUS`, `SINGLEDIRECTION`
+order. It submits `SETBACKTO ` plus the target only when the string length is
+positive. Thus these flags are not a mutually exclusive writer choice. **[bin]**
+
+The selected tail submits `ANIEND`, then dispatches the assembled line list
+with the object's filename. The virtual output operation and all file-system
+effects have not been traced or executed: this is not proof of a successful
+disk write. No complete animation/movie grammar, timing, renderer or runtime
+round-trip claim follows from these selected branches. **[bin]**
+
 ## Limits and implementation use
 
 - [x] Trace the selected Generate World action to the colour classifier and
@@ -128,8 +155,10 @@ remain open. No generator was executed for this follow-up. **[bin]**
 - [x] ~~Bind the selected existing-file initializer branch to the reader's header selection.~~ [Selected boundary](#selected-existing-level-reader-boundary).
 - [ ] Establish name preservation through loading and generation, dynamic stream
   effects, merge correctness and successful MNG decoding before claiming them.
-- [ ] Establish exact-build animation-editor format behavior. No movie grammar
-  from a later editor is attributed to this component.
+- [x] Trace the selected exact-editor flag reader and conditional writer;
+  [bounded result](#selected-animation-flag-read-and-write-paths).
+- [ ] Establish the wider exact-build animation/movie grammar, tokenization,
+  errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
 The package identity is useful when choosing version-specific evidence. The
 generator help and interface are candidates for the image-to-world tool contract,
