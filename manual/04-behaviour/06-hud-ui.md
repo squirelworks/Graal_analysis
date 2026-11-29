@@ -67,6 +67,8 @@ One list holds every weapon. The rules below give how entries are added, selecte
 | built-in weapons | of the 25-entry item table, only ids 7 bow, 8 bomb, 12 superbomb, 20 fireball, 21 fireblast, 22 nukeshot and 23 joltbomb are weapons; the name is the item name with a capital first letter | [2.05] (client-internals/status-display.md#built-in-weapons) |
 | images | `wbowi1` to `wbowi4` and `wbomb1` to `wbomb3` (`.gif` in 2.05); 2.22 asked for the same names as `.png` | [2.05][lab][2.22] (client-internals/status-display.md#built-in-weapons) |
 
+The item-ID/image table above is the selected 2.05 rev 2 static answer. The separate 2.22 lab did not isolate ID 8's image request; do not infer that result from the earlier table or treat item IDs as weapon-list indices. The original open question is reconciled with these limits [doc] (client-internals/decomp-findings-2026-10-25-k/02-save-folders-by-build.md#existing-default-weapon-evidence).
+
 ### 4.6.1.5 Not measured
 
 Some of the status display has not been read. The table lists what is still unmeasured, so a reader does not take the 2.05 layout as proven for other builds [cap] (client-internals/status-display.md#not-read).
