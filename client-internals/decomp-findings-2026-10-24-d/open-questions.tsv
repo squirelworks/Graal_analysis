@@ -3,11 +3,11 @@ per-player field in hurt packet path	attacker field must equal victim field; mea
 status bit 0x20	answered: the hidesword timer (see ../status-bit-0x20.md)	done
 sword knockback	answered for the general attacker-to-victim direction by the later static study (../decomp-findings-2026-10-25-k/01-knockback-and-packet-hits.md#knockback-of-a-hit); exact per-build arguments/fallback comparison and sword-specific runtime confirmation remain open	done - bounded prior-evidence reconciliation
 other hurt callers	answered for bombs, arrows, thrown objects and baddy touch (see ../damage-sources.md); baddy projectiles not read	low
-guild test on hurt packet	not shown to apply	low
+guild test on hurt packet	answered for selected 2.05 rev 2 packet 40 by prior E310 guild-rejection controls (03-hit-gates-and-open-points.md#existing-hurt-message-lab-follow-up); packet 46 runtime and other revisions remain separate	done - bounded prior-evidence reconciliation
 gmap list order and update timing	decides whether entering a gmap from outside saves	medium
 end-of-respawn save	stores respawn point or death spot online?	high
 entry rule in 2.00-2.04	answered: same steps as 2.05, group test included (see 02)	done
 entry rule in 2.1 test builds	not read; inferred from missing constant	medium
 offline default start axis order	tutorial level named, axes unknown	low
 CURPOWER on damage	unknown whether the client sends it	low
-lab	nothing seen on a wire	high
+lab	partial: prior 2.22 packet-40 controls and 2.05 rev 2 E310 observations exist; untested shared gates, packet 46 and wider-build equivalence remain open (03-hit-gates-and-open-points.md#existing-hurt-message-lab-follow-up)	high
