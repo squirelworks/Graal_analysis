@@ -4,6 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import convert  # noqa: E402
@@ -332,6 +334,41 @@ def test_reader_keys_survive_a_gmap_rewrite(tmp_path):
     assert loaded.names == [['only.nw']]
     assert loaded.mapimg == 'overview.png'
     assert loaded.no_auto_mapping is True
+
+
+def test_named_gmap_height_blocks_survive_rewrite(tmp_path):
+    rows = ['+1.00,-2.5,3e-2,0,0,0,0,0,0'] * 9
+    blocks = ['HEIGHTMAP', '0,1', '2,3', 'HEIGHTMAPEND']
+    for name in ('only.nw', 'only.nw', 'other.nw'):
+        blocks.extend(['HEIGHTS ' + name, *rows, 'HEIGHTSEND'])
+    blocks.extend(['RANDOMSEEDS', '17', 'RANDOMSEEDSEND'])
+    text = '\n'.join([
+        'GRMAP001', 'WIDTH 1', 'HEIGHT 1', 'LEVELNAMES',
+        '"only.nw"', 'LEVELNAMESEND', *blocks, 'MAPIMG after.png', '',
+    ])
+    src, dst = tmp_path / 'in.gmap', tmp_path / 'out.gmap'
+    src.write_bytes(text.encode('latin-1'))
+    assert convert.convert(src, dst) == []
+    loaded = gmapio.loads(dst.read_bytes())
+    assert loaded.extra == blocks
+    assert loaded.names == [['only.nw']]
+    assert loaded.mapimg == 'after.png'
+    assert gmapio.dumps(gmapio.loads(gmapio.dumps(loaded))) == dst.read_bytes()
+
+
+def test_unterminated_named_height_block_is_truncated():
+    text = 'GRMAP001\nWIDTH 1\nHEIGHT 1\nHEIGHTS only.nw\n1,2,3\n'
+    with pytest.raises(Truncated, match='HEIGHTSEND missing'):
+        gmapio.loads(text)
+
+
+def test_named_height_body_is_opaque_to_converter():
+    # Preservation is not validation of the original client's numeric grammar.
+    text = ('GRMAP001\nWIDTH 1\nHEIGHT 1\nHEIGHTS only.nw\n'
+            'MAPIMG body-text\nHEIGHTSEND\nMAPIMG actual.png\n')
+    loaded = gmapio.loads(text)
+    assert loaded.extra == ['HEIGHTS only.nw', 'MAPIMG body-text', 'HEIGHTSEND']
+    assert loaded.mapimg == 'actual.png'
 
 
 def test_cli_says_zelda_has_no_npc_section(tmp_path):

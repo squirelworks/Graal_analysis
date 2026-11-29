@@ -36,6 +36,23 @@ that the original Windows package shipped that file, that Windows rendered it,
 or that a server processed those blocks. No client or server run was added by
 this fixture check or by publication.
 
+## Derived converter preservation
+
+The repository's [level converter](../tools/level-convert/README.md#a-gmap-is-a-directory)
+now groups named `HEIGHTS <level>` blocks through `HEIGHTSEND`, alongside its
+existing coarse-height and random-seed blocks. Its authored tests exercise a
+real parser/writer rewrite with coarse and repeated named blocks, unchanged
+numeric spellings and subsequent top-level settings. **[src][test]**
+
+The converter preserves block bodies opaquely and reports a missing terminator
+as truncation. A body line resembling a top-level setting remains body text;
+this deliberately tests preservation rather than native numeric validity.
+Whitespace around lines and overall file ordering follow the converter's
+existing canonicalization. No byte-identical file rewrite, native acceptance,
+rendering, server processing or original writer output is established. The
+Windows reader and archived Mac fixture above retain their original evidence
+attribution. **[src][test]**
+
 ## Correction and limits
 
 The earlier exclusive claim that `HEIGHTS` belongs only inside level files is

@@ -69,6 +69,15 @@ as quoted CSV, then `MAPIMG`, `MINIMAPIMG`, `NOAUTOMAPPING`, `LOADFULLMAP`,
 `LOADATSTART`. Generator lines (`GENERATED`, `HEIGHTMAP`, …) are kept and
 are not turned into cells. `GENERATED` is not expanded.
 
+Named `HEIGHTS <level>` through `HEIGHTSEND` blocks are preserved as opaque
+blocks alongside `HEIGHTMAP` and `RANDOMSEEDS`. Repeated names, block order and
+numeric spelling are kept; surrounding line whitespace is canonicalized as for
+the other extra blocks. An unterminated named block is a truncation error.
+The converter does not validate native numeric grammar, grid sizes, level-name
+binding or rendering: even a body line resembling a top-level setting remains
+inside the block. These are derived-tool rules, not original-client rejection
+rules. See [the scoped height note](../../formats/gmap-heights-404r2.md#derived-converter-preservation).
+
 Build one from a directory. Either `grid.txt` (this tool's index, not a
 client file):
 
