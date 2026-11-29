@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from check_ledger import descriptor_body, validate_claims, validate_vectors
+from check_ledger import descriptor_body, reference, validate_claims, validate_vectors
 
 class LedgerTests(unittest.TestCase):
     def setUp(self):
@@ -29,6 +29,11 @@ class LedgerTests(unittest.TestCase):
         for field, value, message in [("source_quote", "removed text", "quote"), ("source", "source.md#absent", "anchor"), ("source", "../outside.md", "inside")]:
             row = copy.deepcopy(self.row); row[field] = value
             self.assertTrue(any(message in e for e in self.check([row])), field)
+    def test_source_anchor_fences_and_duplicate_headings(self):
+        (self.root / "headings.md").write_text("# Repeat\n\n```text\n# Phantom\n```\n\n# Repeat\n", encoding="utf-8")
+        self.assertIsNotNone(reference(self.root, "headings.md#phantom")[0])
+        self.assertIsNone(reference(self.root, "headings.md#repeat")[0])
+        self.assertIsNone(reference(self.root, "headings.md#repeat-1")[0])
     def test_supersession_target_and_cycle_rejected(self):
         row = copy.deepcopy(self.row); row.update(status="superseded", superseded_by="absent")
         self.assertTrue(any("target" in e for e in self.check([row])))

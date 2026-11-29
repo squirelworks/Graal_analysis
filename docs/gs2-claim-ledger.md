@@ -26,7 +26,7 @@ python tools/research-ledger/check_ledger.py
 python -m unittest discover -s tools/research-ledger -p 'test_*.py' -v
 ```
 
-The standard-library checker verifies source/manual paths and heading anchors, exact quoted source text, evidence-ID resolution, required fields/dates/statuses, duplicate IDs and explicit supersession without cycles. It does not decide whether a behavioral claim is true. Valid structure is not independent native verification.
+The standard-library checker reuses the existing manual source-anchor helper (including code-block exclusion and duplicate headings) and verifies source/manual paths and supported anchors, exact quoted source text, evidence-ID resolution, required fields/dates/statuses, duplicate IDs and explicit supersession without cycles. It does not decide whether a behavioral claim is true. Valid structure is not independent native verification.
 
 [Six authored vectors](../tools/research-ledger/descriptor-vectors.json) exercise one bounded arithmetic contract after the descriptor length has already been decoded. The first two bytes are opaque placeholders: no wire-integer encoding is specified or tested. Descriptor and body bytes are arbitrary authored examples, not copied client scripts or asserted valid GS2 programs. The nonempty example distinguishes body start H+2 from the old absolute-H interpretation; empty descriptor, exact end and truncated cases retain explicit outcomes.
 

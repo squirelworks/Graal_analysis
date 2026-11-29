@@ -5,9 +5,12 @@ import csv
 from datetime import date
 import json
 from pathlib import Path
-import re
+import sys
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/manual"))
+from source_fragments import source_anchors  # noqa: E402
 STATUSES = {"published-observation", "published-static", "unknown", "superseded"}
 FIELDS = {"claim_id", "source_date", "input_scope", "status", "evidence_scope", "source", "source_quote", "evidence_ids", "manual", "question", "claim", "limits", "superseded_by"}
 
@@ -20,9 +23,14 @@ def reference(root: Path, value: str) -> tuple[str | None, str]:
         return "reference does not resolve inside repository", ""
     text = target.read_text(encoding="utf-8")
     if anchor:
-        headings = re.findall(r"^#{1,6} +(.+)$", text, re.M)
-        anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
-        if anchor not in anchors:
+        index = source_anchors(text)
+        if index["unsupported"]:
+            return "heading anchor cannot be checked: unsupported Markdown", text
+        try:
+            decoded = unquote(anchor, encoding="utf-8", errors="strict")
+        except UnicodeDecodeError:
+            return "heading anchor is not valid UTF-8", text
+        if decoded not in index["automatic"] and decoded not in index["custom"]:
             return "heading anchor does not resolve", text
     return None, text
 
