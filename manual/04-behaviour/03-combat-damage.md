@@ -256,6 +256,8 @@ A hit pushes the player back. The rules below give the vector, the steps and wha
 | sword direction | the victim's centre minus the attacker's point (halved before normalising, where 2.00 and 2.02 keep it) | [2.05] (client-internals/decomp-findings-2026-10-25-k/01-knockback-and-packet-hits.md#knockback-of-a-hit); [2.00][2.02] (client-internals/combat-200-204.md#the-same-in-every-build-200-to-205-rev-2) |
 | live | a touch NPC moved the player from (29.5, 48) to (28.79, 52.95), 5.0 tiles, along the line from the NPC image centre to the player's centre | [live][2.05] (client-internals/player-mannerisms-live.md#hurt-knockback-and-blinking-live) |
 
+The original sword-vector question is answered at the general-direction level by the later static study [bin] (client-internals/decomp-findings-2026-10-25-k/01-knockback-and-packet-hits.md#knockback-of-a-hit). Exact call-argument and zero-vector fallback comparisons across the earlier-build and later-build groups remain open; the live touch-NPC result above is not a sword-specific lab confirmation [doc] (client-internals/decomp-findings-2026-10-24-d/03-hit-gates-and-open-points.md#existing-sword-direction-follow-up).
+
 The twelve points, offsets from (x, y), three per edge of a box 0.6 to 2.4 across and 1.1 to 2.9 down, centred on (x + 1.5, y + 2):
 
 | Point | x offset | y offset | Source |
