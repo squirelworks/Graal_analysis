@@ -26,5 +26,20 @@ One difference: 2.05 returns -1 for both indices when there is no current gmap. 
 ## After the respawn
 The respawn routine moves the player (same-level shortcut or a level change), then calls the same save routine once more, unconditionally. If the warp completed in the same call, this stores the respawn point itself. If an online level change finishes later, the stored point could be the spot where the player died. Not resolved.
 
+## Existing entry and seam lab results
+
+The prior [E314 gmap-entry lab](../../protocol/lab-appe-hosta-2026-11-20.md#gmap-entry-on-222-e314-e13)
+answers selected observable outcomes: on 2.22, entering a two-by-two gmap from
+a plain level saves the entry point; after crossing the x seam and dying,
+the client still requests that entry point. The same report records 2.17.1
+requesting the entry point after death in the first cell. **[lab]**
+
+These prior tests do not establish the construction order of the list used
+by the static predicate, when that list is replaced relative to the save
+call, or dynamic reload behavior. The selected results must not be promoted
+to those ordering facts or to behavior of other builds. No new native read
+or lab run is added by this reconciliation.
+
 ## Open
-See 03.
+See 03; gmap list construction/update ordering remains open despite the
+selected observable entry-save results above.
