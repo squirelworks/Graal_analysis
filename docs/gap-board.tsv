@@ -393,7 +393,7 @@ G391	version-profiles/windows-404r2-teardown.md	line 75	Establish a complete con
 G392	version-profiles/windows-404r2-teardown.md	line 76	Validate each selected mechanic with before/after state and captured user action.	lab	Win10 VM on lab host B or Linux VM (Wine)	medium	free
 G393	version-profiles/windows-404r2-teardown.md	line 77	Record harness and fixture digests at capture start for reproducible follow-up.	lab	Win10 VM on lab host B or Linux VM (Wine)	medium	free
 G394	version-profiles/windows-v4-import-provenance.md	line 43	Resolve package provenance before authenticating a vendor release label.	static+lab	Win10 VM on lab host B or Linux VM (Wine)	medium	free
-G395	client-internals/decomp-findings-2026-10-24-d/open-questions.tsv	row 4	sword knockback	static	static: cloud or a host (lab host A/B)	medium	free
+G395	client-internals/decomp-findings-2026-10-24-d/03-hit-gates-and-open-points.md	Existing sword-direction follow-up	Later published static study answers general attacker-to-victim sword direction; exact cross-build arguments/fallback comparison and sword-specific runtime confirmation remain open. Prior evidence only.	static	static: cloud or a host (lab host A/B)	medium	done - bounded prior-evidence reconciliation
 G396	client-internals/decomp-findings-2026-10-24-d/open-questions.tsv	row 6	guild test on hurt packet	static	static: cloud or a host (lab host A/B)	medium	free
 G397	client-internals/decomp-findings-2026-10-24-d/open-questions.tsv	row 7	gmap list order and update timing	static	static: cloud or a host (lab host A/B)	medium	free
 G398	client-internals/decomp-findings-2026-10-24-d/open-questions.tsv	row 10	entry rule in 2.1 test builds	static	static: cloud or a host (lab host A/B)	medium	free

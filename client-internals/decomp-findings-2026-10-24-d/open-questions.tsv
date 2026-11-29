@@ -1,7 +1,7 @@
 topic	what is open	importance
 per-player field in hurt packet path	attacker field must equal victim field; meaning untraced	high
 status bit 0x20	answered: the hidesword timer (see ../status-bit-0x20.md)	done
-sword knockback	vector not read off	medium
+sword knockback	answered for the general attacker-to-victim direction by the later static study (../decomp-findings-2026-10-25-k/01-knockback-and-packet-hits.md#knockback-of-a-hit); exact per-build arguments/fallback comparison and sword-specific runtime confirmation remain open	done - bounded prior-evidence reconciliation
 other hurt callers	answered for bombs, arrows, thrown objects and baddy touch (see ../damage-sources.md); baddy projectiles not read	low
 guild test on hurt packet	not shown to apply	low
 gmap list order and update timing	decides whether entering a gmap from outside saves	medium
