@@ -10,7 +10,7 @@ All six builds use one save routine with the same shape. **[bin]**
 2. If the name already resolves to a file on disk through the client's name index, that file is replaced where it is.
 3. Otherwise a folder is chosen by name, compared without case:
    - `.wav` goes to `sounds`.
-   - **ver9 onward only:** `.gmap` goes to `maps`, and so does a name that contains `map` and ends `.txt`, `.gif`, `.png` or `.mng`.
+   - **In the examined ver9, ver10, ver13 and v22 images:** `.gmap` goes to `maps`, and so does a name that contains `map` and ends `.txt`, `.gif`, `.png` or `.mng`. The selected ver7 and ver8 classifiers lack this branch.
    - Everything else goes under `levels`:
      - `bomys` for names starting `bomy` or `b_`;
      - `ganis` for `.gani`;
@@ -27,7 +27,9 @@ All six builds use one save routine with the same shape. **[bin]**
 | ver9 (2.1.0.0) | 2001-10-30 | `GNW03081` | yes, already in the 2.17.1 to 2.31 form |
 | ver10, ver13, v22 | later | see `graal2002-and-140-builds.md` | yes, the same rule |
 
-So the `maps` save rule first appears in ver9. It comes before the gmap loader: the gmap code and `loadgmaps.txt` are absent from all of 2.1.0.0 to 2.1.0.4 (`static-reads-appendix-e-2026-11-19.md`). 2.12 to 2.16 have no binary (#439). Every 2.1.0.x from ver9 on and every client from 2.17.1 on carries the rule, so those builds very probably have it too. **[inf]**
+Among these six examined Graal 2002 images, ver9 is the earliest dated image with this branch. The separately examined public-labelled 2.1.0.0 image also has it in the [seven-image comparison](decomp-findings-2026-10-25-k/02-save-folders-by-build.md#layouts). That comparison concerns new destinations: an existing file is still written to its original path, bypassing folder reclassification. Neither comparison establishes the first introduction of the rule or the retail 2.12–2.16 classifiers. **[bin]**
+
+The separate `maps/parts` read-path builder below is already present in ver7 and is not the new-file save classifier. The [release-note summary](feature-timeline.md) credits 2.14 with gmap auto-download **[doc]**; that documentary feature claim does not identify the destination directory or prove a particular classifier. No new native read or runtime test was performed for this wording reconciliation.
 
 ## When folders are made
 
