@@ -120,6 +120,38 @@ loading or other generation helpers, nor that arbitrary input names are retained
 Dynamic stream effects, merge correctness, exception paths and native file output
 remain open. No generator was executed for this follow-up. **[bin]**
 
+## Selected red-tree mask and stamp mapping
+
+The selected root calls the colour-mask builder with the red-tree selector,
+then the red-tree stamp stage. For ordinary positive level counts, the mask
+dimensions cover the world in six-tile steps, rounded up. At mask position
+`(i,j)`, let `s = -1` for odd `j`, otherwise `s = 0`, and let the tile
+origin be `(a,b) = (6*i + 3*s - 1, 6*j)`. The mask requires the sample at
+`(a+4,b+2)` to match the selected colour. It scans an eight-by-ten sample
+rectangle from that origin; a nonnegative sample matching neither selector zero
+nor the selected colour excludes the cell. Negative sampler results do not
+themselves exclude it. These are selected static predicates, not measured image
+decoding or generation results. **[bin]** Evidence: `DEV-RED-TREE-STAMPS-20261129`.
+
+For an active cell, six neighboring mask cells select the stamps. Left and right
+are `(i-1,j)` and `(i+1,j)`. On either adjacent row, the left neighbor is
+`(i+s,j-1)` or `(i+s,j+1)`, and the right neighbor is one position farther right.
+Out-of-range neighbors are treated as absent. The complete selected call order,
+conditions, offsets from `(a,b)`, dimensions and row-major tile values are in
+the [eighteen-stamp numeric companion](developer-red-tree-stamps.tsv). Every
+active cell begins with a six-by-five base stamp; edge and corner stamps then
+depend on these neighbor values. Overlapping selected writes occur in that
+order; this is not an assertion that all writes are disjoint. **[bin]**
+
+The shared stamp helper reads width and height from each selected table, clips
+destinations to the world rectangle, and skips negative tile entries. It maps
+each remaining destination to its level and local 64-by-64 cell, then writes
+the tile's low sixteen bits through the selected setter. A negative entry is a
+skip, not a tile assignment or a new passability classification. This completes
+the selected static mask/neighbor/stamp mapping only. Native file output,
+rendered appearance, image-loader behavior, merge effects and exceptional paths
+remain unverified. No generator was run for this follow-up. **[bin]**
+
 ## Selected animation flag read and write paths
 
 The animation editor from this exact component has a selected text-reader path
@@ -151,7 +183,8 @@ round-trip claim follows from these selected branches. **[bin]**
 
 - [x] Trace the selected Generate World action to the colour classifier and
   serializer branch; [static path](#selected-static-generation-path).
-- [ ] Establish the complete red-tree stamp/tile mapping and native output.
+- [x] ~~Trace the selected red-tree mask, neighbor conditions and stamp tile mapping.~~ [Static mapping](#selected-red-tree-mask-and-stamp-mapping).
+- [ ] Establish native red-tree output and rendered appearance separately.
 - [x] ~~Bind the selected existing-file initializer branch to the reader's header selection.~~ [Selected boundary](#selected-existing-level-reader-boundary).
 - [ ] Establish name preservation through loading and generation, dynamic stream
   effects, merge correctness and successful MNG decoding before claiming them.
