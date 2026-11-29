@@ -7,7 +7,7 @@ guild test on hurt packet	answered for selected 2.05 rev 2 packet 40 by prior E3
 gmap list order and update timing	partial: prior E314 lab answers selected 2.22 outside-entry and x-seam respawn outcomes plus 2.17.1 first-cell death; exact list construction/update ordering relative to entry-save and dynamic reload remain open (02-respawn-entry-save.md#existing-entry-and-seam-lab-results)	medium
 end-of-respawn save	stores respawn point or death spot online?	high
 entry rule in 2.00-2.04	answered: same steps as 2.05, group test included (see 02)	done
-entry rule in 2.1 test builds	not read; inferred from missing constant	medium
+entry rule in 2.1 test builds	answered for the originally named test 2/test 3 by prior E315 static entry-decision study; no runtime or wider-build equivalence claim (02-respawn-entry-save.md#existing-test-build-entry-save-follow-up)	done - bounded prior-evidence reconciliation
 offline default start axis order	tutorial level named, axes unknown	low
 CURPOWER on damage	unknown whether the client sends it	low
 lab	partial: prior 2.22 packet-40 controls and 2.05 rev 2 E310 observations exist; untested shared gates, packet 46 and wider-build equivalence remain open (03-hit-gates-and-open-points.md#existing-hurt-message-lab-follow-up)	high
