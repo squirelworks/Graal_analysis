@@ -18,7 +18,7 @@ Read in 2.05 rev 2 and 2.22. In this order:
 2. the victim is hurtable (not already hurt, not dead, not swimming);
 3. the victim's AP is not 100;
 4. the level has not run no-player-killing;
-5. the attacker's once-a-second stamp: the second of the day is compared with the one stored for that attacker and stored; the table is shared by the sword and both packets, and the store happens before the guild test;
+5. the attacker's once-a-second stamp on the selected hurt-message path is compared and stored before the guild test. The original static interpretation described it as shared with the sword; the later selected 2.05 rev 2 E310 lab distinguishes the sword and packet-40 stamp behavior (see the qualification below);
 6. the guild test: the first bracket pair in the attacker's nickname must not occur in the victim's nickname;
 7. for the packets, the per-player field test (below);
 8. packet 40: the squared distance between the two X/Y positions is at most 100 (ten tiles). Packet 46: the box test below.
@@ -38,3 +38,12 @@ Packet 40 is dropped unless a link integer on the attacker equals the same integ
 - ~~Whether the respawn routine's second entry save lands on the death spot online~~ — closed in [`../lab-captures-2026-10-25/01-damage-chest-respawn-weapons.md`](../lab-captures-2026-10-25/01-damage-chest-respawn-weapons.md) §D (stays the entry point).
 - ~~Whether the real client sends CURPOWER after damage~~ — closed in the same lab note §C.
 - ~~Packet 40's per-player owner/parent field with a horse or similar (still needs a capture).~~ Closed in [`../decomp-findings-2026-10-25-e/04-name-index-case-link.md`](../decomp-findings-2026-10-25-e/04-name-index-case-link.md): a horse does not change the link.
+
+## Prior selected lab qualification
+
+The E310 2.05 rev 2 controls
+confirmed the selected guild gate and distinguished packet and sword timing
+behavior in the tested build. The earlier shared-stamp interpretation must
+not override those measured controls. This correction uses prior evidence,
+not a new run; packet-46 runtime behavior and equivalence in other builds
+remain open.
