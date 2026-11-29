@@ -5,5 +5,5 @@ carrying pose and where the carried object is drawn	open	not read
 probe point for chests and signs	open	assumed equal to the A-key probe; the lift probe is read
 which glove property value the server sends	open	the wire property was not matched
 position snapping after a step	settled	the later static walking study specifies post-step snapping (../decomp-findings-2026-10-25-m/01-walking-rule.md#after-every-step), carried in manual 4.2.4; prior evidence only, no new runtime validation
-speed factors for swimming and carrying	open	not read; only 1.0 on foot and 1.2 fast were read
+speed factors for swimming and carrying	settled	prior E302 2.05 rev 2 lab measures tested carrying objects and water controls at 1.0, with riding 0.8 and sleep-slot match 0.4 separately identified (../../protocol/lab-appe-hostb-2026-11-20c.md#walking-speed-on-205-e302; ../../protocol/lab-appe-hostb-2026-11-20d.md#walking-speed-factor-04-on-205-e302); no new lab or later-build equivalence
 the two A-key probe points near chests by tile id	open	chest-by-tile front tile vs chest-by-record distance: exact points not read
