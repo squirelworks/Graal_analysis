@@ -23,7 +23,10 @@ First action of the A key (checked before pulling a block). Glove power `g` allo
 a bare hand the first two (bush, 512 block), power 1 adds the 684 block,
 power 2 the rock and the 990 block. A match replaces the four tiles with the
 entry's "left" tiles (array 12) and the player carries an object. The throw,
-its flight and landing, and the carrying pose were not read.
+its flight and landing, and the carrying pose were not read in this initial
+study. The later [selected 2.05 rev 2 live/video study](../player-mannerisms-live.md#lifting-carrying-hiding-and-throwing-live)
+records the carry/carrystill poses and qualitative object placement; exact
+pixel offsets and the drawing implementation are not established by that result.
 
 ## Chests
 

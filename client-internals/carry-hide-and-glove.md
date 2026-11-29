@@ -19,3 +19,20 @@ Date: 2026-10-29. Read from the 2.05 rev 2 client; tile lists from the 2.22 inst
 * Every player starts at **glove 1** (bush, sign, pot). The `glove1` item raises the power to at least 2 (adds the light stone), `glove2` to at least 3 (the black stone). GServer agrees: its default account has `GLOVEP 1` and its glove items set 2 and 3. **[srv]**
 * Online the power is player prop 6 (GLOVEPOWER).
 * An NPC is lifted only when its script set `canbecarried` (command 41, cleared by 42), at the same point and with no glove check. It leaves the level's NPC list and is carried. No packet goes out for it.
+
+## Selected prior-evidence follow-ups
+
+The original carry-pose question is answered for the selected **2.05 rev 2**
+[live/video study](player-mannerisms-live.md#lifting-carrying-hiding-and-throwing-live):
+walking uses `carry`, stopping uses `carrystill`, and the object appears above
+the head. The observed bush-hiding scene draws only the bush at the player's
+position. These are qualitative prior observations, not exact pixel offsets,
+a complete draw-order implementation or a new runtime run. **[live][video]**
+
+The online glove-power identification above is player property 6, encoded as
+one GCHAR in the [player-property table](../protocol/player-props.md#plprop-player).
+The prior [E316 2.05 rev 2 lab](../protocol/lab-appe-hosta-2026-11-20.md#glove-power-on-205-e316)
+sets that property to 0, 1, 2 and 3 and observes the corresponding lift steps.
+This answers the selected wire-field question; it does not establish a
+universal server default, the full accepted range or other-build equivalence.
+No new capture or native read is added by this reconciliation. **[bin][lab]**
