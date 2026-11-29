@@ -463,7 +463,7 @@ npc-library/gs1-event-counts.md	cited	8.1	8.1
 npc-library/gs1-event-parameters-205r2.md	cited	8.1; 8.2; E	8.1; 8.2; E	Producer, queue, splitter, runtime controls and limits carried; exact-input/evidence bookkeeping stays in source.
 npc-library/gs1-message-codes-205r2.md	cited	8; 8.1; E	8.1; E	Selector contract and bounded #6 association checkpoint carried; runtime qualifications and other open helper semantics retained; exact input/evidence bookkeeping remains in source.
 npc-library/gs1-message-codes-by-build.md	cited	8.2; E	8.2; E	Registry, 1.41r1 set, bare `#5`/`#6`, `#v(##)` and the flag named `1` are in §8.2.12. The unexplained `#5`/`#6` echo stays open in E#203. GANI `WAIT` timing and the 1.x flag tables are not in this note.
-npc-library/gs1-move-205r2.md	cited	4.2; 8.2; E	8.2; E	Queue/option behavior and limits carried in 8.2.9 and E#206; identity/verification bookkeeping stays in source note.
+npc-library/gs1-move-205r2.md	cited	4.2; 8.2; E	8.2; E	Queue/options and selected animation entry/counter transitions carried in 8.2.9 and E#206; exact-input verification attribution, instruction detail and callback/cadence limits stay in source note.
 npc-library/gs1-object-members-205r2.md	cited	8.2	8.2; E	Bindings, getters, runtime controls and limits carried; exact input and evidence bookkeeping remain in source.
 npc-library/gs1-per-build-2026-11-13.md	cited	8.2; C	8.2; C	
 npc-library/gs1-reference-205.md	cited	8; 8.1; 8.2; 8.4; E	8	
