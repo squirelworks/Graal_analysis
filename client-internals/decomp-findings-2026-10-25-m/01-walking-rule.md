@@ -96,4 +96,11 @@ the flush snap move the player.)
 
 ## Not read
 
-See `open-questions.tsv`.
+The original push/pull block-probe question is answered by the later
+[2.05 rev 2 push study](../ledges-push-pull.md#pushing) and
+[pull study](../ledges-push-pull.md#grabbing-and-pulling), carried in manual
+sections 4.2.7 and 4.2.8. This reconciles existing static evidence only; it
+adds no runtime validation, and the remaining live stopping/rounding questions
+are unchanged.
+
+See `open-questions.tsv` for the remaining questions.
