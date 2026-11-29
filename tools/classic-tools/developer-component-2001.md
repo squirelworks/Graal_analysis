@@ -179,6 +179,54 @@ effects have not been traced or executed: this is not proof of a successful
 disk write. No complete animation/movie grammar, timing, renderer or runtime
 round-trip claim follows from these selected branches. **[bin]**
 
+## Selected sprite, default and frame serialization
+
+The same exact editor's retained reader and complete writer provide a further
+bounded format reading. This establishes selected in-memory fields and assembled
+text lines, not a successful import/save round trip. The generic animation
+syntax in [the GANI reference](../../formats/gani.txt) is prior documentation;
+the observations here bind this particular editor and do not transfer the
+later movie editor's grammar. **[bin]** Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
+The selected `SPRITE` reader stores an integer identifier, an image string,
+four further integer fields and an optional descriptive tail. The writer
+enumerates that same sprite collection in order and assembles those fields
+after `SPRITE `. It left-pads the identifier and four integer strings to
+minimum lengths of four, and the image string to a minimum length of fifteen,
+with separate spaces between fields. These are minimum string lengths, not
+truncation or maximum accepted field sizes. The descriptive tail is appended
+without a new quoting/escaping operation on this selected path; complete
+tokenization and numeric conversion remain outside the finding. **[bin]**
+
+The writer visits eight parameter-default slots and five attribute-default
+slots in ascending order. A nonempty slot produces `DEFAULTPARAM` or
+`DEFAULTATTR`, its one-based slot number, a space and the stored text. Empty
+slots produce no such line. In contrast, it submits both `DEFAULTHEAD ` and
+`DEFAULTBODY ` plus their stored strings unconditionally, including when those
+strings are empty. These writer bounds are not proof of a universal native
+resolver limit or accepted slot range. **[bin]**
+
+After `ANI`, the writer enumerates the stored frame collection, then each
+frame's stored direction lists. It does not select a fixed one-or-four row
+count at this writer point. Within a direction row, placement groups are
+separated by comma and space. A bound sprite pointer selects its stored
+numeric identifier; otherwise a positive parameter slot selects `PARAM` plus
+that number, then a positive attribute slot selects `ATTR` plus that number.
+That is the shown priority if several fields are populated, not a claim that
+the reader normally constructs all those fields at once. The selected reader
+stores the reference choice and two following integer fields in the same
+placement objects. **[bin]**
+
+The reference string is left-padded to at least four positions; each of the
+two following integer strings is left-padded to at least three. Longer strings
+are retained on this path. After a frame's direction rows, a separate stored
+text field is assigned through a temporary string-list interface and its lines
+are submitted to the output list, followed by an empty separator line. This is
+line-list carry, not byte-for-byte text preservation, recovered timing or a
+complete `WAIT`/`PLAYSOUND` grammar. The existing `ANIEND` and virtual output
+boundary above remains unchanged; graphics, playback and durable output are
+unproved by this static reading. **[bin]**
+
 ## Limits and implementation use
 
 - [x] Trace the selected Generate World action to the colour classifier and
@@ -190,6 +238,7 @@ round-trip claim follows from these selected branches. **[bin]**
   effects, merge correctness and successful MNG decoding before claiming them.
 - [x] Trace the selected exact-editor flag reader and conditional writer;
   [bounded result](#selected-animation-flag-read-and-write-paths).
+- [x] ~~Bind selected exact-editor sprite fields, default-slot emission and frame placement serialization.~~ [Bounded writer contract](#selected-sprite-default-and-frame-serialization).
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 

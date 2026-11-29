@@ -146,7 +146,7 @@ When you add a note, add a line for it here in the same pull request.
 
 - [Windows 2.22 control PM paths](protocol/windows-222-pm-static.md) — selected composer/send intent, receive defaults and sender lookup; modified control only, remote-roster trigger and visible result still open.
 
-- [The 2001 Windows developer component](tools/classic-tools/developer-component-2001.md) — component versions, existing-level reader/writer boundaries, selected eighteen-call red-tree mapping and animation flag read/write paths; full grammar, name preservation and native output remain open.
+- [The 2001 Windows developer component](tools/classic-tools/developer-component-2001.md) — component versions, existing-level reader/writer boundaries, selected eighteen-call red-tree mapping and animation flag, sprite/default and frame serialization paths; full grammar, name preservation and native output remain open.
 
 - [Classic+ 1.13 login-construction boundary](client-internals/classic-113-login-construction.md) — analyst-seeded static caller/helper observations beyond the known token; field identities, emitted bytes, framing and native acceptance remain unknown.
 
