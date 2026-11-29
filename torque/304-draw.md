@@ -64,3 +64,30 @@ The single-direction names, in the order the unit stores them, are `CHAR`, `SPRI
 - [ ] Establish unresolved mode, flag/signature semantics and rendered behavior separately before claiming a complete command contract.
 
 No client, server, debugger, provider or implementation build was run for this document-only comparison. Server and server commit: none.
+
+## Selected flag-dependent argument paths
+
+A bounded re-read of the retained instruction record for the same analysis
+image distinguishes the flag test from its still-unproven visual meaning.
+The selected branches test clear versus nonzero; the previously reviewed
+wrappers supply the observed values zero and one. No new executable or
+runtime capture was produced. **[bin]** Evidence: `LNX304-SHOWIMAGE-FLAG-PATHS`.
+
+In the selected text-mode path (mode 2), a clear flag takes a value from an
+owner virtual call and forwards it to a display-object virtual call. A nonzero
+flag instead converts another numeric argument and forwards that result to
+the same display call. The three subsequent string-conversion argument
+positions also shift by one slot between those branches. This establishes
+argument selection, not coordinate names, complete arity or an ABI contract.
+**[bin]**
+
+In the selected polygon-mode path (mode 3), clear passes the constant 2 and
+nonzero passes 3 to the same helper. Both branches then join at the same
+owner-to-display virtual-call sequence. The meaning of those constants and
+the callees' complete effects remain open. **[bin]**
+
+This follow-up reads retained assembly alongside the pseudocode; the latter
+contains unresolved stack/argument artifacts and is not sufficient alone for
+a complete signature. Mode 1, other flag consumers, field meanings, parsing,
+rendering and runtime behavior remain unverified. It does not turn the earlier
+wrapper map into a complete command contract. **[bin]**

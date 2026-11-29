@@ -288,7 +288,7 @@ When you add a note, add a line for it here in the same pull request.
 - [Tiledef type 4 (2.22)](formats/tiledef-type4-2026-11-16.md) — loader stores type+x,y; type 4 absent from walk kinds 0/1|2/5; install x offsets are tile columns; consumer open E#614; #619(b); static.
 - [GraalEditor BOARD text shape](tools/graaleditor-board-format-2026-11-16.md) — 2.3.1.1 text writer is base64 GLEVNW01 (not decimal); zero rows skipped; E#600 settled for writer; #619(c); static.
 
-- [Exact Linux 3.04 show-image wrapper constants](torque/304-draw.md#exact-show-image-wrapper-constants-retained-static-review) — retained static eight-command mode/flag map and bounded integer-key container distinction; no new rendering result.
+- [Exact Linux 3.04 show-image wrapper constants](torque/304-draw.md#exact-show-image-wrapper-constants-retained-static-review) — retained eight-command mode/flag map, selected flag-dependent argument paths and bounded integer-key container distinction; visual semantics and runtime remain open.
 
 - [Windows v4 imported alias and retained identity](version-profiles/windows-v4-import-provenance.md) — exact carrier/resource corroboration with unresolved official release provenance.
 
