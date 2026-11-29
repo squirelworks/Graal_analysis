@@ -111,6 +111,17 @@ branches inspect content rather than the object's filename extension. They do
 not establish rejection of every unknown or short header, full format decoding,
 or accepted malformed-input behavior. **[bin]**
 
+The complete selected normal bodies of the main reader and its text-level
+reader contain no direct write to the original level object's filename field.
+The main reader forwards that object to the text reader; their other explicit
+uses select board storage and collections. Writes to similarly positioned fields
+in newly constructed records are not direct filename writes. The selected text
+board-store helper performs one indexed tile write and makes no further call.
+This is a boundary on explicit pointer flow, not proof that delegated collection,
+stream or other helpers cannot affect the object through aliases. Exceptional
+paths and later generation helpers are not covered by that observation. **[bin]**
+Evidence: `DEV-EXISTING-LEVEL-READER-20261129`.
+
 The later write stage retrieves an object from the current level collection,
 passes it to the serializer, and then reads that object's current filename for
 the output path. The selected serializer gate uses the current `.nw` extension,
