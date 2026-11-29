@@ -17,6 +17,8 @@ Cutting and lifting both work by matching a 2 × 2 object in the board. The rule
 | writing | cut and lift share one routine: it writes the leftover tiles, then, only online, sends `PLI_BOARDMODIFY` (1) with the 2 × 2; nothing is sent if the tiles were already equal | [2.05] (client-internals/board-respawn.md#sending-the-change) |
 | Windows 4.04r2, static | the attack-linked tile edit requires a complete two-by-two pattern; its first pattern and replacement also occur in pickup, whose category is tested by the bush property; no successful cut was captured | [bin] (client-internals/404r2-carry-state.md#board-matching) |
 
+The selected recovered-image second-pattern path passes its index into an entity used by a draw-sequence selector and takes a branch supplying `crush.wav` to a helper. Its image asset, complete callback behavior and runtime rendering/audio remain unproved [bin] (client-internals/404r2-carry-state.md#selected-second-pattern-effect-path).
+
 The objects (`arrays.dat`; the same in 1.21, 1.3 test and the 2.22 install, one index lower in 1.21):
 
 | Table | # | Object | Tiles (top row / bottom row) | Leaves | Carry sprite | Source |

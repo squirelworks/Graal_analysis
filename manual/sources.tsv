@@ -26,7 +26,7 @@ ash/OPCODE-MAP.md	excluded		2.4; 2.5; A	a combined id table built from protocol/
 book/0.0.2/README.md	excluded			generated 0.0.2 release files; draft input, not a source
 book/0.0.2/RELEASE-0.0.2.md	excluded			generated 0.0.2 release files; draft input, not a source
 client-internals/141r1-nw-gmap-status.md	cited	1	1; C; E	carried into §1.5 and App. E#617; an App. C row follows a live load
-client-internals/404r2-carry-state.md	cited	4.5; E	4.5; E	static interactions and selected recovered-image glove-power field binding carried; runtime and other formulas remain open
+client-internals/404r2-carry-state.md	cited	4.5; E	4.5; E	static interactions, selected recovered-image glove-power binding and second-cut effect/draw-sequence path carried; asset identity, runtime and other formulas remain open
 client-internals/6037-guest-login-loop.md	cited	2.3	2.3; E	6.037 guest-first Login loop status; C7–C9 form/script gotchas unconfirmed; §2.3 / E
 client-internals/android-classic.md	cited	1; 4.11; E	1; 4.11	Packages, host, frame gate, collision, board, render, chat and resources carried in 1.7 and 4.11.11; proposed tests stay in the source note
 client-internals/android-login-token-boundary.md	cited	4.11; E	1; 4.11	Unread connect/token boundary and unencrypted-engine note carried in 4.11.11; catalogue U retained
