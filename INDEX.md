@@ -291,7 +291,7 @@ When you add a note, add a line for it here in the same pull request.
 
 - [Exact Linux 3.04 show-image wrapper constants](torque/304-draw.md#exact-show-image-wrapper-constants-retained-static-review) — retained eight-command mode/flag map, selected flag-dependent argument paths and bounded integer-key container distinction; visual semantics and runtime remain open.
 
-- [Windows v4 imported alias and retained identity](version-profiles/windows-v4-import-provenance.md) — exact carrier/resource corroboration with unresolved official release provenance.
+- [Windows v4 imported alias and retained identity](version-profiles/windows-v4-import-provenance.md) — selected carrier/resource corroboration and archived publisher 4.04 package provenance; research suffix and supplied alias kept separate.
 
 - [Linux 6.01 x86 program/state stages](client-internals/linux-601-x86-program-state.md) — selected snapshot ownership/cleanup and distinct record-cache lifecycles; full dynamic ownership, handler and runtime contracts remain open.
 

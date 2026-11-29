@@ -976,7 +976,7 @@ A separate November 21 supplement records generated-layer rendering, an independ
 
 ### 1.9.3 The imported Windows v4 carrier
 
-The imported report’s supplied `4.20r8` alias and the retained collection’s `4.04r2` label refer to a carrier with SHA-256 `71378394469bcf16038ee3b335da786afcdf357fe4e8dd6329a05ba926a5e4bf`. A separate retained-resource checkpoint reports FileVersion `4.0.4.2`, ProductVersion `4`, OriginalFilename `Graal.exe` and ProductName `Graal`. This corroborates byte identity and metadata, not official release provenance. Keep the packed/stub carrier separate from subsequently recovered engine/shell/3D components; no behavior transfers from an alias. No target execution or original package authentication occurred. [file][doc] (version-profiles/windows-v4-import-provenance.md)
+The imported report's supplied `4.20r8` alias and the collection's `4.04r2` label refer to the same retained carrier. The archived publisher listing identifies its download as Windows **4.04**, dated 3 March 2006; the retained payload matches the archive content digest and that carrier. The reported resource `4.0.4.2` and research `r2` suffix remain separate from the publisher's wording. This closes the selected archive provenance chain, not publisher-signature authentication, the `4.20r8` alias or runtime equivalence. Keep recovered engine/shell/3D components separate. [file][doc] (version-profiles/windows-v4-import-provenance.md#archived-publisher-package-follow-up)
 
 ### 1.9.4 String fingerprints of the 3.x to 6.x clients
 
