@@ -69,6 +69,11 @@ jobs:
       - name: pytest tools/lab-servers
         run: python -m pytest tools/lab-servers -q
 
+      - name: Validate public GS2 claim ledger and authored vectors
+        run: |
+          python tools/research-ledger/check_ledger.py
+          python -m unittest discover -s tools/research-ledger -p 'test_*.py' -v
+
       - name: pytest tools/navigator
         run: python -m pytest tools/navigator -q
 

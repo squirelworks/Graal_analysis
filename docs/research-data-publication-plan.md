@@ -100,6 +100,8 @@ unrelated catalog.
   scope/date completeness and explicit supersession. It must not certify an
   unreviewed behavioral claim merely because the schema is valid.
 
+A [first public-derived slice](gs2-claim-ledger.md) now links eight selected Linux 6.03r7 x64 claims and six authored boundary vectors. It preserves published identity/provenance qualifiers rather than creating new artifact attestations; wider build/lifecycle coverage and original-executed fixtures remain open. This is not completion of every checkbox above.
+
 First useful slice: published GS2 delivery/reader/executor/cache claims and
 E#202/E#207. Acceptance: a reviewer can follow each row to its exact evidence,
 current manual disposition and remaining question, with no raw artifact needed
