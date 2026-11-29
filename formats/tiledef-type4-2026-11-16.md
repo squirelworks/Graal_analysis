@@ -92,6 +92,14 @@ The temporary desired-record selection differs at equal offset pairs:
 
 `[bin]` That comparison concerns temporary candidate-list contents. It does not establish visible precedence, a rendering defect, runtime ordering, complete cache equivalence or collision/water behavior. The named 2.22 callback and the two selected record-to-overlay paths are separate from a full census of readers, callers and walk-state writers.
 
+## Selected source-rectangle drawing path
+
+`[2.05][2.22][bin]` Further selected static reads follow those overlay objects into the ordinary tile-drawing path in each exact input. A candidate must cover the whole requested 16-by-16 source cell. The selector keeps the first admitted candidate unless a later candidate has both strictly smaller extents; equality, smaller area alone or just one smaller dimension is insufficient. This selection is separate from the temporary prefix-candidate pass described above.
+
+`[2.05][2.22][bin]` When a candidate is selected, its image replaces the base source image and its stored offsets are subtracted from the caller's source coordinates. The selected ordinary tile caller passes those adjusted coordinates and a 16-by-16 extent to a guarded graphics wrapper. The wrapper constructs the source rectangle from the coordinates and extents, then forwards it through a backend-dependent drawing path. No match leaves the base source and coordinates unchanged.
+
+`[bin]` These selected source paths establish a concrete coordinate consumer, not a new visible-output result. Resource and backend guards can prevent drawing. Final graphics API identity, successful output, extent-field units, partial-edge handling across other paths and water/walk behavior are not established here. The earlier 2.22 lab remains the separate evidence for its tested pixel offsets and rock/grass behavior; no equivalent 2.05 runtime result is claimed.
+
 ## Open
 
 - [x] ~~End-to-end draw path for a type-4 prefix (blit at x,y vs full-sheet replace).~~ Blit at pixel (x, y) over the stock sheet ([live result](#live-result-2026-11-19)). **[lab]**
