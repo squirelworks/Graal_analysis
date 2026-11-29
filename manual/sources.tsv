@@ -463,7 +463,7 @@ npc-library/gs1-event-counts.md	cited	8.1	8.1
 npc-library/gs1-event-parameters-205r2.md	cited	8.1; 8.2; E	8.1; 8.2; E	Producer, queue, splitter, runtime controls and limits carried; exact-input/evidence bookkeeping stays in source.
 npc-library/gs1-message-codes-205r2.md	cited	8; 8.1; E	8.1; E	Selector contract and bounded #6 association checkpoint carried; runtime qualifications and other open helper semantics retained; exact input/evidence bookkeeping remains in source.
 npc-library/gs1-message-codes-by-build.md	cited	8.2; E	8.2; E	Registry, 1.41r1 set, bare `#5`/`#6`, `#v(##)` and the flag named `1` are in §8.2.12. The unexplained `#5`/`#6` echo stays open in E#203. GANI `WAIT` timing and the 1.x flag tables are not in this note.
-npc-library/gs1-move-205r2.md	cited	4.2; 8.2; E	8.2; E	Queue/option behavior and limits carried in 8.2.9 and E#206; identity/verification bookkeeping stays in source note.
+npc-library/gs1-move-205r2.md	cited	4.2; 8.2; E	8.2; E	Queue/options and selected animation entry/counter transitions carried in 8.2.9 and E#206; exact-input verification attribution, instruction detail and callback/cadence limits stay in source note.
 npc-library/gs1-object-members-205r2.md	cited	8.2	8.2; E	Bindings, getters, runtime controls and limits carried; exact input and evidence bookkeeping remain in source.
 npc-library/gs1-per-build-2026-11-13.md	cited	8.2; C	8.2; C	
 npc-library/gs1-reference-205.md	cited	8; 8.1; 8.2; 8.4; E	8	
@@ -966,6 +966,7 @@ server-notes/player-z-policy-2026-11-22.md	cited	5	5	Pinned reference-fork Z upd
 server-notes/script-engine-defaults-2026-11-22.md	cited	5	5	Pinned GPL default-engine alias and consumer classification; no original/runtime or fresh inventory claim.
 server-notes/folder-configuration-routing-2026-11-22.md	cited	5	5	Setup options, retained patterns and indexed-file categories are separated from managed-root creation fallback; no runtime binding or original-server claim.
 server-notes/staff-admission-and-list-exposure.md	cited	5	5	Selected synchronous staff-cache update and clear paths, separate admission branches and HQ precedence; no executed login, network advertisement or original-server agreement claim.
+server-notes/chat-warp-routing-2026-11-29.md	cited	5	5	Selected option ordering, processed-chat fallback and destination branches; complete warp callees, numeric conversion and original/runtime behavior remain open.
 protocol/player-props-selected-backup-cursors-2026-11-22.md	cited	2.6	2.6	Complete selected own/shared nominal cursor census; different default, short-input, conditional-extent and prefix-copy behavior; not genuine 5.12, semantic completeness or runtime safety
 protocol/player-props-selected-backup-cursors-2026-11-22.tsv	cited	2.6	2.6	Numeric companion; section 2.6 carries the cursor conventions and distinctions while the full per-ID table remains external
 client-internals/gs2-wait-results-2026-11-22.md	cited	8.3; E	8.3; E	Separately identified static wait-result chains; preparation and deadline mutation are separated from conditional restoration, distinct return/resource policies and the still-open native timeout experiment
