@@ -243,6 +243,8 @@ Every accepted hit goes through one hurt routine. The rules below give its input
 | arrows during hurt | held arrows are ignored while the counter is above 29; from the 12th tick after the hit (counter 28) a held arrow walks again and `walk` replaces `hurt` | [live][2.05] (client-internals/player-mannerisms-live.md#hurt-knockback-and-blinking-live) |
 | carrying | 1.39: a positive-power hit may force a drop of the carried object; 1st Graal: the carry is dropped | [1.39] (version-profiles/matrix/rules-139.md#hurt-and-knockback-bin); [bin] (version-profiles/matrix/rules-1st-graal.md#hurt-and-knockback-bin) |
 
+The prior selected packet-40 lab controls do not validate every static gate or packet-46 case. The original no-wire-observation and guild-question entries are reconciled separately, with broader validation still open [doc] (client-internals/decomp-findings-2026-10-24-d/03-hit-gates-and-open-points.md#existing-hurt-message-lab-follow-up).
+
 ### 4.3.7.1 Knockback
 
 A hit pushes the player back. The rules below give the vector, the steps and what happens when the way is blocked [2.05][2.17.1][2.22][2.31] (client-internals/decomp-findings-2026-10-25-k/01-knockback-and-packet-hits.md#knockback-of-a-hit).
