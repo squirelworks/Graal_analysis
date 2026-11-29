@@ -291,12 +291,23 @@ The chest and baddy editor forms follow the dispatch split in the section above:
 - **Already covered, despite new copies:** the 3.04 Linux client (same executable as the one the 3.04 notes read) and GraalX
   2.0.0.3 (same archive as the one catalogued).
 
+## Published constant-id send inventory
+
+`[bin]` The [2026-11-20 E#15 send-site study](static-reads-appendix-e-2026-11-20-hostb-final.md#client-to-server-ids-of-the-six-graal-2002-builds-e15-send-sites)
+already inventories the six selected inputs: ver7–ver9 have 32 distinct constant
+ids, ver10 and ver13 have 33, and v22 has 40. The exact sets and controls remain
+in that prior study and manual §2.4. Its nine register-id calls per build do not
+make the constant inventory a complete set of possible sends. Dynamic values,
+payload layouts and triggering conditions remain open. This reconciliation
+adds no new native read or outgoing capture.
+
 ## Open points
 
 - [x] ~~Capture the exact ver10 login token on an isolated loopback fixture.~~ [Native wire observation](#native-ver10-listgame-entry-and-first-wire-frame); sibling grades stay separate.
 - [ ] Capture v22 and checked 1.40 login frames independently; no shared-token grade inheritance.
 - [ ] Lab check of ids 2, 4, 17, 18, 154 and 155 on ver7–ver13. Send a baddy, a chest and a horse, and see whether the client draws them.
-- [ ] Read the client-to-server ids each 2.1.0.x build can send, for manual §2.4's 2.1x rows.
+- [x] ~~Carry the six selected inputs' existing constant-id send-site inventory into manual §2.4.~~ [Prior study](#published-constant-id-send-inventory).
+- [ ] Resolve register-id sends, payloads and triggering conditions separately; constant-site absence is not proof that an input never sends an id.
 - [x] ~~Read how the public 2.1.0.0 image accepts a level file, and what ver7 and v22 store.~~ [Level open](graal2002-level-open.md). ver8 to ver13 bodies, the marker character, and any send from these paths stay open.
 - [x] ~~Distinguish public 171/172 destination state and text-resource guards.~~ [Destination finding](#public-171172-destination-and-resource-guards). Runtime display and numeric rounding remain open.
 - [x] ~~Read the receive bodies of ids 170 to 174 in the public 2.1.0.0 image and of 175 to 177 in v22.~~ [Receive layouts of ids 170 to 177](#receive-layouts-of-ids-170-to-177). ver8 to ver13 bodies were not compared. Client-to-server sends of these ids stay open.

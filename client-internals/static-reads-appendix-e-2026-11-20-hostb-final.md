@@ -127,7 +127,8 @@ the body in another (as the login builder shows). Every call through that slot w
 constant set just before the call was listed. On 2.05 rev 2 this gives exactly 0–24, 26–30, 32–38,
 80 and 81, the set already in the per-build table, so the method is sound for this compiler. Every
 build also has the same number (9) of send calls whose id is in a register (forwarders such as the
-UDP twins), so no build hides an extra constant sender behind one of them.
+UDP twins). Equal counts do not enumerate the values reaching those calls or establish a
+complete runtime send set. The inventory below is limited to constant-id sites.
 
 | Build | Token | Ids sent (constant send sites) | Count |
 | --- | --- | --- | ---: |
@@ -143,14 +144,16 @@ UDP twins), so no build hides an extra constant sender behind one of them.
 | 1.41 rev 1 (control) | `GNW13110` | 0–24, 26–30, 32, 33, 80, 81 | 34 |
 
 **What the sets show.**
-- ver7 to ver13 have no send site for 7, 8, 11, 15, 16, 17 and 20: horse add and delete, throw
-  carried, baddy props, baddy hurt, baddy add and open chest. This matches their receive side,
-  which routes the baddy, chest and horse ids to the default branch: the early Graal 2002 world
-  had no horses, baddies, chests or thrown objects, in either direction.
+- ver7 to ver13 have no inventoried constant-id send site for 7, 8, 11, 15, 16, 17 and 20:
+  horse add and delete, throw carried, baddy props, baddy hurt, baddy add and open chest.
+  Their selected receive tables also route the baddy, chest and horse ids to the default
+  branch. These static observations do not prove runtime feature absence or exclude values
+  reaching the register-id sends.
 - v22 has all seven back; its set is 2.05 rev 2's plus 39.
-- 39 (the tamper check) is first sent by ver10, with the token change. The v22 lab login already
+- 39 (the tamper check) first appears as a constant-id site in ver10 within this inventory, with the token change. The v22 lab login already
   showed 39 (10 bytes) sent right after the language message.
-- 41 and 43 to 45 come after v22: 2.17.1 has them, no Graal 2002 build does.
+- 41 and 43 to 45 have constant-id sites in the 2.17.1 control but none in the six inventoried
+  Graal 2002 inputs; this is not a chronology or runtime-absence proof.
 
 **The token does not predict the send set.** No 1.41 build shares a token with these builds (1.41
 rev 1 has its own token and an older set without 34 to 38). ver7 to ver9 share `GNW03081` with
