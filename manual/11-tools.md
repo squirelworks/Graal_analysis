@@ -154,6 +154,8 @@ The selected Generate World instruction path separately reaches forest and red-t
 
 Caller-seeded analysis separately corroborates the generation routine's dimension scaling and staged call order, including the two colour-mask calls. The supplied boundary is an analyst assertion supported by independent instructions, not an automatically discovered original symbol. This function analysis excludes an exception-handler region and leaves one indirect call unresolved; it does not analyze the internal classifier/serializer bodies or establish native output. [bin] (tools/classic-tools/developer-component-2001.md#selected-static-generation-path)
 
+The selected existing-file initializer branch passes its generated output path through a stream helper and calls the reader with the same level object. The reader selects its text-level path from the eight-byte `GLEVNW01` content header, otherwise taking a classic path with `GR-V1.02`/`GR-V1.03` comparisons. The later write stage uses the current object's filename extension instead. Name preservation across intervening helpers, complete parsing/merge behavior, dynamic stream effects and native output remain open; no runtime test was performed [bin] (tools/classic-tools/developer-component-2001.md#selected-existing-level-reader-boundary).
+
 GraalLevelGen builds levels from a picture. The rules below give how the picture is read [doc] (tools/classic-tools/graal-level-gen.md#what-the-operator-does).
 
 | Rule | Source |

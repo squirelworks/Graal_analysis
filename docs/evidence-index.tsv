@@ -199,3 +199,4 @@ L404-PROPERTY-CONVERSION-20261129	linux	selected-native-static-property-wrapper-
 W404-PICKUP-FIELD-20261129	windows	selected-recovered-image-static-script-registration-getter-and-pickup-field-read
 LNX-POS-603-NETWORK-POSITIVE-1	linux	published-sanitized-handoff-document
 LNX-POS-603-NETWORK-POSITIVE-2	linux	published-sanitized-handoff-document
+DEV-EXISTING-LEVEL-READER-20261129	windows	selected-native-static-existing-level-initializer-header-reader-and-current-name-writer

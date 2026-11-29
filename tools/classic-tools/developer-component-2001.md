@@ -70,7 +70,8 @@ objects. The generation routine later enumerates those objects into a serializer
 That serializer branches on the `.nw` extension; its other branch writes the
 eight-byte `GR-V1.03` signature to the supplied stream. Thus the generated-name
 path selects the classic signature branch, subject to the level name remaining
-unchanged. Existing-level loading and name preservation are not fully traced.
+unchanged. The selected existing-level reader entry is bound below; name
+preservation through all intervening helpers is not established.
 This distinguishes the selected writer from the other format strings in the
 image; it does not establish successful file output or runtime acceptance.
 **[bin]** Evidence: `DEV-GENERATOR-PATH-STATIC`.
@@ -94,13 +95,39 @@ Untruncated value-flow within the selected body does not establish cross-functio
 effects, exception behavior, successful image loading or native generation.
 **[bin]** Evidence: `DEV-GENERATOR-SEEDED-ROOT`.
 
+## Selected existing-level reader boundary
+
+The initializer assigns its generated name to a level object, constructs a path
+from the output directory and that generated name, and checks for an existing
+file. On the selected existing-file branch it passes that path through a stream
+helper, then passes the resulting stream and the same level object to the reader.
+This is a selected normal call path, not an observed successful load. **[bin]**
+Evidence: `DEV-EXISTING-LEVEL-READER-20261129`.
+
+The reader's selected header path reads eight bytes from the stream. A match to
+`GLEVNW01` selects its text-level reader; otherwise it takes the classic reader
+path, with a separate comparison recognizing `GR-V1.02` and `GR-V1.03`. These
+branches inspect content rather than the object's filename extension. They do
+not establish rejection of every unknown or short header, full format decoding,
+or accepted malformed-input behavior. **[bin]**
+
+The later write stage retrieves an object from the current level collection,
+passes it to the serializer, and then reads that object's current filename for
+the output path. The selected serializer gate uses the current `.nw` extension,
+as described above. This separates content-based read selection from name-based
+write selection; it does not prove the generated name remains unchanged across
+loading or other generation helpers, nor that arbitrary input names are retained.
+Dynamic stream effects, merge correctness, exception paths and native file output
+remain open. No generator was executed for this follow-up. **[bin]**
+
 ## Limits and implementation use
 
 - [x] Trace the selected Generate World action to the colour classifier and
   serializer branch; [static path](#selected-static-generation-path).
 - [ ] Establish the complete red-tree stamp/tile mapping and native output.
-- [ ] Trace existing-level loading and name preservation, dynamic stream helpers,
-  and successful MNG decoding before claiming those behaviors.
+- [x] ~~Bind the selected existing-file initializer branch to the reader's header selection.~~ [Selected boundary](#selected-existing-level-reader-boundary).
+- [ ] Establish name preservation through loading and generation, dynamic stream
+  effects, merge correctness and successful MNG decoding before claiming them.
 - [ ] Establish exact-build animation-editor format behavior. No movie grammar
   from a later editor is attributed to this component.
 
