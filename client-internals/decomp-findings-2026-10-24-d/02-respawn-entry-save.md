@@ -21,7 +21,7 @@ Read in the code, step by step, for all eleven 2.00 to 2.04 builds: 2.00 and its
 
 One difference: 2.05 returns -1 for both indices when there is no current gmap. In 2.00 to 2.04 the list is taken straight from the client's state with no such test. Whether that list is simply empty when there is no gmap, which would give the same -1, was not traced. (Inferred, not tested.)
 
-2.17.1, 2.22 and 2.31 have no group test. The 2.1 test builds 2 and 3 do not contain the delimiter-set constant, so they are expected to have none; their code was not read. A scan of the build files for that constant finds it in 1.37 to 1.41, 2.00 to 2.05, NewMain 24 and 26 and NewWorld beta 1. Builds before 2.00 were not read. See name-group-constant-by-build.tsv.
+2.17.1, 2.22 and 2.31 have no group test. The original study inferred no group test for 2.1 test builds 2 and 3 from the missing delimiter constant; the later E315 static read below supersedes that unread-code status. A scan of the build files for that constant finds it in 1.37 to 1.41, 2.00 to 2.05, NewMain 24 and 26 and NewWorld beta 1. Builds before 2.00 were not read. See name-group-constant-by-build.tsv.
 
 ## After the respawn
 The respawn routine moves the player (same-level shortcut or a level change), then calls the same save routine once more, unconditionally. If the warp completed in the same call, this stores the respawn point itself. If an online level change finishes later, the stored point could be the spot where the player died. Not resolved.
@@ -43,3 +43,18 @@ or lab run is added by this reconciliation.
 ## Open
 See 03; gmap list construction/update ordering remains open despite the
 selected observable entry-save results above.
+
+## Existing test-build entry-save follow-up
+
+The prior [E315 static study](../static-reads-appendix-e-2026-11-20-b.md#level-entry-save-in-the-21-test-builds-e315)
+explicitly reads **2.1 test 2 and test 3**. They save when the previous level
+name is empty (login), or when the product of old/new level indices in the
+current gmap list is negative. Otherwise they retain the previous saved
+point. There is no later name-group test; without a gmap both indices are
+−1. **[bin]**
+
+This answers the original finite test-build question using existing evidence,
+already carried in manual §4.4.4. It is not a new native read or runtime
+result, and it is separate from later 2.1-family local-parser/helper studies.
+NewWorld beta 2, list construction/update ordering, dynamic reload and
+wider-build/runtime equivalence remain separate questions.
