@@ -7,9 +7,9 @@ A received file is first held in memory as a cached stream. It is written to dis
 1. If the client already has a file under that name, it is replaced where it is. The lookup tries the name as a path from the game folder, then the client's own file-name index (name to path and time).
 2. Otherwise by name, case-insensitive:
    - `.wav`: `sounds`.
-   - from 2.17.1 on: `.gmap`, and `.txt`, `.gif`, `.png`, `.mng` with `map` in the name: `maps`.
+   - in the examined 2.17.1, 2.22 and 2.31 inputs: `.gmap`, and `.txt`, `.gif`, `.png`, `.mng` with `map` in the name: `maps`.
    - everything else under `levels`, in a folder by name: `bomys` (name starts `bomy` or `b_`), `ganis` (`.gani`), `emoticons`, `hats` (`hat` plus a digit as the fourth character), `heads`, `bodies`, `swords`, `shields` (the name contains `head`, `body`, `sword`, `shield`), else `webgifs`.
-3. 2.05 rev 2 has no `maps` rule: its downloads all go under `levels`. 2.1 to 2.16 are inferred to match the later builds (no build in that range was read).
+3. 2.05 rev 2 has no `maps` rule. A later [seven-image 2.1-family comparison](../decomp-findings-2026-10-25-k/02-save-folders-by-build.md#layouts) finds the new-file `maps` branch in the public-labelled 2.1.0.0, ver9, ver10, ver13 and v22 classifiers, but not in the selected ver7 and ver8 classifiers. First introduction and the retail 2.12–2.16 classifiers remain unverified. An existing destination bypasses this classification and keeps its original path.
 
 Lab: a downloaded gmap on 2.22 was saved as `maps/<name>`; images and animations went to the `levels` folders above.
 

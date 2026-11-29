@@ -211,7 +211,9 @@ These questions are about the layer under the messages: how a frame is cut, ciph
 
 These questions are about single messages and props: which builds send or handle an id, how wide a field is, and what a message changes on the screen. Each one leaves a `unmeasured` or `disputed` cell in → §2.4, → §2.5, → §2.6 or App. A, and most of them are within reach of the probe proxy, which injects a message into a live loopback session and watches the client's reaction [lab] (protocol/probe-targets-2026-11-18.md).
 
-No question in this group is open now; the last one, E#10, was settled on 2026-11-20 (→ §E.12).
+### E#10 First introduction of the `maps` download classifier
+
+E#10 remains partly open: selected `maps` classifiers differ within the examined early family, but first introduction and retail 2.12–2.16 destinations are unverified (→ §2.7.6). Existing destinations bypass new-file classification; the separate read path and documentary auto-download claim do not settle it [bin][doc] (client-internals/graal2002-save-folders-2026-11-20.md#where-a-downloaded-file-is-saved).
 
 ## E.5 File formats and tiles
 
@@ -524,7 +526,7 @@ The project's aim is to be as complete as the surviving evidence allows. Some qu
 
 Three kinds of evidence are missing for good, or nearly so:
 
-- **Lost builds.** No binary of 2.12 to 2.16 or of 2.19 to 2.21 is held, so whether those builds keep the `maps` folder rule that ver9 introduced (→ §2.7.6) and the generation-4 wire (→ App. E#19) rest on neighbours and on server source. A build that turns up in an old archive would reopen them at once; the build catalogue lists what to look for. [bin] (client-internals/build-catalogue.md)
+- **Lost builds.** No binary of 2.12 to 2.16 or of 2.19 to 2.21 is held, so whether the unexamined retail builds have the selected `maps` classifier (→ §2.7.6; E#10) and the generation-4 wire (→ App. E#19) rest on neighbours and on server source. A build that turns up in an old archive would reopen them at once; the build catalogue lists what to look for. [bin] (client-internals/build-catalogue.md)
 - **The official servers' own code and data.** The 1999 to 2010 official game servers, listservers and RC backends were never published. Their rules can only be inferred from what the clients expect, from open-source servers written to match them, and from today's services, which may have changed. This limits E#401, E#402, E#406 and E#422, and the meaning of the `GNW` digits (→ App. E#12). [inf] (protocol/pcid.md#can-a-pcid-be-derived-from-the-login-fields)
 - **Signed or server-held scripts.** From 6.11 on, the protocol itself lives in a script the operator signs (→ §2.10). The structure can be learned with a lab-signed script, but the production script's exact content can only come from the live service (→ App. E#616). [inf] (protocol/v7-connector-live-20261111.md#5-open)
 
@@ -543,7 +545,6 @@ These questions were answered. Each answer, with the record of how it was settle
 | E#7 | Receive-branch revision discrepancy | → §2.5.2 |
 | E#8 | Prop parser ranges of 2.00 | → §2.6.6 |
 | E#9 | Uploads from game clients | → §2.7.1 |
-| E#10 | When the `maps` download folder arrived | → §2.7.6 |
 | E#11 | Client-to-server ids the NewWorld betas lack | → §2.4.2 |
 | E#13 | Gmap neighbour overwrite on classic-login 2.x clients | → §2.5.3.2 |
 | E#14 | Expiry dates of the Themida 5.x/6.00 builds | → §1.8.7 |
