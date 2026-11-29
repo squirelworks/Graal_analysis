@@ -40,8 +40,10 @@ points on its leading edge. Points are truncated to a tile.
   not catch. With points numbered 1..6: if point 1 is blocked and 3, 4, 5 are
   free, move +0.1 across the edge (right for up/down, down for left/right);
   if 1 and 2 are free, 4 is blocked and 6 is free, move -0.1.
-* After the step the fractional part of the position is snapped to a tile
-  edge when it lies within 0.0625 of it (not read in detail).
+* After the step the fractional part of the position is snapped near a tile
+  edge. The later [static walking study](../decomp-findings-2026-10-25-m/01-walking-rule.md#after-every-step)
+  specifies the post-step rule in detail; this supersedes the original
+  unread-detail question, without adding a new native read or runtime result.
 
 ## What a point tests
 
