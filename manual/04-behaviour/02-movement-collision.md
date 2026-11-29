@@ -29,7 +29,7 @@ The step vector is scaled by a speed factor. Each row gives one factor and the s
 | 1.2 | a high speed state | 2.05 | [2.05] (client-internals/decomp-findings-2026-10-25-l/01-walking-body-box.md#step) |
 | 0.2 | hidden under a carried object: 0.1 tile per tick | 1.39, 1.41, 2.05, 2.22 | [live][1.39][1.41][2.05] (client-internals/player-mannerisms-live.md#cross-version-table); [1.39] (version-profiles/matrix/rules-139.md#wall--walk-test-bin-lab) |
 | about 0.2 | hidden: 1.5 px per tick, steps of 2 and 1 px alternating | 5.x, 6.x | [wire] (protocol/v5v6-lab-play.md) |
-| 0.4, 0.8 | 0.4 while the gani is the sleep gani, 0.8 riding (settled below) | 2.05 to 2.31 | [bin] (client-internals/decomp-findings-2026-10-25-m/open-questions.tsv) |
+| 0.4, 0.8 | 0.4 while the current gani matches the sleep slot, 0.8 riding (with duration adjustment; settled below) | 2.05 rev 2 | [bin][lab] (protocol/lab-appe-hostb-2026-11-20d.md#walking-speed-factor-04-on-205-e302); [lab] (protocol/lab-appe-hostb-2026-11-20c.md#walking-speed-on-205-e302) |
 | swimming | the same 0.5 tile per tick as walking | 1.39, 1.41, 2.05, 2.22, 5.x, 6.x | [live] (client-internals/player-mannerisms-live.md#cross-version-table); [wire] (protocol/v5v6-lab-play.md) |
 
 **Settled question, formerly E#302: Walking speed factors other than 1.0, 1.2 and the hidden 0.2.** Which states use the walking speed factors 0.4 and 0.8 was open. A read of the 2.05 walk and lab walks on 2.05 rev 2 settled it [lab] (protocol/lab-appe-hostb-2026-11-20c.md#walking-speed-on-205-e302); [bin][lab] (protocol/lab-appe-hostb-2026-11-20d.md#walking-speed-factor-04-on-205-e302).
