@@ -1,4 +1,5 @@
 source_id	platform	evidence_kind
+TILEDEF-RECORDS-205R2-222-20261129	windows	selected-exact-input-static-definition-record-overlay-consumer-comparison
 MOVE-CHEST-BLOCKING-205R2-20261129	windows	selected-exact-input-static-chest-list-producer-point-query-and-move-wrapper
 MOVE-ANIMATION-205R2-20261129	windows	selected-exact-input-static-animation-setter-updater-and-render-index-path
 DEV-ANIMATION-FLAGS-20261129	windows	selected-exact-editor-static-flag-read-reset-and-conditional-writer

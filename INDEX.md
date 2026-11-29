@@ -286,7 +286,7 @@ When you add a note, add a line for it here in the same pull request.
 
 - [Where the 3.04 client gets its tile types](torque/304-tile-types.md) — no `arrays.dat`: the walk and type lists are compiled into the executable and equal 2.22's (water list minus ids 1824 and 1825); type-0 sheets walk only on list ids, type 1/2 sheets use id ranges; `tiledefs` picks the sheet. Static.
 - [Assimilator batch ops on levels/scripts](tools/assimilator-batch-ops-2026-11-16.md) — GIF/setgif checklist rewrite; empty-list errors; not a board transcoder; #619(a); static.
-- [Tiledef type 4 (2.22)](formats/tiledef-type4-2026-11-16.md) — loader stores type+x,y; type 4 absent from walk kinds 0/1|2/5; install x offsets are tile columns; consumer open E#614; #619(b); static.
+- [Tiledef type 4](formats/tiledef-type4-2026-11-16.md) — prior 2.22 pixel-blit lab plus selected 2.05 rev 2/2.22 record-to-overlay and prefix-candidate comparison; water and wider runtime coverage remain open.
 - [GraalEditor BOARD text shape](tools/graaleditor-board-format-2026-11-16.md) — 2.3.1.1 text writer is base64 GLEVNW01 (not decimal); zero rows skipped; E#600 settled for writer; #619(c); static.
 
 - [Exact Linux 3.04 show-image wrapper constants](torque/304-draw.md#exact-show-image-wrapper-constants-retained-static-review) — retained eight-command mode/flag map, selected flag-dependent argument paths and bounded integer-key container distinction; visual semantics and runtime remain open.
