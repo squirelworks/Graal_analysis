@@ -76,7 +76,7 @@ A fixture that put a **GINT3** where the GSHORT belongs mis-framed the script le
 | Class create/update/delete full layouts | **Settled** (above) |
 | Weapon create/update/delete full layouts | **Settled** (above; large-script RAWDATA unchanged) |
 | Prop-order / clear-vs-leave on NC_NPCADD 158 | **Settled** — any order; omit=leave; empty str=clear |
-| Local-NPC list after 114 | **Open for stock-client display.** The examined GServer-v2 source returns a level dump listing local NPC IDs when the requested level is already loaded. See NPC Control checklist item 6. **[srv]** |
+| Local-NPC list after 114 | **Open for the end-to-end dialog.** The examined GServer-v2 source returns a text dump listing local NPC IDs for an already-loaded level. The [archived client handler notes](npc-control.md) identify the matching text-dump viewer. Confirming that the dialog displays a known NPC on a normal request remains checklist item 6. **[srv][bin]** |
 | seihai-npcserver#22 acceptance scope | **Open** after layouts (product acceptance, not wire) |
 
 ## Lab tooling
