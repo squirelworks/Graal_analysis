@@ -184,7 +184,7 @@ is garbage; S→C PKCS#1 v1.5 type-2 and §4c plaintext already closed); exact C
 encoding-message padding **blocked** (operator private key **unheld**).
 
 2026-11-24 update: **G129** (first Machine-identity / Mac PowerPC
-`IOMACAddress` property read + hash) is **partial** in
+`IOMACAddress` property read + hash) is **answered for the property read and hash** in
 [mac-ppc-machine-identity-property.md](../client-internals/mac-ppc-machine-identity-property.md):
 property-read (six raw `IOMACAddress` bytes from the primary Ethernet service)
 and plain MD5-hex hash settled on 4.04r2 / 4.20r6 / shared v5; login comma-list
