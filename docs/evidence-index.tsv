@@ -2,7 +2,7 @@ source_id	platform	evidence_kind
 W404-CUT-EFFECT-20261130	windows	selected-recovered-original-static-cut-index-entity-class-context-and-draw-sequence-path
 GS1-SIGNATURE-PARSER-205R2-20261129	windows	selected-exact-input-static-compiler-signature-separator-and-statement-construction
 MAC-PPC-404-BOARD-DECODE-20261129	macos	selected-exact-input-static-packed-token-byte-reader-and-text-board-stores
-DEV-ANIMATION-FRAMES-20261129	windows	selected-exact-editor-static-sprite-and-default-header-readers-numeric-error-and-frame-serialization
+DEV-ANIMATION-FRAMES-20261129	windows	selected-exact-editor-static-sprite-default-header-and-frame-readers-with-serialization
 TILEDEF-RECORDS-205R2-222-20261129	windows	selected-exact-input-static-definition-record-overlay-consumer-comparison
 MOVE-CHEST-BLOCKING-205R2-20261129	windows	selected-exact-input-static-chest-list-producer-point-query-and-move-wrapper
 MOVE-ANIMATION-205R2-20261129	windows	selected-exact-input-static-animation-setter-updater-and-render-index-path
