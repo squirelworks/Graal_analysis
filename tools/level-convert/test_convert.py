@@ -513,3 +513,19 @@ def test_gmap_csv_preserves_quoted_bytes_and_trims_outer_space():
     loaded = gmapio.loads(text)
     assert loaded.names == [[' room.nw ', 'room.nw', 'a"b,nw', '']]
     assert gmapio.loads(gmapio.dumps(loaded)).names == loaded.names
+
+
+def test_exported_grid_names_with_internal_spaces_rebuild(tmp_path):
+    names = [['north room.nw', 'plain.nw', 'south  room.nw']]
+    src = tmp_path / 'original.gmap'
+    src.write_bytes(gmapio.dumps(gmapio.Gmap(3, 1, names)))
+    folder = tmp_path / 'exported'
+    assert convert.convert(src, folder) == []
+    # Export writes the index, not the referenced level files.
+    blob = levelio.dumps_level(base_level(), 'nw', [])
+    for name in names[0]:
+        (folder / name).write_bytes(blob)
+    rebuilt = tmp_path / 'rebuilt.gmap'
+    assert convert.convert(folder, rebuilt) == []
+    loaded = gmapio.loads(rebuilt.read_bytes())
+    assert (loaded.width, loaded.height, loaded.names) == (3, 1, names)

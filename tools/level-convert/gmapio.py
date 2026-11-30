@@ -205,7 +205,7 @@ def _placements_from_grid(grid):
         line = raw.strip()
         if not line or line.startswith('#'):
             continue
-        parts = line.split()
+        parts = line.split(maxsplit=2)
         if parts[0] == 'WIDTH' and len(parts) >= 2:
             width = _side(parts[1], 'WIDTH')
             continue
