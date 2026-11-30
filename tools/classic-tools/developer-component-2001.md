@@ -61,8 +61,10 @@ selector and the red-tree selector. The mask stage calls a classifier with a
 thirteen-entry colour table. Its forest entry is (181, 239, 189); its red-tree
 entry is (196, 0, 0). The classifier sums the absolute differences in the three
 colour channels and accepts totals strictly below 32. A negative pixel index is
-rejected. This establishes a reachable red-tree colour-classification path;
-the complete neighbor-to-stamp and tile mapping remains unresolved. **[bin]**
+rejected. This establishes a reachable red-tree colour-classification path. The later
+[selected mask and stamp mapping](#selected-red-tree-mask-and-stamp-mapping)
+binds the six-neighbor conditions and eighteen ordered stamp calls; native
+output, rendered appearance and merge effects remain unverified. **[bin]**
 Evidence: `DEV-GENERATOR-PATH-STATIC`.
 
 The selected initializer assigns constructed names ending in `.graal` to level
