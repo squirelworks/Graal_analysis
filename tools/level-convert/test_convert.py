@@ -529,3 +529,39 @@ def test_exported_grid_names_with_internal_spaces_rebuild(tmp_path):
     assert convert.convert(folder, rebuilt) == []
     loaded = gmapio.loads(rebuilt.read_bytes())
     assert (loaded.width, loaded.height, loaded.names) == (3, 1, names)
+
+
+def test_converter_preserves_existing_temp_named_sibling(tmp_path):
+    src, dst = tmp_path / 'source.gmap', tmp_path / 'output.gmap'
+    source = gmapio.dumps(gmapio.Gmap(1, 1, [['only.nw']]))
+    src.write_bytes(source)
+    dst.write_bytes(b'previous output')
+    unrelated = tmp_path / 'output.gmap.tmp'
+    unrelated.write_bytes(b'unrelated retained file')
+    assert convert.convert(src, dst) == []
+    assert gmapio.loads(dst.read_bytes()).names == [['only.nw']]
+    assert src.read_bytes() == source
+    assert unrelated.read_bytes() == b'unrelated retained file'
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        'output.gmap', 'output.gmap.tmp', 'source.gmap']
+
+
+def test_converter_failed_replace_preserves_files_and_cleans_temp(tmp_path, monkeypatch):
+    src, dst = tmp_path / 'source.gmap', tmp_path / 'output.gmap'
+    source = gmapio.dumps(gmapio.Gmap(1, 1, [['only.nw']]))
+    src.write_bytes(source)
+    dst.write_bytes(b'previous output')
+    unrelated = tmp_path / 'output.gmap.tmp'
+    unrelated.write_bytes(b'unrelated retained file')
+
+    def fail_replace(_source, _target):
+        raise OSError('authored replacement failure')
+
+    monkeypatch.setattr(Path, 'replace', fail_replace)
+    with pytest.raises(OSError, match='authored replacement failure'):
+        convert.convert(src, dst)
+    assert src.read_bytes() == source
+    assert dst.read_bytes() == b'previous output'
+    assert unrelated.read_bytes() == b'unrelated retained file'
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        'output.gmap', 'output.gmap.tmp', 'source.gmap']
