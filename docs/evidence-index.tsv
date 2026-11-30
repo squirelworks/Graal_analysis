@@ -1,6 +1,6 @@
 source_id	platform	evidence_kind
 DEV-EDITOR-FILE-INPUT-20261130	windows	selected-exact-editor-static-file-predicate-cache-search-and-loader-callers
-W404-CUT-EFFECT-20261130	windows	selected-recovered-original-static-cut-effect-piece-phase-class-context-and-draw-consumers
+W404-CUT-EFFECT-20261130	windows	selected-recovered-original-static-cut-effect-piece-phase-class-context-draw-and-clipping-submission-consumers
 GS1-SIGNATURE-PARSER-205R2-20261129	windows	selected-exact-input-static-compiler-signature-separator-and-statement-construction
 MAC-PPC-404-BOARD-DECODE-20261129	macos	selected-exact-input-static-packed-token-byte-reader-and-text-board-stores
 DEV-ANIMATION-FRAMES-20261129	windows	selected-exact-editor-static-sprite-default-header-and-frame-readers-with-serialization

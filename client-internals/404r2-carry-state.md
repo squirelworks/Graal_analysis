@@ -59,15 +59,51 @@ state and draw/update ordering are not established here.
 `[bin]` Submission uses the draw caller's context, separate from the class/property
 context corrected above. The selected wrapper and coordinate helper lead to a
 consumer that checks the selector against zero through 355, reads four integers
-from a table with a sixteen-byte stride and passes them onward. The next helper,
-complete coordinate transformation, string-context operations and final renderer
-are not bound. No asset filename or rendered pixels follow from this chain.
+from a table with a sixteen-byte stride and passes them onward. The selected next stage is traced below;
+complete coordinate transformation, string-context operations and final painted
+output remain unbound. No asset filename or rendered pixels follow from this chain.
 
 The older [2.22 packed-sprite study](baddies-222.md) is separate prior evidence.
 The fields, constant and selected prefix above were checked in this recovered
 4.04r2 analysis input; they do not establish other-build or pristine-image
 equivalence, callback ABI completeness, elapsed timing or runtime graphics.
 
+### Selected clipping and submission boundary
+
+`[bin]` A further retained-source read of the same recovered, runtime-modified
+analysis image follows the selected next stage. Its normal path adjusts an
+incoming destination rectangle using two global values and a fixed origin,
+then tests overlap against two context extents. For a negative destination
+origin it advances the corresponding source origin; it trims the requested
+width or height at the context's far edge, then applies two context translation
+fields. These are selected integer operations, not independently bound screen
+units, complete coordinate semantics or general arithmetic-domain validation.
+Source: `W404-CUT-EFFECT-20261130`.
+
+`[bin]` Two calls using the supplied string provide numeric extents for a second
+set of overlap and clipping operations. Negative source origins move the
+corresponding destination origin, and far edges trim the remaining extent.
+There is no additional positive-size test visible between these selected clips
+and the following branch. This does not establish a universal empty-size
+rejection rule, an image filename, successful resource lookup or a safe domain
+for every possible argument.
+
+`[bin]` A zero global flag selects a direct helper call with the adjusted
+rectangles. The other branch additionally requires a nonzero global resource
+value; it constructs a small auxiliary record, calls one resource helper, passes
+that record to a separate helper and calls a second helper. This binds the selected branch order,
+not a graphics API, resource lifetime, callback success or painted output.
+The upstream selector/table and packed-piece observations retain their earlier
+scope; no generator, client or renderer was executed for this follow-up.
+
+`[bin]` The two immediate extent wrappers call only nonnull callback slots and
+otherwise return zero. The three selected submission wrappers likewise guard
+their slots before calling them. Existing exported setters store into those same
+five slots; their names distinguish texture-width/height and graphics/panel
+submission roles. This establishes slot wiring and guards, not the installed
+implementations or complete callback ABI. A zero extent result is not by itself
+a universal no-submission guarantee, given the clipping path above. Asset
+identity, physical units and painted output remain unproved.
 ## Pickup, carrying and hiding
 
 `[bin]` Source `W404-NATIVE` separates three state relationships:
