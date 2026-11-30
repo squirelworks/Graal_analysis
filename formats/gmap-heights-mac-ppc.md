@@ -113,7 +113,7 @@ unopened setup helper.
 
 [bin] The selected row path compares x and y with 0 through 63, requires a positive width, compares x plus width with 64, and checks that the row text has at least twice the width. For each position it looks up two characters in a shared mapping object. Two nonnegative lookup results are combined as first shifted left six bits plus second, then stored as a 16-bit value at the target row position. The exact mapping alphabet and its initialization are not bound here, so this is not a fresh complete base64-alphabet or numeric-domain specification. Stores are incremental; no all-or-none row behavior is claimed.
 
-[bin] The original function-size metadata did not cover the handler's normal loop exits. Additional selected instructions bind the shared normal return; trailing instructions belonging to the next function are excluded. Other record branches, exception effects, full tokenizer/numeric-domain semantics, accepted malformed input and successful loading remain outside this result. The packed helper and text BOARD path are separate from the gmap height storage and runtime questions above.
+[bin] The original function-size metadata did not cover the handler's normal loop exits. Additional selected instructions bind the shared normal return; trailing instructions belonging to the next function are excluded. Other record branches, exception effects, complete tokenizer context/numeric-domain semantics, accepted malformed input and successful loading remain outside this result. The packed helper and text BOARD path are separate from the gmap height storage and runtime questions above.
 
 ## Selected text BOARD integer helper
 
@@ -138,9 +138,34 @@ paths show no post-call end-pointer test or errno read. They therefore do not
 supply a complete numeric grammar, full-consumption check, overflow policy or
 general validation status. Tokenization, other text-record callers, library
 behavior, runtime BOARD acceptance and rendering remain separate questions.
+## Selected text token construction
+
+[bin] Before keyword/BOARD dispatch, the selected text handler passes each
+selected line object to a token-list builder. The builder creates an empty list,
+trims its working string, then loops while that string is nonempty. It finds a
+literal space byte (`0x20`), extracts the preceding substring as a token, appends
+it to the list, removes that prefix and delimiter, and trims the new remainder.
+When no delimiter is found, the selected substring reaches the string's end.
+Evidence: `MAC-PPC-404-BOARD-DECODE-20261129`.
+
+[bin] The initial/remainder trim predicate retains each byte's low seven bits
+and compares them with `0x20`. It therefore removes boundary bytes `0x20` and
+`0xA0`, not a general whitespace class. Interior splitting still looks for
+literal `0x20` only. Extracted tokens are not separately trimmed: a `0xA0`
+immediately before an internal space delimiter can remain on that token.
+This is byte behavior, not a Unicode or encoding classification.
+
+[bin] Initial and remainder trimming prevent edge/repeated literal spaces from
+producing empty tokens in this selected loop. No quote-state grouping or
+quote-unescaping step appears in it; the selected token constructor shares the
+substring's string storage without a case conversion. This does not establish
+upstream line preprocessing, arbitrary quoted-file syntax or complete casing
+policy. Line acquisition, encoding, embedded-NUL behavior, allocation/exception
+paths, other tokenizers and runtime file acceptance remain open. The previously
+bound integer helper is a separate stage and is unchanged by this result.
 ## Limits
 
-- Not established: tokenizer rules, case handling, quoting, complete numeric-conversion behavior, constructor defaults and finalization.
+- Not established: upstream tokenization context, general case/quote policy, complete numeric-conversion behavior, constructor defaults and finalization.
 - Not established: behaviour on malformed input, safety on hostile files, rendering, and whether a server accepts the data.
 - The packaged tutorial gmap is documented in [the Windows note](gmap-heights-404r2.md#file-fixture). This note does not run any reader on it.
 
@@ -151,6 +176,7 @@ behavior, runtime BOARD acceptance and rendering remain separate questions.
 - [ ] Trace caller-enforced dimensions and input extent, and constructor or prior-buffer state, for the assembly-confirmed `RANDOMSEEDS` boundary.
 - [x] ~~Open the board helper that receives 12 or 13, and the `GLEVNW01` handler.~~ [Packed-token role](#selected-packed-board-helper) and [selected text BOARD stores](#selected-text-board-record-path); finite static paths only.
 - [x] ~~Bind the selected BOARD integer helper's branches and immediate import calls.~~ [Finite helper reading](#selected-text-board-integer-helper).
+- [x] ~~Bind the selected line-token builder and its boundary-trim predicate.~~ [Token construction](#selected-text-token-construction).
 - [ ] Establish the remaining text-record callees, mapping alphabet, complete numeric-domain/reader behavior and runtime acceptance separately.
 
 ## Evidence
