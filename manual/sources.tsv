@@ -26,7 +26,7 @@ ash/OPCODE-MAP.md	excluded		2.4; 2.5; A	a combined id table built from protocol/
 book/0.0.2/README.md	excluded			generated 0.0.2 release files; draft input, not a source
 book/0.0.2/RELEASE-0.0.2.md	excluded			generated 0.0.2 release files; draft input, not a source
 client-internals/141r1-nw-gmap-status.md	cited	1	1; C; E	carried into §1.5 and App. E#617; an App. C row follows a live load
-client-internals/404r2-carry-state.md	cited	4.5; E	4.5; E	static interactions, selected recovered-image glove-power binding and second-cut effect/draw-sequence path carried; asset identity, runtime and other formulas remain open
+client-internals/404r2-carry-state.md	cited	4.5; E	4.5; E	static interactions, selected recovered-image glove-power binding and second-cut effect/piece/phase paths carried; asset identity, runtime and other formulas remain open
 client-internals/6037-guest-login-loop.md	cited	2.3	2.3; E	6.037 guest-first Login loop status; C7–C9 form/script gotchas unconfirmed; §2.3 / E
 client-internals/android-classic.md	cited	1; 4.11; E	1; 4.11	Packages, host, frame gate, collision, board, render, chat and resources carried in 1.7 and 4.11.11; proposed tests stay in the source note
 client-internals/android-login-token-boundary.md	cited	4.11; E	1; 4.11	Unread connect/token boundary and unencrypted-engine note carried in 4.11.11; catalogue U retained
@@ -1153,3 +1153,4 @@ torque/conformance/cases/c049-dif-house-front.toml	excluded			conformance case (
 torque/3d-6x-2d-client-in-3d-world-151-603r7-2026-11-27.md	pending		8	stock 6.03r7 Linux 2D + real 5.12 3D same world (seihai-gserver main 0aff085), both join orders: coexists cleanly, G2DPlayer stand-in on 3D tracks the 6.x, 6.x draws the 3D player as a default sprite tracking g3dpos; 6.03r7 sends head/body/colours (5.24r4 did not) but they reach 5.12 only on TCP, not in G2DPlayer, so 3D never shows them; script-set nick never sent; chat script-readable, drawn by neither (T3D-151/069), lab; to carry into section 8
 docs/gs2-claim-ledger.md	excluded			Derived public research index and tooling instructions; original behavioral sources remain cited in their existing manual sections.
 tools/classic-tools/developer-red-tree-stamps.tsv	cited	11	11	Numeric companion retains selected ordered conditions, offsets, dimensions and tile values; manual carries the mask/stamp contract and runtime limits.
+client-internals/404r2-cut-effect-kind1.tsv	cited	4.5	4.5	Selected numeric companion retains sixteen decoded piece entries; manual carries packing/count rules and asset, unit and runtime limits.

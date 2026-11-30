@@ -34,6 +34,40 @@ label, complete callback behavior and runtime result remain open. The input is
 the recovered original mapped-memory analysis image, with runtime modifications
 and repaired section metadata; it is not a pristine on-disk engine.
 
+### Packed effect-piece data and phase path
+
+`[bin]` The selected draw path reads four packed words for the current kind and
+phase. Negative words skip submission. For a nonnegative word, the upper sixteen
+bits become a numeric selector; the middle and low bytes are sign-extended as
+two offset terms. Each offset is multiplied by the exact stored double `0.125`.
+The [selected kind-1 data](404r2-cut-effect-kind1.tsv) retains the four phase rows,
+four piece slots per row and decoded fields. Each row has three active pieces,
+all selecting 24, and one skipped slot. The byte labels deliberately do not
+assign physical coordinate units or an asset identity. Source:
+`W404-CUT-EFFECT-20261130`.
+
+`[bin]` The creation path initializes the phase counter to minus one. A separately
+bound caller walks the same collection used by effect creation and calls the
+counter helper, which increments the counter and compares it with the kind's
+stored limit. Kind 1 has limit four: the normal sequence reaches zero through
+three, then reports completion at four. On that result, the caller removes the
+entry and makes a virtual call on that entity. This bounds the selected table
+prefix; it does not measure call cadence or guarantee which phases are drawn. The draw
+routine itself has no comparison against that upper phase limit, so arbitrary
+state and draw/update ordering are not established here.
+
+`[bin]` Submission uses the draw caller's context, separate from the class/property
+context corrected above. The selected wrapper and coordinate helper lead to a
+consumer that checks the selector against zero through 355, reads four integers
+from a table with a sixteen-byte stride and passes them onward. The next helper,
+complete coordinate transformation, string-context operations and final renderer
+are not bound. No asset filename or rendered pixels follow from this chain.
+
+The older [2.22 packed-sprite study](baddies-222.md) is separate prior evidence.
+The fields, constant and selected prefix above were checked in this recovered
+4.04r2 analysis input; they do not establish other-build or pristine-image
+equivalence, callback ABI completeness, elapsed timing or runtime graphics.
+
 ## Pickup, carrying and hiding
 
 `[bin]` Source `W404-NATIVE` separates three state relationships:
@@ -99,6 +133,7 @@ input observations. None is a substitute measurement for this 4.04r2 input.
 - [ ] Capture a complete scene and before/after state for each selected interaction.
 - [x] ~~Bind the selected second-pattern index to effect construction and its draw-sequence consumer.~~
   The [selected path](#selected-second-pattern-effect-path) also binds the submitted sound literal.
+- [x] ~~Bind the selected packed effect-piece data and phase-counter caller.~~ [Data and path](#packed-effect-piece-data-and-phase-path).
 - [ ] Verify the second-pattern image asset and remaining callback behavior
   before publishing a tall-grass identity or runtime result for this build.
 
