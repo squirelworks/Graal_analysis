@@ -247,6 +247,27 @@ complete `WAIT`/`PLAYSOUND` grammar. The existing `ANIEND` and virtual output
 boundary above remains unchanged; graphics, playback and durable output are
 unproved by this static reading. **[bin]**
 
+### Selected signature and resource-result boundary
+
+The selected normal output-list construction has no dedicated submission of a `GANI0001`
+or `GANI0002` signature line. Its explicit submissions start with the sprite
+collection when nonempty, then the flags/defaults and `ANI` body described above.
+This is a local output-construction observation: stored frame text is also
+carried, and the list constructor and virtual output implementation are not a
+proof that these bytes can never occur in a saved file. **[bin]**
+
+After loading its selected input, the reader initializes the outside-ANI state
+and enters the same line loop; this selected path has no separate first-line
+version-discriminator comparison. At its selected result-assignment gate it assigns the
+constructed animation to the initially empty result local only when its frame
+collection has at least one member;
+otherwise it frees the resource without that assignment. The final return
+epilogue is outside the retained reader excerpt. This
+count gate is not whole-file validation or proof that any particular file loads
+successfully. It must not be transferred to the separately attributed movie
+editor or used as a universal GANI version detector. **[bin]**
+Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
 ### Selected SPRITE declaration reader
 
 After removing the command token, the selected `SPRITE` branch requires at
@@ -399,6 +420,7 @@ file-open/read behavior, full grammar and runtime remain open. **[bin]**
 - [x] ~~Bind the selected default-header reader guards, missing-value behavior and HEAD/BODY transformation.~~ [Reader paths](#selected-default-header-readers).
 - [x] ~~Trace selected frame grouping, placement admission and frame-text finalization.~~ [Reader construction](#selected-frame-reader-construction).
 - [x] ~~Bind the shared file-input candidate helper and its selected GANI/PLAYSOUND callers.~~ [Candidate paths](#shared-file-input-candidate-paths).
+- [x] ~~Trace selected explicit signature construction and the selected resource-result gate.~~ [Selected boundaries](#selected-signature-and-resource-result-boundary).
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
