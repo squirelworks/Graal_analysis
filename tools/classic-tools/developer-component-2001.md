@@ -221,8 +221,8 @@ slots in ascending order. A nonempty slot produces `DEFAULTPARAM` or
 `DEFAULTATTR`, its one-based slot number, a space and the stored text. Empty
 slots produce no such line. In contrast, it submits both `DEFAULTHEAD ` and
 `DEFAULTBODY ` plus their stored strings unconditionally, including when those
-strings are empty. These writer bounds are not proof of a universal native
-resolver limit or accepted slot range. **[bin]**
+strings are empty. The reader bounds are independently traced below; these
+writer bounds alone are not proof of a universal native resolver limit. **[bin]**
 
 After `ANI`, the writer enumerates the stored frame collection, then each
 frame's stored direction lists. It does not select a fixed one-or-four row
@@ -267,6 +267,33 @@ record and the resulting line or whole-file outcome are not established. No
 runtime acceptance examples, complete numeric-domain guarantee or other-build
 grammar follows from this static path. **[bin]**
 
+### Selected default-header readers
+
+The selected `DEFAULTHEAD` and `DEFAULTBODY` branches compare the complete
+command token. With an argument, each uses only the first remaining token;
+extra tokens are not joined. With no argument, the branch explicitly clears
+its stored field. This is a reader operation, separate from the writer's
+unconditional header lines. **[bin]** Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
+`DEFAULTPARAM` and `DEFAULTATTR` instead match a command-token prefix and parse
+the numeric suffix using the previously described integer converter. A value
+token must remain before that conversion is attempted. After subtracting one,
+the selected guards admit indices zero through seven for PARAM and zero through
+four for ATTR. An admitted slot receives only the first remaining value token.
+A missing value or a successfully converted out-of-range index leaves the slots
+unchanged at that branch; failed conversion follows the error-dispatch path,
+without a default slot. This is not a single-character digit grammar or a claim
+about downstream exception recovery. **[bin]**
+
+The HEAD/BODY value helper uses a backward delimiter search with slash and
+backslash as its supplied set. When that helper reports a positive position,
+the selected path keeps the following substring. After that conditional step,
+it maps ASCII uppercase letters to lowercase. The search consults an unopened
+character-boundary helper. Thus this reading establishes the shown trim branch
+and ASCII case transformation, not universal basename, multibyte or
+Unicode behavior. PARAM/ATTR values are copied directly at their selected stores;
+the HEAD/BODY transformation must not be attributed to them. **[bin]**
+
 ## Limits and implementation use
 
 - [x] Trace the selected Generate World action to the colour classifier and
@@ -280,6 +307,7 @@ grammar follows from this static path. **[bin]**
   [bounded result](#selected-animation-flag-read-and-write-paths).
 - [x] ~~Bind selected exact-editor sprite fields, default-slot emission and frame placement serialization.~~ [Bounded writer contract](#selected-sprite-default-and-frame-serialization).
 - [x] ~~Trace the selected SPRITE declaration's required fields and numeric error edge.~~ [Reader boundary](#selected-sprite-declaration-reader).
+- [x] ~~Bind the selected default-header reader guards, missing-value behavior and HEAD/BODY transformation.~~ [Reader paths](#selected-default-header-readers).
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
