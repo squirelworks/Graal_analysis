@@ -107,7 +107,7 @@ unopened setup helper.
 
 ## Selected text BOARD record path
 
-[bin] The selected text handler compares its header against `GLEVNW01` and `GSERVL01`. Its header and token helpers check equal string lengths and use the bound `strlen` and `memcmp` imports; the header helper returns the inverse Boolean of the token helper. This establishes the shown comparisons, not complete line reading, normalization, case handling or file acceptance.
+[bin] The selected text handler compares its header against `GLEVNW01` and `GSERVL01`. Its header and token helpers check equal string lengths and use the bound `strlen` and `memcmp` imports; the header helper returns the inverse Boolean of the token helper. This establishes the shown comparisons, not complete upstream input construction, normalization, case handling or file acceptance.
 
 [bin] After removing a `BOARD` token, the selected branch requires at least five remaining fields. It converts the first four and retrieves the fifth as row text. In the ordinary BOARD field order, those results are x, y, width, target index and encoded row. The fourth result is used: it participates in a collection-size request and indexed lookup, and the selected path continues only with a nonnull target record. The full collection/allocation helper remains untraced; arbitrary layer compatibility is not established.
 
@@ -160,12 +160,41 @@ producing empty tokens in this selected loop. No quote-state grouping or
 quote-unescaping step appears in it; the selected token constructor shares the
 substring's string storage without a case conversion. This does not establish
 upstream line preprocessing, arbitrary quoted-file syntax or complete casing
-policy. Line acquisition, encoding, embedded-NUL behavior, allocation/exception
+policy. Selected in-memory acquisition is traced [below](#selected-in-memory-header-and-line-acquisition); upstream source construction, encoding, embedded-NUL behavior, allocation/exception
 paths, other tokenizers and runtime file acceptance remain open. The previously
 bound integer helper is a separate stage and is unchanged by this result.
+
+## Selected in-memory header and line acquisition
+
+[bin] After the selected entry guards, the text handler resets its input object's
+cursor and calls a line helper before comparing the header. On the matching
+header path, it constructs the subsequent line list from that same input at its
+advanced cursor. This binds the selected in-memory source sequence; it does not
+establish how file bytes reached the object or validate its physical allocation.
+Evidence: `MAC-PPC-404-BOARD-DECODE-20261129`.
+
+[bin] Under the shown positive-length/backing-string guards, the line helper
+scans from the cursor to literal LF or the declared logical end. If the selected
+span is nonempty and ends with CR, it excludes exactly that final byte from the
+requested copy. This applies at either chosen end, not only a CRLF pair; an
+interior CR is not this scan's delimiter. It advances the cursor to one past the
+scan position and clamps it to the logical end. The counted-copy helper's
+positive-count branch is guarded at one million bytes and appends NUL/updates
+length; the caller does not compare its copied length with the requested span.
+This local guard is not a general file-size limit or complete-line guarantee.
+
+[bin] The line-list builder repeatedly calls that helper. A nonempty result is
+appended. An empty result is appended only when the post-read cursor is strictly
+less than logical end minus one; otherwise the loop exits without that append.
+It is therefore neither a universal empty-line filter nor a promise to preserve
+every trailing blank. The handler then copies indexed list entries into the
+already-described token builder. Source-object construction, cursor/allocation
+consistency, fallback storage, charset/encoding, embedded-NUL behavior, exception
+paths, complete EOF/file validity and runtime acceptance remain open. No reader execution or input experiment was performed.
+
 ## Limits
 
-- Not established: upstream tokenization context, general case/quote policy, complete numeric-conversion behavior, constructor defaults and finalization.
+- Not established: source-object construction and other tokenization contexts, general case/quote policy, complete numeric-conversion behavior, constructor defaults and finalization.
 - Not established: behaviour on malformed input, safety on hostile files, rendering, and whether a server accepts the data.
 - The packaged tutorial gmap is documented in [the Windows note](gmap-heights-404r2.md#file-fixture). This note does not run any reader on it.
 
@@ -177,6 +206,7 @@ bound integer helper is a separate stage and is unchanged by this result.
 - [x] ~~Open the board helper that receives 12 or 13, and the `GLEVNW01` handler.~~ [Packed-token role](#selected-packed-board-helper) and [selected text BOARD stores](#selected-text-board-record-path); finite static paths only.
 - [x] ~~Bind the selected BOARD integer helper's branches and immediate import calls.~~ [Finite helper reading](#selected-text-board-integer-helper).
 - [x] ~~Bind the selected line-token builder and its boundary-trim predicate.~~ [Token construction](#selected-text-token-construction).
+- [x] ~~Bind selected in-memory header/remainder line acquisition and its empty-result condition.~~ [Input acquisition](#selected-in-memory-header-and-line-acquisition).
 - [ ] Establish the remaining text-record callees, mapping alphabet, complete numeric-domain/reader behavior and runtime acceptance separately.
 
 ## Evidence
