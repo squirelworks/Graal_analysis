@@ -169,8 +169,12 @@ had an empty staff-guild list. When the second RC disconnected, its row
 disappeared from the observing account's player list.
 
 **[srv]** The one-space level is established by the tested server's source.
-The lab observation was the folder placement and removal. Windows RC2 2.05
-folder placement remains unverified.
+The lab observation was the folder placement and removal.
+
+An [earlier Windows RC2 2.05 lab run](lab-appe-hosta-2026-11-20d.md#rc2-205s-list-of-other-rcs-e424)
+observed the same placement under **Players** with the GServer-v2 one-space
+level. That run used the Seihai command-line RC as the second client and
+observed the placement in both login orders. **[lab]**
 
 ## Open
 
