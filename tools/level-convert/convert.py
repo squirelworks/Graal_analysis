@@ -122,7 +122,7 @@ def main(argv=None):
     except Truncated as exc:
         print(f'truncated: {exc}', file=sys.stderr)
         return 1
-    except ConvertError as exc:
+    except (ConvertError, OSError) as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2
     for warning in warnings:
