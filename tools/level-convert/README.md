@@ -100,6 +100,12 @@ column letter then a 1-based row. Holes are empty cells. Reading a `.gmap`
 writes `grid.txt` only. It does not create the level files, because the map
 does not hold them.
 
+In `grid.txt` placement lines, the first two whitespace-delimited fields are
+x and y; the remainder is the filename, so `0 0 north room.nw` refers to one
+file named `north room.nw`. Internal repeated spaces are preserved. Leading
+and trailing line whitespace is still trimmed; this index does not add a
+quoted-name escape syntax or promise preservation of filename edge whitespace.
+These are the converter's own index rules, not a native client format.
 The converter refuses a grid above 512 on a side. That is this tool's own
 guard, not a client limit.
 
