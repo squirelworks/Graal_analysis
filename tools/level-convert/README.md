@@ -18,6 +18,10 @@ The suffix chooses the format. Exit status is 1 when the file is truncated
 and 2 for any other refusal. Warnings go to stderr and the file is still
 written when the loss is only a field the target cannot store.
 
+Ordinary filesystem errors are also reported as `error:` with exit status 2,
+so a failed output-directory creation or replacement is not classified as
+truncated input. This handling belongs to the command-line boundary; callers
+of the Python `convert()` API still receive its filesystem exceptions.
 Binary levels are read with `formats/grv1-decoder/grv1.py`. A `.graal` board
 is written with `tools/file-formats/gwebl.py` `write_board` (13-bit GR-V1.03).
 Nothing here is a second board decoder. Tests are synthetic. No client

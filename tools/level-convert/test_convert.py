@@ -565,3 +565,18 @@ def test_converter_failed_replace_preserves_files_and_cleans_temp(tmp_path, monk
     assert unrelated.read_bytes() == b'unrelated retained file'
     assert sorted(p.name for p in tmp_path.iterdir()) == [
         'output.gmap', 'output.gmap.tmp', 'source.gmap']
+
+
+def test_cli_output_io_error_is_not_reported_as_truncation(tmp_path):
+    src = tmp_path / 'source.gmap'
+    source = gmapio.dumps(gmapio.Gmap(1, 1, [['only.nw']]))
+    src.write_bytes(source)
+    blocker = tmp_path / 'not-a-directory'
+    blocker.write_bytes(b'existing unrelated file')
+    result = run(src, blocker / 'output.gmap')
+    assert result.returncode == 2
+    assert result.stderr.startswith('error: ')
+    assert 'Traceback' not in result.stderr
+    assert 'truncated:' not in result.stderr
+    assert src.read_bytes() == source
+    assert blocker.read_bytes() == b'existing unrelated file'
