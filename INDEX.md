@@ -367,7 +367,7 @@ When you add a note, add a line for it here in the same pull request.
 
 - [Correct Linux 4.04r2 script API declaration ownership](client-internals/linux-404r2-api-ownership.md) — Correct derived ownership without changing declaration totals; a selected native numeric property-write path separately shows small finite values forwarded as a zero string. Other bindings, inheritance and runtime remain open.
 
-- [Windows 4.04r2 carry states](client-internals/404r2-carry-state.md) — static pickup, carrying and hiding relationships; a recovered-image registration identifies the pickup-bound field with glove power, while formulas and runtime remain open; selected second-cut effect construction, packed-piece data and phase paths are bound, with asset identity open; carried into manual §4.5.
+- [Windows 4.04r2 carry states](client-internals/404r2-carry-state.md) — static pickup, carrying and hiding relationships; a recovered-image registration identifies the pickup-bound field with glove power, while formulas and runtime remain open; selected second-cut effect construction, packed-piece data, phase paths and selected clipping/submission branches are bound, with asset identity and final output open; carried into manual §4.5.
 
 - [Windows 4.04r2 offline evidence](manual/04-behaviour/08-offline.md#485-windows-404r2-bounded-initialization-evidence) — captured startup and instrumented state transition, with scene and gameplay limits.
 
