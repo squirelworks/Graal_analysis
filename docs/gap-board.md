@@ -251,7 +251,7 @@ List (G159). G158 umbrella leftovers are G159/G298 (CAN cell / rc3 paint).
 
 2026-11-30 update: G302 is **answered** for the [native Linux two-RC lab](../protocol/rc-list-online.md#g302-native-linux-two-rc-result).
 The second RC appeared under **Players** and its row disappeared on disconnect.
-Windows RC2 2.05 folder placement remains unverified.
+An [archived Windows RC2 2.05 run](../protocol/lab-appe-hosta-2026-11-20d.md#rc2-205s-list-of-other-rcs-e424) also placed the second RC under **Players**.
 
 2026-11-24 update: G300 (pre-2002 `rcpre` gen 2, and `rc2002` embedded NC) is answered in
 [rc-fuzz](../protocol/rc-fuzz-2026-11-19.md): `rcpre` (`GSERV022`) took `rc-core` with no
