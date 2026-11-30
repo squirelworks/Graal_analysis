@@ -331,9 +331,55 @@ For a PLAYSOUND-prefix line with an argument, the finalizer passes the first
 argument through a text helper. A nonempty result becomes a sound record carrying
 the current count. With enough arguments it attempts two floating conversions;
 the selected short-argument and exception branches store the pair 1.5 and 2.0.
-The text helper, floating converter, field units and downstream audio execution
-are not bound here. This is frame-data construction, without a sound-resolution,
-playback, numeric-domain or disk-output guarantee. **[bin]**
+The shared file-input helper is traced below; its returned candidate is not an
+audio result. The floating converter, field units and downstream audio execution
+remain unbound. This is frame-data construction, without a playback,
+numeric-domain or disk-output guarantee. **[bin]**
+
+### Shared file-input candidate paths
+
+The selected GANI reader and PLAYSOUND finalizer call a shared helper that clears
+its output, applies the previously traced name helper and stops on an empty
+result. Its first predicate uses `FindFirstFileA`, rejects a directory attribute
+and forms a file-date result. It calls `FileTimeToLocalFileTime` without testing
+that return, then tests the return of `FileTimeToDosDateTime`; the outer predicate
+compares the resulting value with minus one. This is not an unconditional
+file-presence test. A positive direct branch attempts `GetFullPathNameA` with a
+260-byte buffer and uses its returned length. Successful expansion and arbitrary
+path-length behavior are not established. **[bin]**
+Evidence: `DEV-EDITOR-FILE-INPUT-20261130`.
+
+Otherwise the helper looks up the normalized name in one list and uses the
+resulting index in a paired path list. A stored path must pass the same predicate;
+failure deletes that index from both lists and retries lookup. A miss searches
+one stored root, then a root obtained through an untraced helper. Nonempty search
+results are added to both lists using the name helper's result as key and the
+returned candidate as value. Cache initialization, synchronization and root
+meanings remain open. **[bin]**
+
+The selected search helper first tests root plus requested name. Otherwise it
+enumerates `*.*` with `FindFirstFileA`/`FindNextFileA`, recurses only into directory
+entries other than `.` and `..`, and returns the first nonempty recursive result.
+Its selected paths close the enumeration handle through `FindClose`. This binds
+the shown recursion, not an actual searched tree, stable ordering, cycle handling
+or complete traversal. Returned cache/search strings are not proved universally
+canonical or absolute. **[bin]**
+
+The GANI caller has distinct input branches. A nonempty global string supplies
+an alternate load-name candidate; its origin is not bound. Otherwise the caller
+keeps the original request as a candidate and tests that candidate for a literal
+dot. Only the dot-absent branch appends `.gani` to the trimmed/lowercased request
+and passes it through shared lookup. A dot-present request bypasses that lookup.
+The paths join the same stream-loading operation; no inline-content input interface follows
+from the global branch. Selected stream construction and buffer-read wrappers
+do not establish actual open/read results, encoding or error recovery. **[bin]**
+
+The PLAYSOUND finalizer passes its first argument to the same shared helper and
+adds no extension at that call site. A nonempty returned candidate becomes the
+sound record's stored string. That is filename-candidate acquisition, not audio
+execution or format support. No editor execution or filesystem-search experiment
+was performed. Global state, multibyte name boundaries, fallback-root derivation,
+file-open/read behavior, full grammar and runtime remain open. **[bin]**
 
 ## Limits and implementation use
 
@@ -350,6 +396,7 @@ playback, numeric-domain or disk-output guarantee. **[bin]**
 - [x] ~~Trace the selected SPRITE declaration's required fields and numeric error edge.~~ [Reader boundary](#selected-sprite-declaration-reader).
 - [x] ~~Bind the selected default-header reader guards, missing-value behavior and HEAD/BODY transformation.~~ [Reader paths](#selected-default-header-readers).
 - [x] ~~Trace selected frame grouping, placement admission and frame-text finalization.~~ [Reader construction](#selected-frame-reader-construction).
+- [x] ~~Bind the shared file-input candidate helper and its selected GANI/PLAYSOUND callers.~~ [Candidate paths](#shared-file-input-candidate-paths).
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
