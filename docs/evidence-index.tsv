@@ -1,5 +1,5 @@
 source_id	platform	evidence_kind
-W404-CUT-EFFECT-20261130	windows	selected-recovered-original-static-cut-index-entity-class-context-and-draw-sequence-path
+W404-CUT-EFFECT-20261130	windows	selected-recovered-original-static-cut-effect-piece-phase-class-context-and-draw-consumers
 GS1-SIGNATURE-PARSER-205R2-20261129	windows	selected-exact-input-static-compiler-signature-separator-and-statement-construction
 MAC-PPC-404-BOARD-DECODE-20261129	macos	selected-exact-input-static-packed-token-byte-reader-and-text-board-stores
 DEV-ANIMATION-FRAMES-20261129	windows	selected-exact-editor-static-sprite-default-header-and-frame-readers-with-serialization

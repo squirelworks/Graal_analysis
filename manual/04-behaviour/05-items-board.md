@@ -19,6 +19,8 @@ Cutting and lifting both work by matching a 2 × 2 object in the board. The rule
 
 The selected recovered-image second-pattern path passes its index into an entity used by a draw-sequence selector and takes a branch supplying `crush.wav` to a helper. The constructor copies shared class-name context; the earlier image-handle label is withdrawn. Its image asset, complete callback behavior and runtime rendering/audio remain unproved [bin] (client-internals/404r2-carry-state.md#selected-second-pattern-effect-path).
 
+A further selected 4.04r2 static path decodes four packed piece slots per phase: negative words skip submission, the upper sixteen bits select a numeric entry, and the two signed bytes contribute offsets multiplied by the stored 0.125. Kind 1 has four counted phase rows, each with three selector-24 pieces and one skip. Its same-collection updater increments from minus one, signals completion at four and leads to removal; no call cadence or painted-phase guarantee follows. The selected submission consumer checks selectors 0–355 and reads a four-integer table row. Asset identity, coordinate units, the remaining renderer and runtime remain open [bin] (client-internals/404r2-carry-state.md#packed-effect-piece-data-and-phase-path). The numeric companion retains all sixteen decoded entries [bin] (client-internals/404r2-cut-effect-kind1.tsv).
+
 The objects (`arrays.dat`; the same in 1.21, 1.3 test and the 2.22 install, one index lower in 1.21):
 
 | Table | # | Object | Tiles (top row / bottom row) | Leaves | Carry sprite | Source |
