@@ -109,6 +109,14 @@ These are the converter's own index rules, not a native client format.
 The converter refuses a grid above 512 on a side. That is this tool's own
 guard, not a client limit.
 
+## File output staging
+
+Single-file conversions stage their bytes in a uniquely created temporary
+directory beside the destination, close the staged file, then replace the
+destination. An existing sibling named `<destination>.tmp` is left alone.
+Ordinary write/replacement errors clean up this conversion's staging directory;
+the previous destination is retained when replacement fails. This does not
+promise crash recovery, concurrent-writer coordination or fsync durability.
 ## The package
 
 `SEIHAI-FORMAT.md`. **[inf]** A 2.22 client does not read it.
