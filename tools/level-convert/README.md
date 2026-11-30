@@ -35,7 +35,7 @@ program is run.
 | `.zelda` ↔ `.graal` ↔ `.nw` | The same board and links when every tile is 0–2047, plus signs and numeric baddies. A real Z3-V1 file has no NPC section and no chest section, so those lists stay empty. They are not invented. |
 | `.nw` → `.seihai` → `.nw` | The GLEVNW01 bytes. |
 | `.gmap` → `.seihai` → `.gmap` | The GRMAP001 bytes. |
-| directory → `.gmap` → directory | Width, height, and each level's file name and cell. The gmap does not contain the level bytes. |
+| directory → `.gmap` → directory | Width, height, and each level's cell and name when representable by this tool's `grid.txt` rules below. Internal spaces are retained; filename edge whitespace is not preserved on grid re-import. The gmap does not contain the level bytes. |
 
 `.zelda` output is `Z3-V1.04` (the verse line is how baddy text is stored).
 `.graal` output is `GR-V1.03`, which is what the 2.05 and 2.22 editors write
@@ -43,6 +43,12 @@ for a non-`.nw` file.
 
 ## What is lossy
 
+- **Filename edge whitespace through `grid.txt`.** A directory-derived name
+  with a leading space can survive quoted `.gmap` serialization but loses that
+  space when the exported index is read again. Rebuilding may then fail to find
+  the supplied level file. Use names without edge whitespace for a reversible
+  directory-index route. This limitation does not apply to quoted `.gmap` to
+  `.gmap` rewrites; the CSV and directory-index readers are separate paths.
 - **NPCs and chests into `.zelda`.** Z3-V1 has no NPC section and no chest
   section. The tool says so and writes neither. A file named `.zelda` whose
   magic is actually `GR-V1` is read by the magic (`formats/level-binary.md`);
