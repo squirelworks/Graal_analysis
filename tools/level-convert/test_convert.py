@@ -489,3 +489,27 @@ def test_cli_chain_from_zelda_through_seihai(tmp_path):
     assert package.loads(packed.read_bytes())[0] == 'gmap'
     note = (ROOT / 'tools' / 'level-convert' / 'SEIHAI-FORMAT.md').read_text(encoding='utf-8')
     assert 'SEIHAI01' in note and '[inf]' in note
+
+
+def test_quoted_gmap_name_spaces_survive_rewrite(tmp_path):
+    text = ('GRMAP001\nWIDTH 3\nHEIGHT 1\nLEVELNAMES\n'
+            '" room.nw","room.nw ","room.nw"\nLEVELNAMESEND\n'
+            'LOADATSTART\n" room.nw"\n"room.nw "\nLOADATSTARTEND\n')
+    src, dst = tmp_path / 'names.gmap', tmp_path / 'rewritten.gmap'
+    src.write_bytes(text.encode('latin-1'))
+    expected = [[' room.nw', 'room.nw ', 'room.nw']]
+    assert gmapio.loads(src.read_bytes()).names == expected
+    assert convert.convert(src, dst) == []
+    loaded = gmapio.loads(dst.read_bytes())
+    assert loaded.names == expected
+    assert loaded.load_at_start == [' room.nw', 'room.nw ']
+    assert gmapio.dumps(loaded) == dst.read_bytes()
+
+
+def test_gmap_csv_preserves_quoted_bytes_and_trims_outer_space():
+    row = '  " room.nw "  ,  room.nw  ,"a""b,nw",""'
+    text = ('GRMAP001\nWIDTH 4\nHEIGHT 1\nLEVELNAMES\n'
+            + row + '\nLEVELNAMESEND\n')
+    loaded = gmapio.loads(text)
+    assert loaded.names == [[' room.nw ', 'room.nw', 'a"b,nw', '']]
+    assert gmapio.loads(gmapio.dumps(loaded)).names == loaded.names

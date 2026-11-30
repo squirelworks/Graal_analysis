@@ -69,6 +69,12 @@ as quoted CSV, then `MAPIMG`, `MINIMAPIMG`, `NOAUTOMAPPING`, `LOADFULLMAP`,
 `LOADATSTART`. Generator lines (`GENERATED`, `HEIGHTMAP`, …) are kept and
 are not turned into cells. `GENERATED` is not expanded.
 
+For `LEVELNAMES` and `LOADATSTART`, this converter preserves spaces inside
+quoted names, doubled quotes and embedded commas. It trims whitespace outside
+the quotes. Thus `" room.nw"`, `"room.nw "` and `"room.nw"` remain distinct
+through a converter rewrite. This is the derived tool's text-preservation
+contract; it does not establish that a native client or server accepts those
+file names, or how an operating system resolves them.
 Named `HEIGHTS <level>` through `HEIGHTSEND` blocks are preserved as opaque
 blocks alongside `HEIGHTMAP` and `RANDOMSEEDS`. Repeated names, block order and
 numeric spelling are kept; surrounding line whitespace is canonicalized as for
