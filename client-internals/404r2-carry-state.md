@@ -24,8 +24,10 @@ entry. The second index also takes the branch that supplies `crush.wav` to a
 separate helper. This binds a selected effect-construction and draw-selection
 path, not observed rendering or sound playback. Source: `W404-CUT-EFFECT-20261130`.
 
-`[bin]` The entity constructor obtains its image handle from a global whose
-asset filename is not bound here. The second pattern's tile and replacement IDs
+`[bin]` The entity constructor copies a shared context initialized from
+class-name metadata. The earlier image-handle description of that global was
+unsupported and is withdrawn; this path supplies no asset-filename binding.
+The second pattern's tile and replacement IDs
 agree with the older tall-grass table after accounting for storage order, but
 that agreement does not identify this build's image asset. The tall-grass asset
 label, complete callback behavior and runtime result remain open. The input is
