@@ -4,7 +4,7 @@ Date: 2026-11-16; lab write layouts 2026-11-24. Research-gaps / research-list ra
 
 **Question:** What are the wire layouts for NPC attribute write/reset/add and class/weapon create/update/delete?
 
-**Answer so far:**
+**G284 status:** Answered for the write layouts documented below. The local-NPC list is a separate read operation tracked in [NPC Control checklist item 6](npc-control.md#check-on-loopback-inf).
 
 | Op | Client→NC id | Server→NC id (known) | Layout known? | Evidence |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@ A fixture that put a **GINT3** where the GSHORT belongs mis-framed the script le
 | Class create/update/delete full layouts | **Settled** (above) |
 | Weapon create/update/delete full layouts | **Settled** (above; large-script RAWDATA unchanged) |
 | Prop-order / clear-vs-leave on NC_NPCADD 158 | **Settled** — any order; omit=leave; empty str=clear |
-| Local-NPC list after 114 | **Open** (checklist item 6; not part of write-layout dump) |
+| Local-NPC list after 114 | **Open for stock-client display.** The examined GServer-v2 source returns a level dump listing local NPC IDs when the requested level is already loaded. See NPC Control checklist item 6. **[srv]** |
 | seihai-npcserver#22 acceptance scope | **Open** after layouts (product acceptance, not wire) |
 
 ## Lab tooling
