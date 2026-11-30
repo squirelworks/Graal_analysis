@@ -133,6 +133,39 @@ loading or other generation helpers, nor that arbitrary input names are retained
 Dynamic stream effects, merge correctness, exception paths and native file output
 remain open. No generator was executed for this follow-up. **[bin]**
 
+## Selected text-board construction
+
+The selected `.nw` serializer branch reaches a separate text writer in the
+exact retained level-generator input. With a nonnull output receiver, it starts
+an accumulated string with `GLEVNW01` and LF. Two counters enumerate rows and
+columns from zero through 63. Each row begins `BOARD 0 `, the row counter passed
+to an integer formatter with `%d`, then ` 64 0 `. The general formatting engine
+is not independently specified here. **[bin]**
+Evidence: `DEV-TEXT-BOARD-WRITER-20261201`.
+
+For each row-major index `row*64 + column`, a selected getter loads an unsigned
+sixteen-bit board entry. The writer obtains two character-table indices in this
+order: `(entry >> 6) & 63`, then `entry & 63`. The retained image's initialized
+pointer chain resolves to the ordered alphabet A–Z, a–z, 0–9, `+`, `/`, followed
+by NUL. Each selected byte is supplied as a one-character string, the pairs are
+concatenated after the prefix, and each row ends with LF. This constructs the
+selected 64 rows of 64 pairs; bits above the stored word's low twelve are not
+represented by these two indices. It is not arbitrary sixteen-bit losslessness.
+**[bin]**
+
+After the board and separate collection-record paths, the accumulated byte count
+and string data are passed to the supplied output object's virtual method.
+That binds construction and dispatch, not successful file creation/write,
+durable output, native roundtrip or complete text-record grammar. The earlier
+`.graal` generated-name/classic-signature path and its filename-preservation
+qualification are unchanged: studying this conditional `.nw` branch does not
+make it the default generated output. **[bin]**
+
+This is exact-build static evidence. Dynamic table mutation, allocation/error
+paths, full formatting/stream effects, filename preservation and runtime output
+remain open. The initialized alphabet here does not identify the separately
+studied Mac reader's mapping or a later client's table. No generator or file
+experiment was run for this follow-up. **[bin]**
 ## Selected red-tree mask and stamp mapping
 
 The selected root calls the colour-mask builder with the red-tree selector,
@@ -438,6 +471,7 @@ file-open/read behavior, full grammar and runtime remain open. **[bin]**
 - [x] ~~Trace the selected red-tree mask, neighbor conditions and stamp tile mapping.~~ [Static mapping](#selected-red-tree-mask-and-stamp-mapping).
 - [ ] Establish native red-tree output and rendered appearance separately.
 - [x] ~~Bind the selected existing-file initializer branch to the reader's header selection.~~ [Selected boundary](#selected-existing-level-reader-boundary).
+- [x] ~~Bind selected text-board header, row construction and two-character lookup.~~ [Text-board construction](#selected-text-board-construction).
 - [ ] Establish name preservation through loading and generation, dynamic stream
   effects, merge correctness and successful MNG decoding before claiming them.
 - [x] Trace the selected exact-editor flag reader and conditional writer;
