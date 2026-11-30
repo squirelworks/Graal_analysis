@@ -3,7 +3,7 @@ DEV-EDITOR-FILE-INPUT-20261130	windows	selected-exact-editor-static-file-predica
 W404-CUT-EFFECT-20261130	windows	selected-recovered-original-static-cut-effect-piece-phase-class-context-draw-and-clipping-submission-consumers
 GS1-SIGNATURE-PARSER-205R2-20261129	windows	selected-exact-input-static-compiler-signature-separator-and-statement-construction
 MAC-PPC-404-BOARD-DECODE-20261129	macos	selected-exact-input-static-packed-token-byte-reader-text-board-stores-integer-helper-and-line-token-builder
-DEV-ANIMATION-FRAMES-20261129	windows	selected-exact-editor-static-sprite-default-header-and-frame-readers-with-serialization
+DEV-ANIMATION-FRAMES-20261129	windows	selected-exact-editor-static-sprite-default-header-frame-readers-floating-status-and-serialization
 TILEDEF-RECORDS-205R2-222-20261129	windows	selected-exact-input-static-definition-record-overlay-consumer-comparison
 MOVE-CHEST-BLOCKING-205R2-20261129	windows	selected-exact-input-static-chest-list-producer-point-query-and-move-wrapper
 MOVE-ANIMATION-205R2-20261129	windows	selected-exact-input-static-animation-setter-updater-and-render-index-path

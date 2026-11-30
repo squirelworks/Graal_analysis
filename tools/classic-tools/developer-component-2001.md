@@ -355,10 +355,37 @@ argument through a text helper. A nonempty result becomes a sound record carryin
 the current count. With enough arguments it attempts two floating conversions;
 the selected short-argument and exception branches store the pair 1.5 and 2.0.
 The shared file-input helper is traced below; its returned candidate is not an
-audio result. The floating converter, field units and downstream audio execution
-remain unbound. This is frame-data construction, without a playback,
+audio result. The selected floating-conversion boundary is traced below; field
+units and downstream audio execution remain unbound. This is frame-data construction, without a playback,
 numeric-domain or disk-output guarantee. **[bin]**
 
+### Selected floating-conversion boundary
+
+The optional PLAYSOUND pair uses the same checked conversion wrapper twice.
+The wrapper supplies a ten-byte local result slot to a parse routine in its
+selected floating mode, then tests the returned status byte. A nonzero status
+loads that result as an x87 floating value; the caller stores each result in an
+eight-byte field. A zero status takes the previously bound shared error-dispatch
+path, rather than assigning an explicit numeric default in this wrapper.
+**[bin]** Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
+The selected parse routine saves its x87 control word, clears floating exceptions,
+and takes sign, digit-accumulation, global-byte decimal-marker and exponent
+branches. After its trailing-literal-space helper it requires a NUL byte; its
+selected floating store is followed by a floating-status test before success.
+It restores the saved control word, which is not a claim to restore all prior
+floating-point status. The decimal-marker byte's initialization/current value
+and the external arithmetic-scaling helper remain untraced. These branches do
+not establish a complete strict grammar, mandatory-digit rule, locale policy,
+nonfinite acceptance or overflow outcome. **[bin]**
+
+Both pair conversions lie in the selected caller's exception region. The
+short-argument branch and the shown handler assign both values, 1.5 and 2.0,
+before continuing to the normal sound-record append. Those are caller defaults,
+not a parser-local zero/default conversion. Full runtime exception matching,
+field units, precision/range behavior through the later stores, audio success
+and playback remain unproved. No editor or conversion experiment was run for
+this follow-up. **[bin]**
 ### Shared file-input candidate paths
 
 The selected GANI reader and PLAYSOUND finalizer call a shared helper that clears
@@ -421,6 +448,7 @@ file-open/read behavior, full grammar and runtime remain open. **[bin]**
 - [x] ~~Trace selected frame grouping, placement admission and frame-text finalization.~~ [Reader construction](#selected-frame-reader-construction).
 - [x] ~~Bind the shared file-input candidate helper and its selected GANI/PLAYSOUND callers.~~ [Candidate paths](#shared-file-input-candidate-paths).
 - [x] ~~Trace selected explicit signature construction and the selected resource-result gate.~~ [Selected boundaries](#selected-signature-and-resource-result-boundary).
+- [x] ~~Bind the selected floating-conversion status boundary and caller pair defaults.~~ [Conversion boundary](#selected-floating-conversion-boundary).
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
