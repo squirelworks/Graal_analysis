@@ -41,6 +41,15 @@ program is run.
 `.graal` output is `GR-V1.03`, which is what the 2.05 and 2.22 editors write
 for a non-`.nw` file.
 
+### Authored board acceptance
+
+The converter tests exercise `.nw` → `GR-V1.03` → `.nw` with a board containing
+every tile ID from 0 through 4095 once, a full board of 4095, and alternating
+2048/4095 tiles. They compare all 4096 cells after text loading, binary loading
+and restored-text loading, and require no conversion warnings. The latter two
+patterns exercise long single-value and paired-value runs through the actual
+writer/decoder route. These are authored derived-tool controls, not native
+client results, exhaustive board arrangements or evidence for other formats.
 ## What is lossy
 
 - **Filename edge whitespace through `grid.txt`.** A directory-derived name

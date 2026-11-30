@@ -580,3 +580,23 @@ def test_cli_output_io_error_is_not_reported_as_truncation(tmp_path):
     assert 'truncated:' not in result.stderr
     assert src.read_bytes() == source
     assert blocker.read_bytes() == b'existing unrelated file'
+
+
+@pytest.mark.parametrize('board', [
+    pytest.param(list(range(4096)), id='every-tile-id'),
+    pytest.param([4095] * 4096, id='long-single-runs'),
+    pytest.param([2048, 4095] * 2048, id='long-paired-runs'),
+])
+def test_full_range_boards_survive_text_binary_text_conversion(tmp_path, board):
+    level = base_level()
+    level.board = board
+    src = tmp_path / 'source.nw'
+    binary = tmp_path / 'binary.graal'
+    restored = tmp_path / 'restored.nw'
+    src.write_bytes(levelio.dumps_level(level, 'nw', []))
+    assert levelio.load_path(src, []).board == board
+    assert convert.convert(src, binary) == []
+    assert binary.read_bytes().startswith(b'GR-V1.03')
+    assert levelio.load_path(binary, []).board == board
+    assert convert.convert(binary, restored) == []
+    assert levelio.load_path(restored, []).board == board
