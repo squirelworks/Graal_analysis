@@ -1,6 +1,6 @@
 question	status	note
-the object list with two flags and a player-sized box (checked only with a client option on)	settled	the level's players; the 'option' is a temporary flag set by a few movement routines (static-reads-appendix-e-2026-11-20-c.md)
-the 1.5 x 2 box list with an enabled flag (x + 0.25 to x + 1.75, y to y + 2)	settled	the level's bombs (static-reads-appendix-e-2026-11-20-c.md)
+the object list with two flags and a player-sized box (checked only with a client option on)	settled	selected 2.05 rev 2: level players; the 'option' is temporary movement state, with online and level-condition gates (static-reads-appendix-e-2026-11-20-c.md); other-build producer/gate bindings not independently rechecked
+the 1.5 x 2 box list with an enabled flag (x + 0.25 to x + 1.75, y to y + 2)	settled	selected 2.05 rev 2: level bombs (static-reads-appendix-e-2026-11-20-c.md); other-build producer bindings not independently rechecked
 NPC shape blocking (rectangle versus per-tile shapes)	open	two shape kinds are read; the per-tile one compares a tile type to 20
 speed factors other than 1.0 and 1.2	settled	prior E302 static/lab evidence on 2.05 rev 2 binds riding 0.8, hidden 0.2, sleep-slot match 0.4, shield power >=3 1.2 and default 1.0; tested carrying/water controls remain 1.0 (../../protocol/lab-appe-hostb-2026-11-20c.md#walking-speed-on-205-e302; ../../protocol/lab-appe-hostb-2026-11-20d.md#walking-speed-factor-04-on-205-e302); later-build bindings not independently rechecked
 the push/pull block probes	settled	the existing 2.05 rev 2 study records push destination-cell and pull clearance probes (../ledges-push-pull.md#pushing; #grabbing-and-pulling), carried in manual 4.2.7 and 4.2.8; no new native read or runtime validation
