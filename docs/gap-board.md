@@ -15,6 +15,14 @@ probe coverage). Four `open-questions.tsv` rows already closed by a later batch 
 
 ## Columns
 
+2026-11-30 update: G409 now shares G050's already-published
+[selected 2.22 port-conversion boundary](../client-internals/decomp-findings-2026-10-25-g/03-id178-comma-text.md#selected-222-port-conversion-boundary).
+Its source question had already been revised to partial, while the board still
+listed the original unanswered wording. Conversion-failure recovery, other
+inputs and runtime remain open. This reconciles duplicate tracking, with
+no new native read, connection test, validation guarantee or closure credit.
+No gap ID was added or removed.
+
 2026-11-30 update: G051's row now matches the already-published
 [default-weapon evidence reconciliation](../client-internals/decomp-findings-2026-10-25-k/02-save-folders-by-build.md#existing-default-weapon-evidence).
 The 2.05 rev 2 static item table binds seven IDs to GIF images; the separate
