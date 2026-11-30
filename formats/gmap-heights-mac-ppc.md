@@ -113,11 +113,34 @@ unopened setup helper.
 
 [bin] The selected row path compares x and y with 0 through 63, requires a positive width, compares x plus width with 64, and checks that the row text has at least twice the width. For each position it looks up two characters in a shared mapping object. Two nonnegative lookup results are combined as first shifted left six bits plus second, then stored as a 16-bit value at the target row position. The exact mapping alphabet and its initialization are not bound here, so this is not a fresh complete base64-alphabet or numeric-domain specification. Stores are incremental; no all-or-none row behavior is claimed.
 
-[bin] The original function-size metadata did not cover the handler's normal loop exits. Additional selected instructions bind the shared normal return; trailing instructions belonging to the next function are excluded. Other record branches, exception effects, full tokenizer/conversion semantics, accepted malformed input and successful loading remain outside this result. The packed helper and text BOARD path are separate from the gmap height storage and runtime questions above.
+[bin] The original function-size metadata did not cover the handler's normal loop exits. Additional selected instructions bind the shared normal return; trailing instructions belonging to the next function are excluded. Other record branches, exception effects, full tokenizer/numeric-domain semantics, accepted malformed input and successful loading remain outside this result. The packed helper and text BOARD path are separate from the gmap height storage and runtime questions above.
 
+## Selected text BOARD integer helper
+
+[bin] All four selected BOARD numeric fields call the same integer helper before
+their previously described target/bounds checks. In the exact retained input,
+the helper returns minus one for an empty stored string. Exact `true` and
+`false` comparisons take early returns of one and zero respectively. These are
+selected helper branches, not a claim that an entire BOARD record using those
+spellings succeeds. Evidence: `MAC-PPC-404-BOARD-DECODE-20261129`.
+
+[bin] Otherwise a literal lowercase `0x` prefix selects an extracted suffix
+beginning after those two bytes. That suffix is passed to the bound `strtoul`
+import with base sixteen and a null end-pointer argument. The other branch
+passes the original text to the bound `atol` import. Mach-O indirect-symbol
+metadata binds these import identities; they are not guessed conversion names.
+No client or conversion-library implementation was executed for this reading.
+
+[bin] A nonzero primitive result is kept. For a zero primitive result, exact
+original text `0` or `0x0` keeps zero; the other shown paths replace it with
+minus one. The early `false` result is separate from this filter. The selected
+paths show no post-call end-pointer test or errno read. They therefore do not
+supply a complete numeric grammar, full-consumption check, overflow policy or
+general validation status. Tokenization, other text-record callers, library
+behavior, runtime BOARD acceptance and rendering remain separate questions.
 ## Limits
 
-- Not established: tokenizer rules, case handling, quoting, numeric conversion, constructor defaults and finalization.
+- Not established: tokenizer rules, case handling, quoting, complete numeric-conversion behavior, constructor defaults and finalization.
 - Not established: behaviour on malformed input, safety on hostile files, rendering, and whether a server accepts the data.
 - The packaged tutorial gmap is documented in [the Windows note](gmap-heights-404r2.md#file-fixture). This note does not run any reader on it.
 
@@ -127,7 +150,8 @@ unopened setup helper.
 - [x] ~~Check the `RANDOMSEEDS` row comparison against retained assembly in v3, 4.04r2 and 4.20r6.~~ [Assembly follow-up](#randomseeds-assembly-follow-up).
 - [ ] Trace caller-enforced dimensions and input extent, and constructor or prior-buffer state, for the assembly-confirmed `RANDOMSEEDS` boundary.
 - [x] ~~Open the board helper that receives 12 or 13, and the `GLEVNW01` handler.~~ [Packed-token role](#selected-packed-board-helper) and [selected text BOARD stores](#selected-text-board-record-path); finite static paths only.
-- [ ] Establish the remaining text-record callees, mapping alphabet, complete conversion/reader behavior and runtime acceptance separately.
+- [x] ~~Bind the selected BOARD integer helper's branches and immediate import calls.~~ [Finite helper reading](#selected-text-board-integer-helper).
+- [ ] Establish the remaining text-record callees, mapping alphabet, complete numeric-domain/reader behavior and runtime acceptance separately.
 
 ## Evidence
 
