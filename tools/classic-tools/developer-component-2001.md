@@ -294,6 +294,47 @@ and ASCII case transformation, not universal basename, multibyte or
 Unicode behavior. PARAM/ATTR values are copied directly at their selected stores;
 the HEAD/BODY transformation must not be attributed to them. **[bin]**
 
+### Selected frame-reader construction
+
+The selected `ANI` branch enters frame-reading state. Accepted nonempty
+placement rows are collected using a local requirement of four rows, or one
+after the previously traced `SINGLEDIRECTION` branch. Before attaching another
+accepted row to an already full current frame, the reader appends that frame
+and starts another. Empty or rejected rows are not established as direction
+slots. At `ANIEND`, a current frame with enough rows is finalized and appended;
+one with too few rows is discarded. The selected EOF cleanup does not append
+an incomplete pending frame. These are stored-row rules, not a runtime direction
+or whole-file acceptance contract. **[bin]**
+Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
+Each comma-separated placement segment must tokenize to exactly three tokens.
+A numeric first token selects the first sprite record with a matching stored
+identifier. Alternatively, a `PARAM` or `ATTR` prefix selects a converted numeric
+suffix. Admission requires either a matching sprite or a selector of at least
+one. These placement branches have no local eight/five upper bound: the bounds
+on default-header stores above belong to a different operation. The other two
+tokens are converted to stored integers; their graphics units and full domain
+remain open. Reference conversion has a local exception edge distinct from the
+following coordinate conversions, so no uniform malformed-record recovery rule
+is claimed. **[bin]**
+
+While a current frame exists, lines whose trimmed text starts with `WAIT` or
+`PLAYSOUND` are appended to its text with a newline; this recognition is a prefix
+test. No arguments are interpreted at that carry point. The selected finalizer
+resets an integer count to one, then converts and adds only the first argument
+from each WAIT-prefix line having at least two tokens. That is an additive stored
+count, not measured timing. `ANIEND` calls this finalizer directly; the earlier full-frame
+append branch has no direct call to it. Finalization of every frame is therefore
+not established by these selected call sites. **[bin]**
+
+For a PLAYSOUND-prefix line with an argument, the finalizer passes the first
+argument through a text helper. A nonempty result becomes a sound record carrying
+the current count. With enough arguments it attempts two floating conversions;
+the selected short-argument and exception branches store the pair 1.5 and 2.0.
+The text helper, floating converter, field units and downstream audio execution
+are not bound here. This is frame-data construction, without a sound-resolution,
+playback, numeric-domain or disk-output guarantee. **[bin]**
+
 ## Limits and implementation use
 
 - [x] Trace the selected Generate World action to the colour classifier and
@@ -308,6 +349,7 @@ the HEAD/BODY transformation must not be attributed to them. **[bin]**
 - [x] ~~Bind selected exact-editor sprite fields, default-slot emission and frame placement serialization.~~ [Bounded writer contract](#selected-sprite-default-and-frame-serialization).
 - [x] ~~Trace the selected SPRITE declaration's required fields and numeric error edge.~~ [Reader boundary](#selected-sprite-declaration-reader).
 - [x] ~~Bind the selected default-header reader guards, missing-value behavior and HEAD/BODY transformation.~~ [Reader paths](#selected-default-header-readers).
+- [x] ~~Trace selected frame grouping, placement admission and frame-text finalization.~~ [Reader construction](#selected-frame-reader-construction).
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
