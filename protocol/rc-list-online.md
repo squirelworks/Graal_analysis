@@ -10,7 +10,7 @@ GServer source in the materials.
 
 Tags: **[bin]** read from a client binary (static) · **[src]** read in the 2001 GServer
 sources (1.39 and New World) · **[srv]** GServer-v2 / gs2lib only · **[inf]** inferred.
-The native Linux two-RC observation is recorded below.
+The native Linux and archived Windows observations apply to the GServer-v2 fixtures described below.
 
 Field notation as in `packet-ids.md`: `c` = GCHAR (byte + 32), `s` = GSHORT (two 7-bit
 groups + 32), `str` = a `c` length and then that many bytes.
@@ -23,9 +23,10 @@ groups + 32), `str` = a `c` length and then that many bytes.
   complete outgoing-id census remains open. **[bin][src][srv]**
 - **The online-RC list is the player list.** Since 1999 the server has put every RC into the
   RC player list with `PLO_ADDPLAYER` (55) and taken it out with `PLO_DELPLAYER` (56). An RC
-  entry is a player with an **empty level**. The server also prints `New RC: <account>` and
+  entry in the examined 2001 servers is a player with an **empty level**. The server also prints `New RC: <account>` and
   `RC disconnected: <account>` as `PLO_RC_CHAT` (74) lines. RC2 sorts entries with an empty
-  level into an **Admins** folder at the top of its player list. **[src][bin]**
+  level into **Admins** when the category conditions below are met. In the tested GServer-v2
+  fixtures, the one-space RC level placed the other session under **Players**. **[src][bin][lab]**
 - For `seihai-rc`: build "list RCs" from the 55/56 stream (a level that is empty after
   trimming = RC; GServer-v2 sends one space). Do not send 65: the 2001 servers ignore it and
   GServer-v2 handles it as a no-op. **[src][srv]**
