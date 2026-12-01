@@ -62,11 +62,23 @@ four bytes. This independently corroborates the inclusive row and exclusive colu
 observations; it is not solely a decompiler comparison. The opened allocation
 expressions reserve width times height integers.
 
-[inf] The caller bodies and constructor or prior-buffer state were not recovered
-in this follow-up. Caller-enforced dimensions and input extent, changed dimensions
-and runtime consequences remain unestablished. No client was run, and no malformed
+[inf] That earlier assembly follow-up did not recover caller bodies or constructor/prior-buffer state. The later [selected 4.04r2 caller/input reading](#selected-404r2-caller-and-input-paths) adds finite call paths and direct constructor stores, while actual input limits, reused state, changed dimensions and runtime consequences remain unestablished. No client was run, and no malformed
 input or safe-rejection behavior was tested. These results do not transfer to v5's
 unopened setup helper.
+
+### Selected 4.04r2 caller and input paths
+
+[bin] A later execution-free instruction read follows one caller, the selected input lookup/materialization helpers and constructor field windows in the same exact 4.04r2-labelled PowerPC input. Fresh input identity and bounded instruction records are associated with `MAC-PPC-404-GMAP-CALLER-20261201`. This follow-up does not authenticate the archive label or extend these caller/state observations to the other three inputs.
+
+[bin] The selected caller can choose a matching existing receiver or take a path that constructs a new receiver. Its common reader call passes that receiver and the address of a stored string member. It does not pass separate width, height or input-extent scalars in that selected argument setup. This is a call boundary, not proof that earlier helpers, constructors or other callers impose no constraints. The selected existing-receiver path does not newly invoke that constructor.
+
+[bin] Selected late constructor instructions explicitly store one into each dimension field and null into the field later used for the seed-buffer pointer. The reader's separately inspected allocation sequence multiplies those dimension fields, scales by four and stores the allocation result into that same seed-pointer field. Unread constructor callees, including a later call receiving the whole receiver, prevent a guarantee of final post-return values or global alias invariance. These direct stores do not settle prior-buffer state on reused receivers or dimension changes during parsing.
+
+[bin] At reader entry, a lookup searches a selected global collection using a string-comparison helper, returning a matching candidate or null on exhaustion. Comparison casing and path semantics remain unbound. With a nonnull candidate, nonnull contained source and positive source-length field, the reader resets the selected source-position field and calls a line-collection materializer. Otherwise it selects an alternate input adapter. The resulting collection's positive count and first-line comparison feed the already-described header gate.
+
+[bin] The materializer clears the destination array/count, then repeatedly invokes the previously traced line helper, constructs retained line items and increments the destination count. Its selected exit tests an empty line result together with the source cursor at or beyond logical end minus one; it is not a per-map row-count gate. The alternate adapter also clears the destination, checks another helper's result, prepares a source object and calls that materializer. Filename/filesystem, encoding, ownership and complete input-extent contracts do not follow from these call instructions alone.
+
+[inf] This narrows the selected caller/input and explicit initialization boundary; it does not settle the earlier RANDOMSEEDS row/allocation question. Complete constructor effects, physical source consistency, actual input limits, reused-buffer state, changed dimensions, other callers/builds and runtime consequences remain open. No client was executed and no malformed-input experiment was performed. G223 remains partial.
 
 ## A v3 height writer
 
@@ -202,7 +214,7 @@ paths, complete EOF/file validity and runtime acceptance remain open. No reader 
 
 - [ ] Positive control: an unchanged reader, reached naturally, returns successfully on a known-good map. Then vary only the height data in a one-cell map written for the test. Record storage and rendering separately.
 - [x] ~~Check the `RANDOMSEEDS` row comparison against retained assembly in v3, 4.04r2 and 4.20r6.~~ [Assembly follow-up](#randomseeds-assembly-follow-up).
-- [ ] Trace caller-enforced dimensions and input extent, and constructor or prior-buffer state, for the assembly-confirmed `RANDOMSEEDS` boundary.
+- [ ] The [selected 4.04r2 caller/input and direct constructor stores](#selected-404r2-caller-and-input-paths) are traced; complete caller constraints, actual extent, constructor effects and reused prior-buffer state remain open for the assembly-confirmed `RANDOMSEEDS` boundary.
 - [x] ~~Open the board helper that receives 12 or 13, and the `GLEVNW01` handler.~~ [Packed-token role](#selected-packed-board-helper) and [selected text BOARD stores](#selected-text-board-record-path); finite static paths only.
 - [x] ~~Bind the selected BOARD integer helper's branches and immediate import calls.~~ [Finite helper reading](#selected-text-board-integer-helper).
 - [x] ~~Bind the selected line-token builder and its boundary-trim predicate.~~ [Token construction](#selected-text-token-construction).
