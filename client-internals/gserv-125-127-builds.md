@@ -155,9 +155,24 @@ In 1.27, NPC ids 23–32 share a branch which decodes the following byte by subt
 
 G092 remains partial: value widths for the other cases, malformed or truncated streams, server-side acceptance and a lab login were not measured here. The selected decoder tables must not be substituted for those runtime questions or extended to later builds. **[bin]**
 
+## Selected NPC length-prefixed fields
+
+A further static read follows raw NPC property ids 0 and 1 in those same selected 1.25 and 1.27 clients. Fresh executable hashes match the retained extraction identities; the receive route, property selector tables, selected branches, slice helper and common continuation were read. This is a field-consumption comparison, without assigning coordinate, image, script or other semantic names from later clients. Evidence: EARLY-NPC-FIELD-LENGTHS-20261202. **[file][bin]**
+
+Let `b1` and `b2` be the unsigned bytes immediately after the property id. Both selected clients perform the following arithmetic and slice requests. One-based slice positions include the property id as position 1. The total column describes the normal continuation request for an ordinary complete field with nonnegative length, not a measured runtime result. **[bin]**
+
+| Raw NPC property | Computed length `L` | Content slice request | Total skipped by the selected continuation, including property id |
+|---|---|---|---|
+| 0 | b1 minus 32 | Start at position 3, request `L` bytes | `L + 2` |
+| 1 | `((b1 - 32) << 7) + (b2 - 32)` | Start at position 4, request `L` bytes | `L + 3` |
+
+The shared continuation requests the remainder after the property id, length prefix and declared content. Its slice helper can clamp a requested count to the source's remaining managed-string length, so the request does not establish that all declared content was available or consumed. This does not specify truncated-stream handling or prove a general validation rule. **[bin]**
+
+The matching prefix arithmetic does not establish identical downstream behavior. For property 1, the selected 1.25 path slices directly into an object field; 1.27 slices into a temporary and passes it to a separate, unreviewed helper. Property 0 has additional conditional branches and delegated operations, and an optional observer precedes the common remainder slice. Their complete effects, field meanings, encoding, persistence and runtime acceptance remain open. G092 remains partial; other property widths and the original lab question are not settled by this comparison. **[bin]**
+
 ## Open
 
-- [ ] Complete the player, NPC and baddy property comparison for 1.25 and 1.27: [selected static case sets](#selected-property-decoder-case-sets) and the ten added 1.27 NPC inputs are traced; their `save[]` binding, remaining value widths and runtime acceptance need separate evidence.
+- [ ] Complete the player, NPC and baddy property comparison for 1.25 and 1.27: [selected static case sets](#selected-property-decoder-case-sets) and the ten added 1.27 NPC inputs are traced; their `save[]` binding, [remaining value widths](#selected-npc-length-prefixed-fields) and runtime acceptance need separate evidence.
 - [ ] Finish names for server messages 35–38. The selected 1.25/1.27 branch descriptions and normal field handling are compared above; original enum names and full consumer behavior remain open.
 - [x] The minimum token the 1.25 and 1.27 servers accept for players (see [The bundled GServers](#the-bundled-gservers)).
 - [ ] A lab login of both clients on a loopback GServer.

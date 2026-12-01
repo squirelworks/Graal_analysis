@@ -24,6 +24,8 @@ Selected 1.25/1.27 normal receive branches describe administrator text at 35, an
 
 Selected 1.25/1.27 property readers have distinct own-player and sparse other-player case sets. NPC cases expand from 0–22 to 0–32, while both baddy readers have 0–10. The ten added NPC cases attempt gated indexed numeric storage at index `id - 23`; their `save[]` names, remaining value widths and runtime acceptance remain open [bin] (client-internals/gserv-125-127-builds.md#selected-property-decoder-case-sets).
 
+For the same selected clients, raw NPC property 0 requests content using one adjusted length byte, while property 1 combines two adjusted bytes with a seven-bit shift. Their ordinary complete-field continuation requests skip `L + 2` and `L + 3` bytes including the property id; clamped slicing, differing downstream stores and unreviewed effects prevent a general acceptance or semantic-field claim [bin] (client-internals/gserv-125-127-builds.md#selected-npc-length-prefixed-fields).
+
 ## 2.5.2 Ids handled by build
 
 For the six checked Windows x86 2.02/2.05 revisions, the corroborated entries mean distinct static receive routes, not successful runtime handling; payloads and effects require separate evidence [bin] (client-internals/receive-dispatch-revision-boundaries-2026-11-09.md#validation-and-limits).
