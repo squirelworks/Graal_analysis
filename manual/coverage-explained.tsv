@@ -5919,3 +5919,4 @@ tools/classic-tools/developer-component-2001.md	DEV-CLASSIC-BOARD-CONSUMER-20261
 formats/gmap-heights-mac-ppc.md	MAC-PPC-404-GMAP-CALLER-20261201	Owner-held evidence identifier for selected caller/input/constructor instruction records; metadata only, not a format token or complete-source exemption.
 client-internals/gs2-vm-quirks-by-version.md	GS2-RETAINED-AGGREGATE-20261201	Owner-held evidence identifier for retained aggregate/method receipts; metadata only, not an event name or whole-source exemption.
 torque/304-draw.md	LNX304-SHOWIMAGE-MODE-SOURCES-20261201	Owner-held evidence identifier for selected retained mode/value-flow review; metadata only, not a native command or complete-source exemption.
+formats/gmap-heights-mac-ppc.md	MAC-PPC-404-GMAP-FINAL-HELPER-20261201	Owner-held evidence identifier for selected constructor-helper instructions and identity receipt; metadata only, not a format token or whole-source exemption.
