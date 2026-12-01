@@ -365,7 +365,7 @@ G363	torque/rebuild-plan-3.04.md	line 41	Stage 6: 3.153 shell	static	static: clo
 G364	torque/rebuild-plan-3.04.md	line 42	Stage 7: 3.153 Torque UDP link	static	static: cloud or a host (lab host A/B)	medium	free
 G365	torque/rebuild-plan-3.04.md	line 43	Stage 8: 3.153 3D play	lab	Tiger VM on lab host B	medium	free
 G366	torque/rebuild-plan-3.04.md	line 44	Stage 9: 4.04r2 launcher and engine split	lab	Win10 VM on lab host B or Linux VM (Wine)	medium	free
-G367	torque/rebuild-plan-3.04.md	line 45	Stage 10: 4.20r8 and 5.00r7	static	static: cloud or a host (lab host A/B)	medium	free
+G367	torque/rebuild-plan-3.04.md	line 45	Stage 10: 4.20r8 and 5.00r7; 5.00r7 server-selection callback reaches the full launcher initializer. Broader parity and live 3D session verification remain open.	static	static: cloud or a host (lab host A/B)	medium	partial — 5.00r7 launcher callback verified statically
 G368	torque/udp-session.md	line 608	How a server makes a 5.12 player move (movetype and movement data) and what the client then echoes.	lab	Linux VM on lab host B (servers)	medium	free
 G369	torque/udp-session.md	line 609	Protocol 19 past the handshake: the per-packet string buffer, the move layout and the	static	static: cloud or a host (lab host A/B)	medium	free
 G370	torque/udp-session.md	line 612	What the 5.12 client sends in sections 5, 9 and 3 of its own update while walking and	static	static: cloud or a host (lab host A/B)	medium	free
