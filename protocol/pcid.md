@@ -153,9 +153,10 @@ The lab listserver in `tools/lab-servers/listserver.py` logs the identity it rec
 
 ## Open
 
-- [ ] The official listserver's PCID rule (hash or lookup, which fields).
+- [ ] **G285 — original listserver assignment rule. Blocked on historical evidence.** The server-side assignment is established. Which fields were used and how the value was selected remain unknown.
 - [x] ~~Whether the Windows MAC digest is over raw bytes or hex text.~~ Raw bytes, in every build read.
-- [ ] **G286 — historical Windows 10 capture.** Static analysis of the retained client binary found that it requests the default registry view. **[bin]** A read-only comparison on a separate 64-bit Windows 10 build 19045 guest found both product-ID value names absent from the 32-bit view of both queried keys. Both names were present in the 64-bit view of the Windows NT key. The comparison checked value names only. **[lab]** This supports the registry-view explanation. **[inf]** The original capture has no verified link to the comparison guest, and the client was not run for this check.
+- [x] **G286 — registry-view comparison.** Static analysis of the retained client binary found that it requests the default registry view. **[bin]** A read-only comparison on a separate 64-bit Windows 10 build 19045 guest found both product-ID value names absent from the 32-bit view of both queried keys. Both names were present in the 64-bit view of the Windows NT key. The comparison checked value names only. **[lab]** This supports the registry-view explanation. **[inf]** The client was not run for this check.
+- [ ] **G286 follow-up — original capture environment.** The original Windows 10 capture has no verified link to the comparison guest.
 - [x] ~~Whether 5.12 reads the product id the same way.~~ [Read 2026-11-25](#500r7-and-512-machine-fields-and-getlockcomputer-g287-g288-2026-11-25): yes, as 4.x and 5.00r7 (no `DigitalProductId4`); network and OS fields as 5.24+. **[bin]**
 - [x] ~~What `getlockcomputer` compares.~~ [Read 2026-11-25](#500r7-and-512-machine-fields-and-getlockcomputer-g287-g288-2026-11-25): nothing client-side; it is a `requesttext` option answered by the server. **[bin][inf]**
 - [ ] What 6.11+ connector scripts send as machine fields.
