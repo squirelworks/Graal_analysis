@@ -232,3 +232,4 @@ LNX304-SCALAR-RESULTS-20261202	linux	selected-retained-executor-word-x87-byte-an
 FIRST-GRAAL-SWORD-EDGES-20261202	windows	selected-exact-input-sword-box-caller-comparisons-and-constants-static-review
 FIRST-GRAAL-KNOCKBACK-20261202	windows	selected-exact-input-knockback-stores-constants-mode-binding-and-coordinate-consumer-static-review
 EARLY-NPC-FIELD-LENGTHS-20261202	windows	selected-two-client-static-npc-field-length-slice-and-continuation-review
+EARLY-COMPONENT-CONSUMER-20261202	windows	selected-two-client-static-component-consumer-and-direct-update-helper-review
