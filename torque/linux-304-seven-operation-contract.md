@@ -4,7 +4,7 @@
 
 [bin] This is an offline static contract for the archive-labelled Linux 3.04 fixed x86 analysis executable, SHA-256 `6e9e35a3ef1320e9705db382ea3184cec07cfce5cac9fb2a550d79fe41931e86`. That analysis ELF is an unpacked derivative of the original packed executable, SHA-256 `7901897411ffcee7b72806d5d021d0b42f5670739ad2ed97467fc86bc75690d0`. The two hashes identify different artifacts. This note does not transfer the static contract to another platform or authenticate a release label beyond the owner collection.
 
-[bin] The source is the sanitized owner consultation listed under Evidence lineage. Its private native review covers seven selected operations. The editor can match that document's digest; the underlying native observations remain researcher-supplied. No raw native text, addresses, original script or asset bytes are published here.
+[bin] The original seven-operation publication used the sanitized owner consultation listed under Evidence lineage. Its private native review covers seven selected operations. That editor could match the document's digest; those underlying native observations remain researcher-supplied. The later returned-storage follow-up below identifies its additional selected retained-source reading separately. No raw native text, addresses, original script or asset bytes are published here.
 
 ## Operations and their limits
 
@@ -15,6 +15,16 @@
 [bin] Integer-to-string selector 63 formats the 32-bit payload as a signed decimal value, then consumes it. Consequently the payloads 2147483648 and 4294967295 format as `-2147483648` and `-1`, respectively. Loading those values need not change the stored bit pattern.
 
 [bin] Return, selector 13, exits through cleanup and returns the current string position. It does not implicitly convert or pop an integer. Explicit conversion followed by return is supported by this path. Plain return does not establish an initially empty string, a fresh invocation state or ownership of the returned storage.
+
+## Selected returned-storage and caller boundary
+
+[bin] A later bounded review read the retained exact-input executor source and selected caller records in place. The executor source and assembly records match the native entries in the earlier source index; their retained provider subject identifies the same analysis ELF above. This is retained-source identity, not a fresh original-executable availability check or runtime observation. Evidence: `LNX304-RETURN-STORAGE-20261201`.
+
+[bin] After its selected cleanup call returns, the executor loads a shared string-storage base and current position, adds them and returns that address. No separate result allocation or byte-copy call appears between that cleanup return and the executor's return. The cleanup helper and complete allocation graph are not covered by this observation; this is not a promise that an invocation never allocates or copies.
+
+[bin] In the same retained executor decompile, selected string-state operations save, restore or advance one address component of that shared sum and write NUL relative to the same pair. This supplies a concrete mutable-storage context for the already-published current-string return. It does not establish a fresh empty result, an independently owned result string, exact pointer validity across later operations, or the point at which storage changes or becomes invalid.
+
+[bin] One selected wrapper's normal branch assigns the executor result to its return variable and forwards it, without a separate string copy in that assignment/return window. Another selected caller invokes the executor without using its return value, then returns its own status. These are selected caller edges, not a complete invocation or registered-native-callback result contract. Initial state, cleanup effects, ownership, lifetime, reentry/thread behavior, exceptional paths and native execution remain open; G351 is partial.
 
 ## Independently authored expectations
 
@@ -30,7 +40,7 @@
 
 - [x] ~~Record the selected static operation contract and independent vectors.~~
 - [ ] Execute independently authored vectors on the exact original input with qualified result observations.
-- [ ] Determine invocation state, string lifetime and exceptional-input behavior separately.
+- [ ] Determine initial invocation state, exact string lifetime/invalidation and exceptional-input behavior separately; the [selected returned-storage/caller boundary](#selected-returned-storage-and-caller-boundary) does not settle them.
 
 ## Native-call evidence beyond the seven operations
 
