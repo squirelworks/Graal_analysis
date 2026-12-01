@@ -99,6 +99,16 @@ Here `c` means one byte decoded by subtracting 32. Lengths describe the payload 
 
 G093 remains partial. These selected handlers and literal/scalar operands do not establish original symbol names, full helper behavior, all UI effects or runtime acceptance. In particular, the early one-byte key and three-byte effect record must not be replaced by a later build's layout merely because a descriptive role looks familiar. Other builds, indirect effects and exceptional paths remain open. **[bin]**
 
+## Selected message-38 component consumer
+
+A further selected static read follows the component fields written by message 38 into one later consumer in each of the same identity-bound clients. Fresh executable hashes match the retained extraction receipts. Aligned consumer instructions and all four directly called update helpers were read; this adds a bounded write-path result to the earlier receive-branch description. Evidence: EARLY-COMPONENT-CONSUMER-20261202. **[file][bin]**
+
+After a separate integer guard admits the selected branch, it decrements a counter. A nonpositive result clears another state field; component addition is attempted only when the post-decrement counter is at least 35. Each stored component is added to its corresponding primary double field and passed to a separate update helper. In both clients, those helpers directly write the supplied double back to that same primary field. This binds the selected additions to actual primary-field writes rather than merely to an unidentified call. **[bin]**
+
+A later loop visits four groups of three offset pairs. It calls a separate helper with values derived from the updated primary pair, while a result flag suppresses later calls after a nonzero low-byte result. If the flag is set, the path subtracts the stored components from the then-current primary pair and passes the resulting doubles through the same update helpers. The helper's complete meaning is unestablished here; this is not independently identified collision behavior. **[bin]**
+
+The update helpers also contain auxiliary-state calculations and further calls. Subtracting through them does not prove exact floating-point reversal or restoration of all state. The message-38 branches examined earlier store the component pair, but do not themselves establish this counter's initialization, the consumer's activation conditions or its scheduling frequency. No frame count, elapsed duration, physical displacement, full movement contract or runtime acceptance follows from these selected paths. G093 remains partial. **[bin]**
+
 ## The bundled GServers
 
 | Package | Tokens on the server's list | Refusal text for an older client |
