@@ -44,3 +44,13 @@ The source IDs `LNX304-LOCAL-VALUES-FINDINGS-DOC` and `LNX304-LOCAL-VALUES-IDENT
 - [ ] Establish type-specific implementations, exact formatting, rounding/exceptional values, parser behavior and storage lifetime separately.
 
 This is a document-only review of retained static findings. No original client, debugger, provider or implementation build was run; server and server commit are none. No runtime conversion or rendered result is asserted.
+
+## Selected converted-index assignment guard
+
+[bin] A follow-up reads the retained same-input assignment and index-conversion records directly, including their selected instruction flow. It concerns the ordinary numeric-value branch after the earlier source-list/source-array alternatives. When the destination's array-mode flag is clear or no index descriptor is supplied, the selected branch stores the numeric value in the scalar field. With array mode and an index descriptor, it obtains the index value from a stored double or a type-specific call, then passes that value through the selected integer converter. The indirect type-specific implementation itself is not bound here.
+
+[bin] The indexed branch admits the converter's signed integer result only when it is nonnegative and strictly below the destination's stored element count. That admitted result selects an eight-byte element stride in the stored buffer; two 32-bit stores carry the numeric double value. A negative result or one at least as large as the stored count skips those selected element stores. This does not assert that earlier branches or conversion callees have no effects, or establish the buffer's allocation extent or lifetime.
+
+[bin] The guard is on the converter's returned index, not a recovered raw-subscript rule. The converter uses shared adjustment and comparison constants whose raw values are not qualified in these retained records. No floor, nearest-rounding, exceptional-value, parsing or complete numeric-domain rule is asserted. Scalar, list and other type-specific paths are not made equivalent by this selected branch.
+
+[doc] Evidence `LNX304-INDEXED-ASSIGNMENT-20261202` identifies the selected retained-record review in the [evidence index](../docs/evidence-index.tsv). The assignment and conversion record digests were matched to their existing source index, and their recorded subject agrees with the analysis identity above. This is direct retained-source review, distinct from the earlier document-only branch summary; it is not a new executable acquisition or independent authentication of the original packed input. No client, debugger, provider, server or implementation build was run. G342 remains partial: type-specific behavior, constant data, storage/lifetime and runtime questions remain open.
