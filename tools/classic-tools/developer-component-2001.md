@@ -344,10 +344,14 @@ and enters the same line loop; this selected path has no separate first-line
 version-discriminator comparison. At its selected result-assignment gate it assigns the
 constructed animation to the initially empty result local only when its frame
 collection has at least one member;
-otherwise it frees the resource without that assignment. The final return
-epilogue is outside the retained reader excerpt. This
-count gate is not whole-file validation or proof that any particular file loads
-successfully. It must not be transferred to the separately attributed movie
+otherwise it frees the resource without that assignment. A later exact-input
+static read now covers the previously missing normal return continuation. When
+that continuation is reached after the shown cleanup calls, it reloads the
+result local into the return register and returns: the initially zero result
+or the constructed animation assigned at that frame-count gate. This binds
+the selected normal returned value, not just a local assignment. Cleanup
+completion, exception recovery, whole-file validation and successful loading
+of any particular file remain unproved. It must not be transferred to the separately attributed movie
 editor or used as a universal GANI version detector. **[bin]**
 Evidence: `DEV-ANIMATION-FRAMES-20261129`.
 
@@ -532,6 +536,7 @@ file-open/read behavior, full grammar and runtime remain open. **[bin]**
 - [x] ~~Trace selected frame grouping, placement admission and frame-text finalization.~~ [Reader construction](#selected-frame-reader-construction).
 - [x] ~~Bind the shared file-input candidate helper and its selected GANI/PLAYSOUND callers.~~ [Candidate paths](#shared-file-input-candidate-paths).
 - [x] ~~Trace selected explicit signature construction and the selected resource-result gate.~~ [Selected boundaries](#selected-signature-and-resource-result-boundary).
+- [x] ~~Bind that result local to the selected normal return continuation.~~ [Retained tail](#selected-signature-and-resource-result-boundary); cleanup completion, exceptions and runtime remain open.
 - [x] ~~Bind the selected floating-conversion status boundary and caller pair defaults.~~ [Conversion boundary](#selected-floating-conversion-boundary).
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
