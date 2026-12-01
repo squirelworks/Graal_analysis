@@ -10,7 +10,7 @@ GServer source in the materials.
 
 Tags: **[bin]** read from a client binary (static) · **[src]** read in the 2001 GServer
 sources (1.39 and New World) · **[srv]** GServer-v2 / gs2lib only · **[inf]** inferred.
-No lab run was made for this note.
+The native Linux and archived Windows observations apply to the GServer-v2 fixtures described below.
 
 Field notation as in `packet-ids.md`: `c` = GCHAR (byte + 32), `s` = GSHORT (two 7-bit
 groups + 32), `str` = a `c` length and then that many bytes.
@@ -23,9 +23,10 @@ groups + 32), `str` = a `c` length and then that many bytes.
   complete outgoing-id census remains open. **[bin][src][srv]**
 - **The online-RC list is the player list.** Since 1999 the server has put every RC into the
   RC player list with `PLO_ADDPLAYER` (55) and taken it out with `PLO_DELPLAYER` (56). An RC
-  entry is a player with an **empty level**. The server also prints `New RC: <account>` and
+  entry in the examined 2001 servers is a player with an **empty level**. The server also prints `New RC: <account>` and
   `RC disconnected: <account>` as `PLO_RC_CHAT` (74) lines. RC2 sorts entries with an empty
-  level into an **Admins** folder at the top of its player list. **[src][bin]**
+  level into **Admins** when the category conditions below are met. In the tested GServer-v2
+  fixtures, the one-space RC level placed the other session under **Players**. **[src][bin][lab]**
 - For `seihai-rc`: build "list RCs" from the 55/56 stream (a level that is empty after
   trimming = RC; GServer-v2 sends one space). Do not send 65: the 2001 servers ignore it and
   GServer-v2 handles it as a no-op. **[src][srv]**
@@ -155,8 +156,26 @@ on 2026-11-24 morning. Neither path reached a live RC2 session that day:
   The **two-RC** Admins confirmation itself was not re-run here — G302 stays
   open for a dedicated two-login pass now that native staging works.
 
-So the Admins-vs-Players / one-space question stays open (static **[inf]** above
-unchanged). Native single-RC staging is no longer the blocker (G160/G299 closed).
+The folder placement was still open after the 2026-11-24 attempt. The later
+[native Linux result](#g302-native-linux-two-rc-result) answers G302.
+
+## G302 native Linux two-RC result
+
+**[lab] 2026-11-30.** Native Linux Remote Control 2006/01/20 (i386,
+`GSERV025`) connected to the GServer-v2 fork at source revision `1b0a6e`
+on an isolated loopback fixture. Two disposable RC accounts logged in normally.
+The observing account opened the player list and saw the second RC under
+**Players**. The second RC used a nickname without a guild tag and the fixture
+had an empty staff-guild list. When the second RC disconnected, its row
+disappeared from the observing account's player list.
+
+**[srv]** The one-space level is established by the tested server's source.
+The lab observation was the folder placement and removal.
+
+An [earlier Windows RC2 2.05 lab run](lab-appe-hosta-2026-11-20d.md#rc2-205s-list-of-other-rcs-e424)
+observed the same placement under **Players** with the GServer-v2 one-space
+level. That run used the Seihai command-line RC as the second client and
+observed the placement in both login orders. **[lab]**
 
 ## Open
 
@@ -165,8 +184,5 @@ unchanged). Native single-RC staging is no longer the blocker (G160/G299 closed)
       [scoped static result](rc2005-linux-send-framing-2026-11-21.md).
 - [ ] Complete its indirect per-socket outgoing-call routing and constant/computed id census;
       the scoped framing read does not establish whole-build id-65 absence.
-- [ ] A lab run with RC2 2.05 and two RC logins against the GServer-v2 fork, to confirm the
-      Admins folder on the wire and whether the one-space level puts RCs under Players.
-      (2026-11-24: earlier same-day attempt blocked on missing i386 GTK2; native single-RC
-      staging later cleared — re-run two-RC with `RC_NATIVE=1`. Wine/GTK Pango still
-      blocked. See [Lab status](#lab-status-2026-11-24-lab) and G302.)
+- [x] ~~Confirm where the second RC appears with the GServer-v2 one-space level.~~
+      [G302 native Linux two-RC result](#g302-native-linux-two-rc-result).
