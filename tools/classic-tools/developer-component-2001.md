@@ -330,6 +330,19 @@ complete `WAIT`/`PLAYSOUND` grammar. The existing `ANIEND` and virtual output
 boundary above remains unchanged; graphics, playback and durable output are
 unproved by this static reading. **[bin]**
 
+### Selected SPRITE image-string token boundary
+
+The selected writer copies the sprite's stored image string into its padded
+field without adding quoting or escaping. The same selected reader builds its
+argument list by splitting at literal ASCII spaces, then copies only the
+second remaining token into the image field. Quotes have no grouping role in
+that splitter. Thus a stored image string containing an internal ASCII space
+is emitted into multiple positional tokens on this path; these selected paths
+do not guarantee preservation of that string as one image value. This is a
+conditional static comparison, not an executed round trip or a finding about
+valid filesystem names, image lookup, subsequent numeric-conversion recovery
+or successful output. **[bin]** Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
 ### Selected signature and resource-result boundary
 
 The selected normal output-list construction has no dedicated submission of a `GANI0001`
