@@ -65,7 +65,23 @@ The added source key `LNX304-NATIVE-CALL-REVIEW-DOC` identifies the actual retai
 
 [bin] If the returned pointer equals the current string base plus position, the immediate branch updates the tracked result length from a helper result and bypasses the other-pointer transfer call. A null result instead clears the tracked length and writes a zero byte at the current destination. For another nonnull pointer, the selected path obtains a reported length, compares the required span with tracked capacity, may call a buffer helper and update the base, then passes the returned pointer and current destination to another helper. Those helper implementations are not independently bound here; no particular library API, successful allocation/copy, termination, ownership or later invalidation contract is asserted.
 
-[doc] Evidence `LNX304-CALLBACK-ADAPTER-20261202` identifies this selected retained-record review in the [evidence index](../docs/evidence-index.tsv). The original executor and instruction-record digests were matched to the existing source index, and their recorded subject agrees with the analysis identity above. Unlike the earlier document-only native-call summary, this follow-up reads selected source and instructions in place. It acquires no new executable and runs no client, callback, script, debugger, provider or server. Argument encoding, dispatch-table binding, other result branches, registry policy, helper behavior, storage lifetime and runtime remain open; G352 is partial.
+[doc] Evidence `LNX304-CALLBACK-ADAPTER-20261202` identifies this selected retained-record review in the [evidence index](../docs/evidence-index.tsv). The original executor and instruction-record digests were matched to the existing source index, and their recorded subject agrees with the analysis identity above. Unlike the earlier document-only native-call summary, this follow-up reads selected source and instructions in place. It acquires no new executable and runs no client, callback, script, debugger, provider or server. Argument encoding, dispatch-table binding, complete result-conversion behavior, registry policy, helper behavior, storage lifetime and runtime remain open; G352 is partial.
+
+## Selected scalar and low-byte result continuations
+
+[bin] A separate read of the same retained executor records follows the remaining selected indirect-call continuations. The following code words 56, 57 and 58 select integer-stack, floating-stack and discard handling at these call sites; the shown branches consume that following word. This does not freshly bind the native-entry dispatch-table kind numbers or prescribe a universal callback ABI.
+
+| Selected returned representation | Following word 56 | Following word 57 | Following word 58 |
+|---|---|---|---|
+| 32-bit register word | Store that word in the integer stack. | Interpret it as a signed 32-bit integer and store the resulting double. | Discard the result. |
+| x87 floating result | On the shown normal path, temporarily select truncation control, convert to a 64-bit integer, restore the saved control word, then store only the low 32 bits in the integer stack. | Store a double in the floating stack. | Pop the floating result without adding a numeric stack entry. |
+| Low-byte result | Zero-extend the byte into the integer stack. | Zero-extend the byte before converting it to the stored double. | Discard the result. |
+
+[bin] The byte-consuming branches preserve byte magnitude; they do not themselves normalize every nonzero value to one. An eight-bit representation permits 0–255, but this is not evidence that a callback actually returns every such value or that its declared type is Boolean. The selected return-unused call path does not retain a numeric result: it checks for following word 58, routes other consumers through a separate helper sequence, then joins string-result bookkeeping. No universal empty-string or default-result rule is established.
+
+[bin] These are selected physical conversions and stores. The x87 branch does not supply a complete numerical-domain, exception or cross-platform rounding contract. Formatting/helper implementations, global state, type registration, other paths, ownership/lifetime and runtime results remain open. No callback or script was executed.
+
+[doc] Evidence `LNX304-SCALAR-RESULTS-20261202` identifies the selected retained-source and instruction review in the [evidence index](../docs/evidence-index.tsv). The original executor/decode-record digests were checked against their existing exact-subject source index before this audit. This extends the earlier pointer-result tranche; it neither supplies a fresh executable identity check nor closes G352.
 
 ## Evidence lineage
 
