@@ -411,11 +411,30 @@ about downstream exception recovery. **[bin]**
 The HEAD/BODY value helper uses a backward delimiter search with slash and
 backslash as its supplied set. When that helper reports a positive position,
 the selected path keeps the following substring. After that conditional step,
-it maps ASCII uppercase letters to lowercase. The search consults an unopened
-character-boundary helper. Thus this reading establishes the shown trim branch
+it maps ASCII uppercase letters to lowercase. The search consults a selected
+byte-classification helper, whose selected branches are traced below. This reading establishes the shown trim branch
 and ASCII case transformation, not universal basename, multibyte or
 Unicode behavior. PARAM/ATTR values are copied directly at their selected stores;
 the HEAD/BODY transformation must not be attributed to them. **[bin]**
+
+### Selected delimiter byte-classification boundary
+
+The backward slash/backslash search calls its classifier with the stored string
+and a one-based candidate position. A zero global gate returns zero directly;
+otherwise the wrapper passes the corresponding zero-based position to a helper.
+On the selected ordinary nonnegative-index path, null string data or a zero byte
+at that position yields zero. At position zero, shared-bitset membership of the
+current byte selects one or zero. At a later position, an odd-length consecutive
+run of bitset-member bytes immediately before it yields two; otherwise current-byte
+membership selects one or zero. These are byte classifications, not recovered
+encoding labels. **[bin]** Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
+After a delimiter match, the caller accepts that position for classifier results
+zero or one. Result two instead skips the candidate and the preceding position
+before continuing backward. This connects the selected classifier to the returned
+split position; it does not identify the global gate or bitset initialization,
+establish a Unicode or multibyte contract, enumerate other callers, or demonstrate
+any filename lookup or runtime outcome. **[bin]**
 
 ### Selected frame-reader construction
 
