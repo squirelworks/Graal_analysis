@@ -14,7 +14,7 @@ Compared with `rules-139.md`. 1st Graal has no AP bar, no ganis, and no later ST
 | Knockback steps | one step per tick while the shared counter reads 39 down to 35 (five steps); twelve probes; a blocked step is undone | same five steps | **[bin]** |
 | Knockback direction | baddy and projectile hits store an axis unit step from the attacker's facing; a sword hit stores the centre-to-centre delta | unit vector; a zero vector becomes one tile east | **[bin]** |
 | Hurt drawing | full hurt body while the counter is above 30; odd counters blink to a single frame | pose ~10 ticks, then blink **[lab]** | **[bin]** |
-| Sword reach | swing frames 6 to 10; ahead by up to 4 tiles; sideways strictly under 2 | 0–4 ahead, sideways under 2 | **[bin]** |
+| Sword reach | selected helper, ordinary finite coordinates: 0–4 ahead inclusive; sideways up to 2 inclusive; swing index 6 to 10 | see the [separate 1.39 result](rules-139.md#sword-reach-bin-lab) | **[bin]** |
 | Sword power | half a heart, fixed | not a fixed half heart in the later profile | **[bin]** |
 | Death | hearts at or below 0: clamp to 0, clear the counter and the action mode, life-state becomes dead | same clamp; then a 30-tick timer | **[bin]** |
 | Restart after death | a key, once the shared counter is above 27, reloads `house1.graal` at x 24.5, y 30 with hearts and the heart cap both set to 3 | saved entry, or (30.5, 30) online; hearts to max | **[bin]** |
@@ -50,9 +50,26 @@ Powers that reach this entry:
 
 Another player's swing is tested only while the local life-state is the normal value. The other player's packed sprite keeps the facing in the low two bits and the frame above that. A hit is possible only on frames 6, 7, 8, 9 and 10.
 
-The box is facing-relative, measured between centres (each centre is x+1.5, y+2). The victim must sit ahead of the attacker, by a span of 4 tiles, and the sideways distance must be strictly under 2. On two facings the export includes both ends of the 4-tile span; on the other two the ends are exclusive. That split is treated as decompiler noise. The tagged reach is "up to 4 tiles ahead, sideways strictly under 2", the same shape as 1.39, and the exact 0 and 4 edges are not tagged.
+The box is facing-relative, measured between centres (each centre is x+1.5, y+2). The selected exact-input native follow-up below includes both longitudinal endpoints 0 and 4 on every facing, and includes sideways distance 2 for ordinary finite game coordinates. It supersedes the earlier decompiler-based edge uncertainty and the strictly-under-2 wording for this input. The separate 1.39 result is not inferred from this read.
 
 Power is half a heart, not a sword-power scale. 1st Graal's sword does not grow.
+
+### Selected exact-input sword edges
+
+[bin] A direct instruction/data follow-up freshly checks the retained 654,336-byte selected 1st Graal input against the existing identity record. Evidence `FIRST-GRAAL-SWORD-EDGES-20261202` resolves through [the evidence index](../../docs/evidence-index.tsv). The selected caller/helper and raw constants are retained privately; no client, scene or gameplay test was executed.
+
+[bin] Let dx and dy be the receiver centre minus the supplied comparison centre, using the earlier coordinate-unit convention. The selected helper adds 1.5 to both X coordinates and 2 to both Y coordinates. Its explicit four-way facing chain, floating comparisons and conditional branches admit these geometric intervals for ordinary finite game coordinates:
+
+| Encoded facing | Longitudinal interval | Sideways bound |
+|---|---|---|
+| 0 | −4 ≤ dy ≤ 0 | absolute dx ≤ 2 |
+| 1 | −4 ≤ dx ≤ 0 | absolute dy ≤ 2 |
+| 2 | 0 ≤ dy ≤ 4 | absolute dx ≤ 2 |
+| 3 | 0 ≤ dx ≤ 4 | absolute dy ≤ 2 |
+
+[bin] Thus equality at longitudinal distance zero or four is admitted in all four branches, and equality at sideways distance two is admitted. This is not a cross-build transfer or an independently recovered physical-key/cardinal mapping. Coordinate-unit naming is carried from the earlier study, not newly calibrated here.
+
+[bin] These are the comparison-stage bounds, conditional on the selected caller/helper state and swing-index gates. The earlier normal-life-state discussion retains its prior export scope; this follow-up does not rebuild the full outer caller graph or establish a guaranteed hit whenever the box admits a point. Exceptional floating values, all floating-point states, rendering and runtime behavior remain open. The sword-knockback normalization and unit-length question are separate and remain unanswered.
 
 ## Death and the restart **[bin]**
 
@@ -96,6 +113,6 @@ Not tagged: a listing of the Decompile folder on 2026-11-01, client exports and 
 ## Still open
 
 - [x] ~~Locate the dead-state counter increment and cap.~~ [Exact-input follow-up](../../client-internals/first-graal-death-counter-2026-11-09.md) establishes the static 0-to-30 progression; wall-clock duration remains unmeasured.
-- [ ] Exact inclusion of the 0-tile and 4-tile edges of the sword box, and unit length of a sword knockback.
+- [ ] Establish unit length of a sword knockback separately; selected sword-box endpoints and sideways equality are now [bound statically](#selected-exact-input-sword-edges).
 - [x] ~~Read the 1st Graal probe, nudge and step tables.~~ [Static follow-up](../../client-internals/first-graal-movement-2026-11-09.md) supplies exact-input values; 1.39 remains separate.
 - [ ] 1.32 for all five rules, and the rest of eras A and B.
