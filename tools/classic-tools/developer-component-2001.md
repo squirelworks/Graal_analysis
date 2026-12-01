@@ -204,6 +204,18 @@ The selected SIGN and NPC branches set their block-active flags even when those 
 
 The selected normal loop-exit path instead calls cleanup on nonnull pending SIGN/NPC records without the collection submissions shown at their terminators. This is a boundary on explicit calls, not a complete EOF/I/O contract or proof about destructor side effects, universal memory ownership, all malformed blocks or other format readers. A nested command-looking line remains governed by the active block branch; full end-marker normalization, delegated helpers, exception behavior and native roundtrip remain open. **[bin]**
 
+## Selected classic packed-board consumer
+
+Evidence: `DEV-CLASSIC-BOARD-CONSUMER-20261201`.
+
+The same exact generator has a separate packed-board consumer on the selected classic-reader path. Its caller supplies a token width of thirteen after the selected `GR-V1.02` or `GR-V1.03` header comparison; the other selected path supplies twelve. This does not establish acceptance of every other header. The consumer requests bytes until its bit reservoir holds that width, adds each byte shifted by the current buffered-bit count, extracts the low-width token and shifts the reservoir right. The selected body does not test the stream call's read-success result. **[bin]**
+
+A token with its highest selected-width bit set takes the control branch. It sets the repeat count from the low eight bits; a set bit of value 256 also sets the pair flag. Absence of that bit does not explicitly clear an earlier pair flag. For a data token, count one takes priority and writes one sixteen-bit tile at the current linear index, then advances that index; this path does not explicitly clear the pair flag or saved-first state either. **[bin]**
+
+Otherwise, the non-pair path writes the current data token for the selected positive repeat count, advancing after each store, and resets the count to one. The pair path first saves a data token when none is pending; the next data token writes the saved/current pair for the selected positive repeat count, advancing by two per pair. After that selected group it clears the pending token and pair flag and resets the repeat count to one. These are incremental stores, not a whole-board transaction or a complete control-sequence grammar. **[bin]**
+
+The outer continuation test compares the linear output index with 4096 after each selected iteration. There is no separate row delimiter in this consumer, and the pending token's internal minus-one state is not an established file-EOF token. The outer threshold is not a per-store bound: a repeat group can cross it before that test. Full stream exhaustion/error behavior, arbitrary control sequences, other readers, native acceptance and roundtrip remain open; no original generator was executed. **[bin]**
+
 ## Selected red-tree mask and stamp mapping
 
 The selected root calls the colour-mask builder with the red-tree selector,
