@@ -217,3 +217,4 @@ FIRST-GRID-SUBMISSION-20261201	windows	selected-retained-grid-transition-rectang
 DEV-TEXT-BOARD-READER-20261201	windows	selected-exact-level-generator-static-text-row-admission-and-incremental-tile-stores
 DEV-TEXT-RECORD-LIFECYCLE-20261201	windows	selected-exact-level-generator-static-record-admission-and-block-finalization
 LNX304-RETURN-STORAGE-20261201	linux	selected-retained-executor-return-storage-and-forwarding-discard-caller-review
+DEV-CLASSIC-BOARD-CONSUMER-20261201	windows	selected-exact-level-generator-static-packed-token-and-incremental-board-store-paths
