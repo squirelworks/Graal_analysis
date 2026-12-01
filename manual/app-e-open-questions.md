@@ -60,7 +60,7 @@ The table lists every open entry with its outlook and a one-line best guess, so 
 | E#612 | GraalShop movie editor attribution | Missing | the 2006 editor wrote the movie format | [inf] (tools/graaleditor-vs-205.md#workflow) |
 | E#615 | v7 Worlds login token and quit reason | Owner | the connector supplies a `G3D2204D`-family token | [inf] (client-internals/v7-il2cpp-names-and-startup-gate.md#still-open) |
 | E#616 | v7 connector script plaintext | Maybe never / Partial | RSA container block is signature-only (not AES key wrap); stock trust-anchor swap is NO-GO (G156); payload cipher, plaintext and `?p=` DES key still open | [bin][inf] (protocol/v7-connector-trust-anchor.md; protocol/v7-connector-payload-cipher.md) |
-| E#618 | Whether Mac 6.004 and 6.015 draw a game frame | Lab | Partial 2026-11-24: 6.015 logs in / requests level files but main view blank on Lion and Sequoia; 6.004 beta cutoff is 2011-09-08 19:22:31 UTC (static); clock-held live frame still needs a Mac guest | [lab][bin] (client-internals/mac-6004-beta-gate.md) |
+| E#618 | Whether Mac 6.004 and 6.015 draw a game frame | Lab | Partial. Mac 6.015 drew no game frame in the tested Lion and Sequoia guests, including Sequoia with software OpenGL initialized. Mac 6.004 exited at its beta gate in the tested setup; its game-frame result remains unverified. | [lab][bin] (client-internals/mac-6004-beta-gate.md) |
 
 ## E.2 Builds, identity and protection
 
