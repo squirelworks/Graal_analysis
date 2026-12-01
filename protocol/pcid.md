@@ -1,6 +1,6 @@
 # PCID: where the "PC id" comes from
 
-Date: 2026-11-13, extended the same day with how each hash is computed. Static reads of held clients, the existing login captures, the GServer-v2 source and the gs2lib enum table. No lab run for this note, and no contact with public servers.
+Date: 2026-11-13, extended the same day with how each hash is computed. Static reads of held clients, the existing login captures, the GServer-v2 source and the gs2lib enum table. The G286 follow-up records a read-only registry-name comparison in a separate lab guest.
 
 **Short answer.** A PCID is a number the **listserver** hands to a game server for each login. The game server does not compute it. The client does not compute it either: the client sends a comma list of machine fields after its password, the game server forwards that list unchanged to the listserver, and the listserver answers with a decimal PCID. How the official listserver turns the fields into that number is not in any binary or source we hold. **[src][bin][inf]**
 
@@ -155,7 +155,7 @@ The lab listserver in `tools/lab-servers/listserver.py` logs the identity it rec
 
 - [ ] The official listserver's PCID rule (hash or lookup, which fields).
 - [x] ~~Whether the Windows MAC digest is over raw bytes or hex text.~~ Raw bytes, in every build read.
-- [ ] Why the product-id slot is empty on 6.03r7 under Windows 10: the 32-bit registry view is the likely cause (above); not yet confirmed in a lab.
+- [ ] **G286 — historical Windows 10 capture.** Static analysis of the retained client binary found that it requests the default registry view. **[bin]** A read-only comparison on a separate 64-bit Windows 10 build 19045 guest found both product-ID value names absent from the 32-bit view of both queried keys. Both names were present in the 64-bit view of the Windows NT key. The comparison checked value names only. **[lab]** This supports the registry-view explanation. **[inf]** The original capture has no verified link to the comparison guest, and the client was not run for this check.
 - [x] ~~Whether 5.12 reads the product id the same way.~~ [Read 2026-11-25](#500r7-and-512-machine-fields-and-getlockcomputer-g287-g288-2026-11-25): yes, as 4.x and 5.00r7 (no `DigitalProductId4`); network and OS fields as 5.24+. **[bin]**
 - [x] ~~What `getlockcomputer` compares.~~ [Read 2026-11-25](#500r7-and-512-machine-fields-and-getlockcomputer-g287-g288-2026-11-25): nothing client-side; it is a `requesttext` option answered by the server. **[bin][inf]**
 - [ ] What 6.11+ connector scripts send as machine fields.
