@@ -61,7 +61,7 @@ The single-direction names, in the order the unit stores them, are `CHAR`, `SPRI
 `LNX304-SHOWIMAGE-FINDINGS-DOC`, `LNX304-SHOWIMAGE-BASELINE-DOC` and `LNX304-SHOWIMAGE-IDENTITIES-DOC` identify the actual owner-held input documents through [the source index](../docs/evidence-index.tsv). Their digests identify documents, not original installers or newly created runtime captures. Raw code, addresses, original assets and private access paths are excluded.
 
 - [x] ~~Map the eight retained exact-build wrapper mode/flag pairs without repeating known command presence.~~
-- [ ] Establish unresolved mode, flag/signature semantics and rendered behavior separately before claiming a complete command contract.
+- [ ] Selected flag and shared mode-zero/mode-one value paths are bounded below; establish independent dispatch/caller binding, complete flag/signature semantics and rendered behavior before claiming a complete command contract.
 
 No client, server, debugger, provider or implementation build was run for this document-only comparison. Server and server commit: none.
 
@@ -88,6 +88,36 @@ the callees' complete effects remain open. **[bin]**
 
 This follow-up reads retained assembly alongside the pseudocode; the latter
 contains unresolved stack/argument artifacts and is not sufficient alone for
-a complete signature. Mode 1, other flag consumers, field meanings, parsing,
-rendering and runtime behavior remain unverified. It does not turn the earlier
+a complete signature. The [shared mode-zero/mode-one value-source follow-up](#selected-shared-mode-zero-and-mode-one-numeric-sources) below retains decompiler grouping and dispatch limits; named callers, other flag consumers, field meanings, parsing, rendering and runtime behavior remain unverified. It does not turn the earlier
 wrapper map into a complete command contract. **[bin]**
+
+## Selected shared mode-zero and mode-one numeric sources
+
+An additional in-place reading follows the common branch that the retained
+decompiler groups under modes zero and one. That grouping remains
+decompiler-attributed: the raw switch-table entries were not independently
+decoded in this follow-up. The selected instruction sequence and value flow
+below were checked against the retained assembly for the same analysis input;
+this is not a fresh original-executable or runtime verification. **[bin]**
+Evidence: `LNX304-SHOWIMAGE-MODE-SOURCES-20261201`.
+
+On that shared branch, two selected argument-descriptor values pass through the
+numeric accessor and are each forwarded as a double-valued temporary to separate
+object virtual calls. This establishes local value selection and forwarding,
+not public script-argument indices, coordinate names, units or complete callee
+signatures. The numeric accessor's complete conversion behavior remains open.
+**[bin]**
+
+The subsequent zero-mode-byte path obtains a value from a related owner's
+virtual call. The nonzero path instead converts an additional explicit
+argument-descriptor value. Both join one instruction sequence that stores the
+floating result as a double-valued stack temporary and passes the object to the
+same subsequent virtual call. Thus the selected source is owner-derived versus
+argument-derived; the virtual implementation and visual meaning are not bound
+by this flow alone. **[bin]**
+
+This does not add a named mode-one command or change the eight published wrapper
+registrations. Independent switch-table binding, named callers, argument counts,
+numeric edge behavior, virtual-field meanings, full ABI and rendering/runtime
+effects remain open. No original client, provider or implementation build was
+run, and no cross-build equivalence follows. **[bin][inf]**

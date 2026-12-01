@@ -181,7 +181,7 @@ client-internals/feature-specs/14-friends-ignore.md	cited	4.10; 2.8	4.10
 client-internals/feature-specs/README.md	cited	4.10	4.10	
 client-internals/feature-timeline.md	cited	8; 8.1; 8.2; 8.3; 4.11; 2.7	4	Release-note feature attribution; auto-download does not establish a save destination.
 client-internals/first-graal-death-counter-2026-11-09.md	cited	4.4	4.4	Static counter transition and timing limits carried in 4.4; exact-input identity and validation bookkeeping remain in source note.
-client-internals/first-graal-movement-2026-11-09.md	cited	4.2	4.2; E	Movement geometry, selected count-28 grid transition and helper-owned coordinate commits carried in 4.2; prior geometry in E#307. Exact identity and verification bookkeeping remain in source; full state/object identities and cadence stay open.
+client-internals/first-graal-movement-2026-11-09.md	cited	4.2	4.2; E	Movement geometry, selected count-28 grid transition, helper-owned coordinate commits, gated rectangle submission and separately qualified pointer sharing carried in 4.2; prior geometry in E#307. Exact identity and verification bookkeeping remain in source; full state/object identities and cadence stay open.
 client-internals/foot-test.md	excluded		4	superseded single-point wall test measured in an outside reimplementation; the real clients use the box test of §4.2.2
 client-internals/gameboy-demo.md	cited	1; 4.11	4	
 client-internals/graal-2.3-unpacked-package.md	cited	1	1	Client and companion-component identity comparisons carried in 1.8.3; no official-release, whole-executable integrity or original 2.3 runtime claim follows from the repack label.
@@ -200,7 +200,7 @@ client-internals/gs2-value-semantics-stock-2026-11-16.md	cited	8.4	8.4; E	stock 
 client-internals/gs2-vm-by-version.md	cited	8.4; C; E	8.4; C; E	
 client-internals/gs2-vm-from-engines.md	cited	8; 8.3; 8.4; E	8.3	§8.3.3 carries objects, lookup, events, clock and segments; §8.4 carries selected backup call/context/callback findings and separate official call/formal/normal-closure limits. Detailed signatures, fusion numbers and per-version cases stay in the note
 client-internals/gs2-vm-loader-diff.md	cited	8.4; C; E	8.4; C; E	loader, slots, opcodes, maths, event names and clock by build; settled, partial or open
-client-internals/gs2-vm-quirks-by-version.md	cited	8.4; 4.1; C	8.4; 4.1; C; E	compact quirks table; 6.03r7 timer ceil lab; event-casing risk; compile vs runtime
+client-internals/gs2-vm-quirks-by-version.md	cited	8.4; 4.1; C	8.4; 4.1; C; E	compact quirks table; 6.03r7 timer ceil lab; event-casing risk; compile vs runtime Conditional retained selected-report aggregates carried with lexical, historical content/compiler and runtime limits.
 client-internals/gserv-125-127-builds.md	cited	1; 2.5	1; 2.3; 2.4; 2.5; 8	GSERV tokens cited in §1; selected 1.25/1.27 normal receive branches 35–38 and their early-field limits carried in §2.5.1. Selected own/other/NPC/baddy decoder case sets also carried in §2.5.1; full widths, save binding and runtime remain open. Original enum names/full consumers remain open; GS1 dating remains to be folded into scripting.
 client-internals/gui-windows-fkeys.md	cited	4.6; 4.10	4.6	§4.6.6 carries the selected 2.22/modified-2.31 F2 null-form guards and selected 2.22 receive-179 creation; 2.17, other creation paths and runtime behavior remain open.
 client-internals/handoff-argon-grok-2026-11-07.md	excluded			critique of one handoff archive; the client facts it keeps are already in the notes the manual cites
@@ -392,13 +392,13 @@ formats/gani.txt	cited	3.3	3.3
 formats/glevnw01.txt	cited	3.1	3.1	
 formats/gmap-heights-404r2.md	cited	3.2	3.2; E	reader and fixture results carried; private provenance bookkeeping remains in source note
 formats/gmap-heights-by-component-2026-11-19.md	cited	3.2	3.2; E	Token-level read of each engine component's gmap parser: HEIGHTS is read by the 3D components and the merged 6.x client, not by the 4.x/5.x Linux 2D engine
-formats/gmap-heights-mac-ppc.md	cited	3.1; 3.2	3.1; 3.2; E	four Mac readers, assembly-confirmed RANDOMSEEDS comparisons and width-stride stores with caller/state limits open, the v3 writer candidate, board dispatch and selected packed-token/text BOARD consumers carried; full allocation/reader/runtime limits stay explicit
+formats/gmap-heights-mac-ppc.md	cited	3.1; 3.2	3.1; 3.2; E	four Mac readers, assembly-confirmed RANDOMSEEDS comparisons and width-stride stores with caller/state limits open, the v3 writer candidate, board dispatch and selected packed-token/text BOARD consumers, integer-helper branches, selected token construction and in-memory line acquisition carried; full allocation/reader/runtime limits stay explicit Selected 4.04r2 caller/input alternatives, direct constructor stores and late-helper association/pair propagation carried, with nested-call/extent/reused-state/runtime limits open. Selected per-level HEIGHTS fresh-record clear and alternate strided-copy branch carried separately.
 formats/gmap.md	cited	3.2	3.2	
 formats/gobjset01.md	cited	3.4	3.4	
 formats/gpak.md	cited	2.5	2.5	
 formats/gr-v105-500r7-cache-lab.md	cited	1; 3.1; 3.8	1; 3.1; 3.8	5.00r7 web-level cache lab: GR-V1.05 counts 0x22/0x23, no pad; HEIGHTS inconclusive on that path
 formats/gr-v105-500r7.md	cited	1; 3.1	1; 3.1	5.00r7 intro of GR-V1.05 (absent 4.20r8), GCHAR layers + N×13-bit boards, writer layers>1 with count clamp 223
-formats/gr-v105-empty-tiles-2026-11-16.md	cited	3.1	3.1; E	GR-V1.05 upper-layer empty: RAM all-ones/-1, disk 4095; no JE-skip found; sample hunt limits
+formats/gr-v105-empty-tiles-2026-11-16.md	cited	3.1	3.1; E	GR-V1.05 upper-layer empty: RAM all-ones/-1, disk 4095; no JE-skip found; historical standalone provenance gate distinguished from authored-level cache bodies and generated fixtures
 formats/gr-v105-fuzz-2026-11-19.md	cited	2.5; 3.1; 5	2.5; 3.1; 5	
 formats/graalsav.md	cited	3.7	3.7	
 formats/grescr-key-words-2026-11-16.md	cited	3.8	3.8	
@@ -755,7 +755,7 @@ tools/baddy-222/README.md	excluded		11	usage notes for the baddy gani generator 
 tools/build-diff/README.md	excluded		11	repository analysis tooling, not Graal
 tools/classic-tools/README.md	cited	11	6; 11	Part 6 not needed: the tool does not contact a listserver (the note says so where it matters); carried in §11.7 (coverage audit 2026-11-04)
 tools/classic-tools/character-designer.md	cited	11	6; 11	Part 6 not needed: the tool does not contact a listserver (the note says so where it matters); carried in §11.7 (coverage audit 2026-11-04)
-tools/classic-tools/developer-component-2001.md	cited	11	11	Component identity, existing-level reader/writer boundaries, selected red-tree mask/stamp mapping, separate caller-seeded corroboration and animation flag, sprite declaration/numeric-error, default-header/frame readers, shared file-input candidates, selected signature/resource-result boundaries and sprite/default/frame serialization paths carried in 11.3.4; full animation grammar, name preservation and native output remain open.
+tools/classic-tools/developer-component-2001.md	cited	11	11	Component identity, existing-level reader/writer boundaries, conditional text-board construction, selected row-reader admission/stores, non-board record lifecycle and classic packed-board consumer, selected red-tree mask/stamp mapping, separate caller-seeded corroboration and animation flag, sprite declaration/numeric-error, default-header/frame readers, shared file-input candidates, selected signature/resource-result, normal result-local return and floating-status boundaries and sprite/default/frame serialization plus selected recorded-class CRLF/output API paths carried in 11.3.4; full animation grammar, name preservation and native output remain open.
 tools/classic-tools/graal-level-gen.md	cited	11	6; 11	Part 6 not needed: the tool does not contact a listserver (the note says so where it matters); carried in §11.7 (coverage audit 2026-11-04)
 tools/classic-tools/gserverstat.md	cited	5; 11	6; 11	Part 6 not needed: the tool does not contact a listserver (the note says so where it matters); carried in §11.7 (coverage audit 2026-11-04)
 tools/classic-tools/serverlist3.md	cited	6; 11	6; 11	
@@ -813,7 +813,7 @@ tools/token-scan/README.md	excluded			repository tooling for the notes (the stat
 tools/tools-coverage-2026-11-14.md	excluded		11	coverage audit of the tools folder; a status table, not a source
 torque/304-adventure.md	cited	10	10	§10.1.4 carries the session in one row; mouse, chat, the local-level magic gate, gmap keys and the console methods stay in the note
 torque/304-audio-ui.md	cited	10	10	§10.1.4 carries fmod in one row; the extension split, volume prefs and the microphone control stay in the note
-torque/304-draw.md	cited	10	10	§10.1.4 carries the type family in one row; gani words, single-direction names and polygon rules stay in the note; exact304 wrapper constants/key-container limits and selected flag-dependent argument paths carried in10.11
+torque/304-draw.md	cited	10	10	§10.1.4 carries the type family in one row; gani words, single-direction names and polygon rules stay in the note; exact304 wrapper constants/key-container limits and selected flag-dependent argument paths carried in10.7.5 Shared decompiler-grouped mode-zero/one numeric sources carried with independent dispatch/field/ABI/runtime limits.
 torque/304-net.md	cited	10	10	§10.1.4 carries the Torque split and the login ids; file logs, the server-list fields and the profile rows stay in the note
 torque/304-npcs.md	cited	10	10	§10.1.4 carries the triggers in one row; baddy types, the weapon cut and the file-name rule stay in the note; selected304 local value-helper branches/limits carried in10.12
 torque/304-tile-types.md	cited	10; E	10; E	compiled-in 3.04 tile lists / sheet-type walk rules; 2026-11-24 loopback G3D03014 login showed no addtiledef on the wire (G344)
@@ -836,7 +836,7 @@ torque/g3d-5007.md	cited	10	10	static read of the 5.0.0.7 Graal3DEngine.dll; §1
 torque/lab-2026-11-12-udp-trace.md	cited	10; E	10; E	
 torque/lab-2026-11-25-g3d-worlds.md	pending		10	Linux 4.206 one-change world lab (GameObject section 2 is the scale, malformed .3ds crashes, .dts/.dif version bounds); to fold into §10 beside wire-by-build.md
 torque/launcher-5007.md	cited	10	10	static read of the 5.0.0.7 Delphi launcher; §10.1.6 carries what it loads, and the setter split is cited from torque/engine-5007.md
-torque/linux-304-seven-operation-contract.md	cited	10	10	exact-input identities and static-derived vectors remain in source note; operation contract and limits carried
+torque/linux-304-seven-operation-contract.md	cited	10	10	exact-input identities and static-derived vectors remain in source note; operation contract and limits carried Selected retained-source shared-storage return and forwarding/discard caller edges carried; exact ownership, invalidation and runtime remain open.
 torque/network.md	cited	10	10	
 torque/open-source-lineage.md	cited	10	10	comparison with the open Torque2D, Torque3D, dso-sharp and Marble Blast code; §10.4.3 cites the v33 opcode match, the wire and format findings stay in the note
 torque/protocol19-server.md	cited	10; E	10; E	

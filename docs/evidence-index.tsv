@@ -2,8 +2,8 @@ source_id	platform	evidence_kind
 DEV-EDITOR-FILE-INPUT-20261130	windows	selected-exact-editor-static-file-predicate-cache-search-and-loader-callers
 W404-CUT-EFFECT-20261130	windows	selected-recovered-original-static-cut-effect-piece-phase-class-context-draw-and-clipping-submission-consumers
 GS1-SIGNATURE-PARSER-205R2-20261129	windows	selected-exact-input-static-compiler-signature-separator-and-statement-construction
-MAC-PPC-404-BOARD-DECODE-20261129	macos	selected-exact-input-static-packed-token-byte-reader-and-text-board-stores
-DEV-ANIMATION-FRAMES-20261129	windows	selected-exact-editor-static-sprite-default-header-and-frame-readers-with-serialization
+MAC-PPC-404-BOARD-DECODE-20261129	macos	selected-exact-input-static-packed-token-byte-reader-text-board-stores-integer-helper-line-token-builder-and-input-acquisition
+DEV-ANIMATION-FRAMES-20261129	windows	selected-exact-editor-static-sprite-default-header-frame-readers-floating-status-normal-return-and-serialization
 TILEDEF-RECORDS-205R2-222-20261129	windows	selected-exact-input-static-definition-record-overlay-consumer-comparison
 MOVE-CHEST-BLOCKING-205R2-20261129	windows	selected-exact-input-static-chest-list-producer-point-query-and-move-wrapper
 MOVE-ANIMATION-205R2-20261129	windows	selected-exact-input-static-animation-setter-updater-and-render-index-path
@@ -212,3 +212,15 @@ DEV-EXISTING-LEVEL-READER-20261129	windows	selected-native-static-existing-level
 DEV-RED-TREE-STAMPS-20261129	windows	selected-native-static-mask-neighbor-stamp-tile-and-level-cell-writer-mapping
 LNX304-SHOWIMAGE-FLAG-PATHS	linux	retained-selected-helper-instruction-review
 WIN404-ARCHIVED-PACKAGE-20261129	windows	retained-publisher-page-archive-content-digest-and-carrier-identity-comparison
+DEV-TEXT-BOARD-WRITER-20261201	windows	selected-exact-level-generator-static-text-board-construction-and-initialized-alphabet
+FIRST-GRID-SUBMISSION-20261201	windows	selected-retained-grid-transition-rectangle-submission-and-separate-pointer-assignment
+DEV-TEXT-BOARD-READER-20261201	windows	selected-exact-level-generator-static-text-row-admission-and-incremental-tile-stores
+DEV-TEXT-RECORD-LIFECYCLE-20261201	windows	selected-exact-level-generator-static-record-admission-and-block-finalization
+LNX304-RETURN-STORAGE-20261201	linux	selected-retained-executor-return-storage-and-forwarding-discard-caller-review
+DEV-CLASSIC-BOARD-CONSUMER-20261201	windows	selected-exact-level-generator-static-packed-token-and-incremental-board-store-paths
+MAC-PPC-404-GMAP-CALLER-20261201	macos-ppc	selected-exact-input-gmap-caller-input-materialization-and-constructor-field-instruction-review
+GS2-RETAINED-AGGREGATE-20261201	retained-reports	conditional-selected-side-aggregate-arithmetic-and-lexical-method-receipt-review
+LNX304-SHOWIMAGE-MODE-SOURCES-20261201	linux	selected-retained-decompiler-grouped-mode-argument-source-and-assembly-value-flow-review
+MAC-PPC-404-GMAP-FINAL-HELPER-20261201	macos-ppc	selected-exact-input-constructor-late-helper-association-pair-and-item-propagation-static-review
+MAC-PPC-404-HEIGHTS-INIT-20261201	macos-ppc	selected-exact-input-per-level-height-record-clear-import-and-strided-copy-static-review
+DEV-EDITOR-OUTPUT-DISPATCH-20261201	windows	selected-exact-editor-recorded-class-text-CRLF-file-stream-and-imported-output-call-static-binding

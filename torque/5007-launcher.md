@@ -42,9 +42,13 @@ Missing here: `graal_setDrawGraphicsStretched`, `graal_setMakeGraalScreenshot`, 
 
 `GRAALENGINE.DLL` loads on the normal startup path, before callbacks are registered, and also on the `game_temp.exe` path. A loaded-flag stops a second load. **[bin]**
 
-`GRAAL3DENGINE.DLL` has two call sites. **[bin]**
+The launcher has a full initializer and a separate load-only path. **[bin]**
 
 - If a flag is already set when the message loop is about to start, the launcher loads the DLL, resolves `loadGraal3DEngine`, `runGraal3DEngine`, `endGraal3DEngine`, `resizeGraal3DWindow` and `toggleGraal3DFullScreen`, calls `loadGraal3DEngine`, and re-registers a shorter callback set (window, player list, Flash, login, URLs). That shorter path does not call `graal_engineInitialize` again. The decompile tests the flag and never assigns it, so what sets it is not visible here.
 - If a different flag is set, startup skips the forms and the engine initialiser and only calls `LoadLibrary` on the 3D DLL. That site does not resolve the exports. What sets this flag is not visible either.
 
-Choosing a server whose name starts with `3 ` is handled in the engine, which then calls the launcher through `graal_setStartGraal3D` ([5007-engine.md](5007-engine.md#session)). The function the launcher passes into that setter was not recovered: the registration calls lose their arguments in this decompile. The only direct call of the full 3D load is the startup-flag path above. **[bin]**
+### Server selection callback
+
+A static instruction read of the matching 5.00r7 launcher binds the function passed to `graal_setStartGraal3D`. When the engine selects a server whose name starts with `3 ` while 3D is off, it invokes this callback ([engine session path](5007-engine.md#session)). The callback guards against re-entry and directly calls the same full initializer as the startup path above. After it returns, the callback checks the 3D state before forwarding the original name, host and port. **[bin]**
+
+This establishes the path into initialization. A successful login and rendered 3D scene remain runtime checks.

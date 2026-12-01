@@ -133,6 +133,89 @@ loading or other generation helpers, nor that arbitrary input names are retained
 Dynamic stream effects, merge correctness, exception paths and native file output
 remain open. No generator was executed for this follow-up. **[bin]**
 
+## Selected text-board construction
+
+The selected `.nw` serializer branch reaches a separate text writer in the
+exact retained level-generator input. With a nonnull output receiver, it starts
+an accumulated string with `GLEVNW01` and LF. Two counters enumerate rows and
+columns from zero through 63. Each row begins `BOARD 0 `, the row counter passed
+to an integer formatter with `%d`, then ` 64 0 `. The general formatting engine
+is not independently specified here. **[bin]**
+Evidence: `DEV-TEXT-BOARD-WRITER-20261201`.
+
+For each row-major index `row*64 + column`, a selected getter loads an unsigned
+sixteen-bit board entry. The writer obtains two character-table indices in this
+order: `(entry >> 6) & 63`, then `entry & 63`. The retained image's initialized
+pointer chain resolves to the ordered alphabet A–Z, a–z, 0–9, `+`, `/`, followed
+by NUL. Each selected byte is supplied as a one-character string, the pairs are
+concatenated after the prefix, and each row ends with LF. This constructs the
+selected 64 rows of 64 pairs; bits above the stored word's low twelve are not
+represented by these two indices. It is not arbitrary sixteen-bit losslessness.
+**[bin]**
+
+After the board and separate collection-record paths, the accumulated byte count
+and string data are passed to the supplied output object's virtual method.
+That binds construction and dispatch, not successful file creation/write,
+durable output, native roundtrip or complete text-record grammar. The earlier
+`.graal` generated-name/classic-signature path and its filename-preservation
+qualification are unchanged: studying this conditional `.nw` branch does not
+make it the default generated output. **[bin]**
+
+This is exact-build static evidence. Dynamic table mutation, allocation/error
+paths, full formatting/stream effects, filename preservation and runtime output
+remain open. The initialized alphabet here does not identify the separately
+studied Mac reader's mapping or a later client's table. No generator or file
+experiment was run for this follow-up. **[bin]**
+## Selected text-board reader
+
+The same exact generator has a separately traced `BOARD` reader branch. After
+removing the command token, it requires at least five remaining items. It passes
+items zero, one and two through its integer-conversion helper as column, row and
+width, and takes item four as the encoded tile string. The selected branch does
+not read item three, the layer position in the writer's row layout. This is not
+a claim about other readers or complete tokenization/numeric grammar. **[bin]**
+Evidence: `DEV-TEXT-BOARD-READER-20261201`.
+
+The selected signed comparisons require column and row from zero through 63, positive
+width, column plus width at most 64, and an encoded string length at least twice
+the width. The sum and doubling are machine-width arithmetic; these checks are not a mathematical bounds guarantee for all inputs. For each pair, the reader looks up each character through the same
+initialized alphabet pointer chain described above, subtracts one from each
+lookup result, and leaves the row branch if either result is negative. It
+combines the first index shifted left six bits with the second index and writes
+the resulting sixteen-bit tile at `row*64 + column + pair_index`. **[bin]**
+
+Stores occur inside that pair loop, before later pairs are checked. A later
+failed lookup therefore exits after the earlier stores; the selected branch has
+no row-wide rollback. It consumes only the requested number of pairs, rather
+than requiring the string length to equal that number. These are selected normal
+instruction paths, not a native roundtrip, complete input-domain validation or
+proof of dynamic alphabet invariance. Overflow, conversion failure/recovery,
+delegated helper behavior and file-output success remain open. **[bin]**
+
+## Selected non-board record lifecycle
+
+Evidence: `DEV-TEXT-RECORD-LIFECYCLE-20261201`.
+
+For LINK, the selected reader constructs a record and calls a dedicated parser before submitting it to the link collection on normal return. That parser requires a nonnull list with at least five remaining items; its shorter path calls error-construction and exception helpers with `Wrong link data!`. Item zero passes through a separate name helper, and items one through four pass through a floating-conversion helper into four fields. Optional items five and six supply destination-coordinate strings; an absent item defaults to `-1`, and exact `-1` is replaced with `playerx` or `playery` respectively. Full name conversion, numeric grammar and exception outcomes are not established. **[bin]**
+
+The same exact generator's selected text reader handles active SIGN and NPC blocks before ordinary command dispatch. After removal of the command token, a SIGN header needs at least two remaining items to allocate a pending record and pass its two coordinates to the integer helper. An NPC header needs at least three to allocate a pending record: its first item supplies the image string unless it is `-`, and the next two pass through a floating-conversion helper into coordinate fields. These are call/store observations, not complete numeric grammar or exception-recovery rules. **[bin]**
+
+The selected SIGN and NPC branches set their block-active flags even when those item-count gates prevent allocation. Thus insufficient fields do not by themselves prove whole-file rejection or immediate return to command parsing. While active, SIGN body lines are appended with LF only when a pending record exists. NPC body lines accumulate with LF separately. Their selected end-marker comparisons lead to different finalizers: SIGNEND submits a nonnull pending sign to its collection; NPCEND passes accumulated text through another helper, assigns its result to the pending record and submits that record to its collection. Both then clear their selected pending state. **[bin]**
+
+The selected normal loop-exit path instead calls cleanup on nonnull pending SIGN/NPC records without the collection submissions shown at their terminators. This is a boundary on explicit calls, not a complete EOF/I/O contract or proof about destructor side effects, universal memory ownership, all malformed blocks or other format readers. A nested command-looking line remains governed by the active block branch; full end-marker normalization, delegated helpers, exception behavior and native roundtrip remain open. **[bin]**
+
+## Selected classic packed-board consumer
+
+Evidence: `DEV-CLASSIC-BOARD-CONSUMER-20261201`.
+
+The same exact generator has a separate packed-board consumer on the selected classic-reader path. Its caller supplies a token width of thirteen after the selected `GR-V1.02` or `GR-V1.03` header comparison; the other selected path supplies twelve. This does not establish acceptance of every other header. The consumer requests bytes until its bit reservoir holds that width, adds each byte shifted by the current buffered-bit count, extracts the low-width token and shifts the reservoir right. The selected body does not test the stream call's read-success result. **[bin]**
+
+A token with its highest selected-width bit set takes the control branch. It sets the repeat count from the low eight bits; a set bit of value 256 also sets the pair flag. Absence of that bit does not explicitly clear an earlier pair flag. For a data token, count one takes priority and writes one sixteen-bit tile at the current linear index, then advances that index; this path does not explicitly clear the pair flag or saved-first state either. **[bin]**
+
+Otherwise, the non-pair path writes the current data token for the selected positive repeat count, advancing after each store, and resets the count to one. The pair path first saves a data token when none is pending; the next data token writes the saved/current pair for the selected positive repeat count, advancing by two per pair. After that selected group it clears the pending token and pair flag and resets the repeat count to one. These are incremental stores, not a whole-board transaction or a complete control-sequence grammar. **[bin]**
+
+The outer continuation test compares the linear output index with 4096 after each selected iteration. There is no separate row delimiter in this consumer, and the pending token's internal minus-one state is not an established file-EOF token. The outer threshold is not a per-store bound: a repeat group can cross it before that test. Full stream exhaustion/error behavior, arbitrary control sequences, other readers, native acceptance and roundtrip remain open; no original generator was executed. **[bin]**
+
 ## Selected red-tree mask and stamp mapping
 
 The selected root calls the colour-mask builder with the red-tree selector,
@@ -193,9 +276,9 @@ order. It submits `SETBACKTO ` plus the target only when the string length is
 positive. Thus these flags are not a mutually exclusive writer choice. **[bin]**
 
 The selected tail submits `ANIEND`, then dispatches the assembled line list
-with the object's filename. The virtual output operation and all file-system
-effects have not been traced or executed: this is not proof of a successful
-disk write. No complete animation/movie grammar, timing, renderer or runtime
+with the object's filename. The [selected recorded-class output path](#selected-line-list-output-dispatch)
+now binds text/stream methods and imported I/O calls, without an executed save
+or a successful-disk-write guarantee. No complete animation/movie grammar, timing, renderer or runtime
 round-trip claim follows from these selected branches. **[bin]**
 
 ## Selected sprite, default and frame serialization
@@ -261,10 +344,14 @@ and enters the same line loop; this selected path has no separate first-line
 version-discriminator comparison. At its selected result-assignment gate it assigns the
 constructed animation to the initially empty result local only when its frame
 collection has at least one member;
-otherwise it frees the resource without that assignment. The final return
-epilogue is outside the retained reader excerpt. This
-count gate is not whole-file validation or proof that any particular file loads
-successfully. It must not be transferred to the separately attributed movie
+otherwise it frees the resource without that assignment. A later exact-input
+static read now covers the previously missing normal return continuation. When
+that continuation is reached after the shown cleanup calls, it reloads the
+result local into the return register and returns: the initially zero result
+or the constructed animation assigned at that frame-count gate. This binds
+the selected normal returned value, not just a local assignment. Cleanup
+completion, exception recovery, whole-file validation and successful loading
+of any particular file remain unproved. It must not be transferred to the separately attributed movie
 editor or used as a universal GANI version detector. **[bin]**
 Evidence: `DEV-ANIMATION-FRAMES-20261129`.
 
@@ -355,10 +442,37 @@ argument through a text helper. A nonempty result becomes a sound record carryin
 the current count. With enough arguments it attempts two floating conversions;
 the selected short-argument and exception branches store the pair 1.5 and 2.0.
 The shared file-input helper is traced below; its returned candidate is not an
-audio result. The floating converter, field units and downstream audio execution
-remain unbound. This is frame-data construction, without a playback,
+audio result. The selected floating-conversion boundary is traced below; field
+units and downstream audio execution remain unbound. This is frame-data construction, without a playback,
 numeric-domain or disk-output guarantee. **[bin]**
 
+### Selected floating-conversion boundary
+
+The optional PLAYSOUND pair uses the same checked conversion wrapper twice.
+The wrapper supplies a ten-byte local result slot to a parse routine in its
+selected floating mode, then tests the returned status byte. A nonzero status
+loads that result as an x87 floating value; the caller stores each result in an
+eight-byte field. A zero status takes the previously bound shared error-dispatch
+path, rather than assigning an explicit numeric default in this wrapper.
+**[bin]** Evidence: `DEV-ANIMATION-FRAMES-20261129`.
+
+The selected parse routine saves its x87 control word, clears floating exceptions,
+and takes sign, digit-accumulation, global-byte decimal-marker and exponent
+branches. After its trailing-literal-space helper it requires a NUL byte; its
+selected floating store is followed by a floating-status test before success.
+It restores the saved control word, which is not a claim to restore all prior
+floating-point status. The decimal-marker byte's initialization/current value
+and the external arithmetic-scaling helper remain untraced. These branches do
+not establish a complete strict grammar, mandatory-digit rule, locale policy,
+nonfinite acceptance or overflow outcome. **[bin]**
+
+Both pair conversions lie in the selected caller's exception region. The
+short-argument branch and the shown handler assign both values, 1.5 and 2.0,
+before continuing to the normal sound-record append. Those are caller defaults,
+not a parser-local zero/default conversion. Full runtime exception matching,
+field units, precision/range behavior through the later stores, audio success
+and playback remain unproved. No editor or conversion experiment was run for
+this follow-up. **[bin]**
 ### Shared file-input candidate paths
 
 The selected GANI reader and PLAYSOUND finalizer call a shared helper that clears
@@ -404,6 +518,17 @@ execution or format support. No editor execution or filesystem-search experiment
 was performed. Global state, multibyte name boundaries, fallback-root derivation,
 file-open/read behavior, full grammar and runtime remain open. **[bin]**
 
+### Selected line-list output dispatch
+
+A later exact-input static read binds the writer's previously untraced virtual output operation through its recorded class table. The selected list-construction path initializes the object's class pointer; the recorded table links the output operation to a file-stream wrapper and its stream/text methods. These are recorded static bindings, not a guarantee about every possible runtime class or mutable global state. **[bin]** Evidence: `DEV-EDITOR-OUTPUT-DISPATCH-20261201`.
+
+The selected text accessor obtains a count and indexed strings through its list interface. It computes a requested string length by adding each item length plus two, then visits those items again. For each nonempty item span it calls a copy helper; after each item, including an empty or final one, it writes literal CR then LF bytes. This binds the shown CRLF assembly, not the complete copy/allocation primitives, encoding, embedded-NUL policy, arithmetic domain or byte-for-byte native output. **[bin]**
+
+The recorded output target forwards the filename into a file-stream constructor with its create-mode value. That selected branch calls imported `CreateFileA` with `CREATE_ALWAYS`: the documented operation requests creation or truncation of an existing writable file. This is an API request, not an observed filesystem result. A negative returned handle takes the shown error-construction/dispatch path. See [Microsoft's CreateFileA contract](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea). **[bin][doc]**
+
+The next selected method obtains the assembled text and its stored length. For a nonzero count, the counted-write wrapper reaches imported `WriteFile` through the recorded stream method. The file wrapper maps API failure to a sentinel and the stream adapter maps that to zero; the outer wrapper compares the resulting count with the requested count and takes an error-construction/dispatch path on mismatch. A zero count skips that write call, not the earlier stream construction. The selected argument and result roles agree with [Microsoft's WriteFile contract](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile). **[bin][doc]**
+
+No editor or filesystem experiment was run. Full virtual-method/global-state coverage, primitive semantics, stream destruction, exception recovery, successful or durable output, native round trips and playback remain open. Stored text can still contribute arbitrary lines; this does not promote the earlier absence of a dedicated signature-submission branch into a universal saved-file claim. G340 remains partial. **[inf]**
 ## Limits and implementation use
 
 - [x] Trace the selected Generate World action to the colour classifier and
@@ -411,6 +536,7 @@ file-open/read behavior, full grammar and runtime remain open. **[bin]**
 - [x] ~~Trace the selected red-tree mask, neighbor conditions and stamp tile mapping.~~ [Static mapping](#selected-red-tree-mask-and-stamp-mapping).
 - [ ] Establish native red-tree output and rendered appearance separately.
 - [x] ~~Bind the selected existing-file initializer branch to the reader's header selection.~~ [Selected boundary](#selected-existing-level-reader-boundary).
+- [x] ~~Bind selected text-board header, row construction and two-character lookup.~~ [Text-board construction](#selected-text-board-construction).
 - [ ] Establish name preservation through loading and generation, dynamic stream
   effects, merge correctness and successful MNG decoding before claiming them.
 - [x] Trace the selected exact-editor flag reader and conditional writer;
@@ -421,6 +547,9 @@ file-open/read behavior, full grammar and runtime remain open. **[bin]**
 - [x] ~~Trace selected frame grouping, placement admission and frame-text finalization.~~ [Reader construction](#selected-frame-reader-construction).
 - [x] ~~Bind the shared file-input candidate helper and its selected GANI/PLAYSOUND callers.~~ [Candidate paths](#shared-file-input-candidate-paths).
 - [x] ~~Trace selected explicit signature construction and the selected resource-result gate.~~ [Selected boundaries](#selected-signature-and-resource-result-boundary).
+- [x] ~~Bind that result local to the selected normal return continuation.~~ [Retained tail](#selected-signature-and-resource-result-boundary); cleanup completion, exceptions and runtime remain open.
+- [x] ~~Bind the selected floating-conversion status boundary and caller pair defaults.~~ [Conversion boundary](#selected-floating-conversion-boundary).
+- [x] ~~Bind the selected recorded-class line-list output and text/stream wrappers.~~ [CRLF and I/O request paths](#selected-line-list-output-dispatch); successful/durable output and runtime remain open.
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
