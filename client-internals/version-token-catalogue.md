@@ -330,4 +330,5 @@ The repro's 2.3 folder is a 2.31 rebuild sending `GNW14015`. Its post-login tamp
 - [x] ~~Read an iPhone client (a period IPA).~~ Belote 1.2/1.50 and Classic+ 1.13 read 2026-11-14 ([iphone-version-tokens.md](iphone-version-tokens.md)).
 - [x] ~~Place `G3D18010`.~~ Read in six 2010–2013 builds ([iphone-version-tokens.md](iphone-version-tokens.md)).
 - [x] ~~Place `G3D29090`.~~ Classic+ 1.10 and Adrenaline Golf Free 1.1 (2026-11-24) ([iphone-version-tokens.md](iphone-version-tokens.md#how-to-close-it)).
-- [ ] Place `G3D2504D` with another decrypted IPA, or capture one iPhone login that sends it ([iphone-version-tokens.md](iphone-version-tokens.md#how-to-close-it)).
+- [x] ~~Check the `G3D2504D` attribution against the retained Belote 1.50 build.~~ That build and the examined French Tarot Online 1.50 both construct `G3D04048`.
+- [ ] Attribute `G3D2504D` to a specific client when additional archival evidence is available ([iphone-version-tokens.md](iphone-version-tokens.md#how-to-close-it)).
