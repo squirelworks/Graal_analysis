@@ -372,7 +372,7 @@ docs/citable-data.md	excluded			repository policy on the citable data columns, n
 docs/evidence-index.tsv	excluded			digest and retrieval index for owner-held evidence; separate from the manual source map
 docs/experiments.md	excluded			repository experiment runbook, not Graal
 docs/gap-board.md	excluded			repository task board, not Graal
-docs/gap-board.tsv	excluded			repository task board data, not Graal
+docs/gap-board.tsv	excluded	E		repository task board data; cited only for Appendix E continuation status inventory
 docs/gemini-handoff-2026-11-07.md	excluded			critique of one handoff archive; the client facts it keeps are already in the notes the manual cites
 docs/preagonal-gs2-clean-room-2026-11-07.md	excluded			licence and method note for a later compiler; not evidence about the original clients
 docs/releases/unreleased.md	excluded			notes for the next GitHub release, not Graal
