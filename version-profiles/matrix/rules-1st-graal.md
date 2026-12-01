@@ -12,7 +12,7 @@ Compared with `rules-139.md`. 1st Graal has no AP bar, no ganis, and no later ST
 |---|---|---|---|
 | Hurt lock-out | action mode 3 for 40 ticks; a new hit is refused while that mode lasts | same 40 | **[bin]** |
 | Knockback steps | one step per tick while the shared counter reads 39 down to 35 (five steps); twelve probes; a blocked step is undone | same five steps | **[bin]** |
-| Knockback direction | baddy and projectile hits store an axis unit step from the attacker's facing; a sword hit stores the centre-to-centre delta | unit vector; a zero vector becomes one tile east | **[bin]** |
+| Knockback direction | baddy/projectile axis steps remain separate; selected sword stores divide the first half-delta component twice by the saved length and leave the second unchanged, rather than enforcing unit length | unit vector; a zero vector becomes one tile east | **[bin]** |
 | Hurt drawing | full hurt body while the counter is above 30; odd counters blink to a single frame | pose ~10 ticks, then blink **[lab]** | **[bin]** |
 | Sword reach | selected helper, ordinary finite coordinates: 0–4 ahead inclusive; sideways up to 2 inclusive; swing index 6 to 10 | see the [separate 1.39 result](rules-139.md#sword-reach-bin-lab) | **[bin]** |
 | Sword power | half a heart, fixed | not a fixed half heart in the later profile | **[bin]** |
@@ -35,9 +35,19 @@ Walking is also refused during hurt while the counter is still at least 30. Belo
 
 Drawing, while the counter is above 30, uses the hurt body. An even counter, or any counter still above 34, draws the full hurt frame list; an odd counter at or below 34 draws a single frame. Once the counter is 30 or below and the mode is still hurt, the normal body is drawn, and odd counters again draw only one frame.
 
-Baddy touch and the common projectile hit store an axis-aligned step of length 1 from the attacker's facing: facing 0 decreases Y, facing 1 decreases X, facing 2 increases Y, facing 3 increases X. A sword hit instead stores the delta between centres (victim minus attacker). The export then scales that delta by its length, but the length adjustment is applied twice to the horizontal component and the vertical component is left at the half-delta, which is the same class of bad assignment this export shows elsewhere. Direction "away from the attacker" is tagged. Unit length for a sword knockback is not.
+Baddy touch and the common projectile hit store an axis-aligned step of length 1 from the attacker's facing: facing 0 decreases Y, facing 1 decreases X, facing 2 increases Y, facing 3 increases X. The selected sword path first stores half the centre-to-centre delta. The direct native follow-up below confirms two successive divisions of the first component by the same saved length, leaving the second half-delta component unchanged. Those stores and the selected attempted-coordinate updates do not enforce a general unit-length vector; this is an operation-sequence observation, not a claim about intended behavior or measured trajectories.
 
 There is no "zero step becomes one tile east" in these stores.
+
+### Selected sword-knockback stores and consumer
+
+[bin] A separate bounded read of the same identity-confirmed input qualifies the pending normalization question. Evidence `FIRST-GRAAL-KNOCKBACK-20261202` identifies the retained source, raw half/zero constants, mode-table binding and selected consumer in the [evidence index](../../docs/evidence-index.tsv). No client, scene, movement fixture or timing experiment was executed.
+
+[bin] The selected producer stores u = 0.5 times the centre X difference and v = 0.5 times the centre Y difference, then saves L = square root of (u times u plus v times v). On the ordinary positive-L path, it divides the stored first component by L, stores that result, reloads the first component and divides/stores it by the same L again. The second component remains v. These are two successive floating operations with separate stores, not a promise of bitwise equivalence to a single algebraic division. A zero L skips the divisions after the initial stores; no eastward unit fallback appears in this selected store path.
+
+[bin] The updater's raw mode table connects action value 3 to a consumer of those same two components. That consumer decrements the counter, clears the action if the counter is no longer positive, and admits the coordinate-update path only when the post-decrement counter is at least 35. It adds the stored first component to X and the second to Y through the already-read direct coordinate setters. Four groups of three probe slots follow; after a nonzero result byte, later slots skip the helper call. A nonzero accumulated flag causes subtraction of the same components through those setters. The helper's collision meaning and floating add/subtract reversibility are not independently established here.
+
+[bin] Thus the selected stored and attempted-coordinate increment is not generally unit length. If the producer's initial counter 40 progresses without intervention, the admitted post-decrement values are 39 through 35: five consumer entries, not a newly measured duration. Other state writers, health/death transitions, probe outcomes and caller scheduling can intervene. This answers G386's selected static unit-length question alongside the edge comparisons; it is not a complete world-motion, cadence, full caller, exceptional-floating-value or runtime contract.
 
 Powers that reach this entry:
 
@@ -69,7 +79,7 @@ Power is half a heart, not a sword-power scale. 1st Graal's sword does not grow.
 
 [bin] Thus equality at longitudinal distance zero or four is admitted in all four branches, and equality at sideways distance two is admitted. This is not a cross-build transfer or an independently recovered physical-key/cardinal mapping. Coordinate-unit naming is carried from the earlier study, not newly calibrated here.
 
-[bin] These are the comparison-stage bounds, conditional on the selected caller/helper state and swing-index gates. The earlier normal-life-state discussion retains its prior export scope; this follow-up does not rebuild the full outer caller graph or establish a guaranteed hit whenever the box admits a point. Exceptional floating values, all floating-point states, rendering and runtime behavior remain open. The sword-knockback normalization and unit-length question are separate and remain unanswered.
+[bin] These are the comparison-stage bounds, conditional on the selected caller/helper state and swing-index gates. The earlier normal-life-state discussion retains its prior export scope; this follow-up does not rebuild the full outer caller graph or establish a guaranteed hit whenever the box admits a point. Exceptional floating values, all floating-point states, rendering and runtime behavior remain open. The selected sword-knockback stores and consumer are bound separately above; the edge comparisons alone do not establish them.
 
 ## Death and the restart **[bin]**
 
@@ -113,6 +123,6 @@ Not tagged: a listing of the Decompile folder on 2026-11-01, client exports and 
 ## Still open
 
 - [x] ~~Locate the dead-state counter increment and cap.~~ [Exact-input follow-up](../../client-internals/first-graal-death-counter-2026-11-09.md) establishes the static 0-to-30 progression; wall-clock duration remains unmeasured.
-- [ ] Establish unit length of a sword knockback separately; selected sword-box endpoints and sideways equality are now [bound statically](#selected-exact-input-sword-edges).
+- [x] ~~Resolve the selected sword-box endpoints and unit-length question.~~ [Edge comparisons](#selected-exact-input-sword-edges) and the [stored/attempted knockback sequence](#selected-sword-knockback-stores-and-consumer) answer the static question for this exact input; runtime, cadence and wider caller claims remain separate.
 - [x] ~~Read the 1st Graal probe, nudge and step tables.~~ [Static follow-up](../../client-internals/first-graal-movement-2026-11-09.md) supplies exact-input values; 1.39 remains separate.
 - [ ] 1.32 for all five rules, and the rest of eras A and B.
