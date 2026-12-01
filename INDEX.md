@@ -282,7 +282,7 @@ When you add a note, add a line for it here in the same pull request.
 
 - [Supplied 701750 managed/native bridge and clock checkpoint](client-internals/v7-701750-bridge-clock.md) — selected static edges, clock/store and guarded dispatch; no cadence, lifecycle or cross-build equivalence claim.
 
-- [Linux 3.04 local value-helper branches](torque/304-npcs.md#retained-local-numeric-and-string-helper-branches) — retained static numeric/string fallback and assignment distinctions, not complete coercion or callback results.
+- [Linux 3.04 local value-helper branches](torque/304-npcs.md#retained-local-numeric-and-string-helper-branches) — retained static numeric/string fallback and assignment distinctions, plus a [selected converted-index guard](torque/304-npcs.md#selected-converted-index-assignment-guard); not complete coercion or callback results.
 
 - [Where the 3.04 client gets its tile types](torque/304-tile-types.md) — no `arrays.dat`: the walk and type lists are compiled into the executable and equal 2.22's (water list minus ids 1824 and 1825); type-0 sheets walk only on list ids, type 1/2 sheets use id ranges; `tiledefs` picks the sheet. Static.
 - [Assimilator batch ops on levels/scripts](tools/assimilator-batch-ops-2026-11-16.md) — GIF/setgif checklist rewrite; empty-list errors; not a board transcoder; #619(a); static.
