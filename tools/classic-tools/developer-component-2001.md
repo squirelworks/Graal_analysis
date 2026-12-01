@@ -166,6 +166,32 @@ paths, full formatting/stream effects, filename preservation and runtime output
 remain open. The initialized alphabet here does not identify the separately
 studied Mac reader's mapping or a later client's table. No generator or file
 experiment was run for this follow-up. **[bin]**
+## Selected text-board reader
+
+The same exact generator has a separately traced `BOARD` reader branch. After
+removing the command token, it requires at least five remaining items. It passes
+items zero, one and two through its integer-conversion helper as column, row and
+width, and takes item four as the encoded tile string. The selected branch does
+not read item three, the layer position in the writer's row layout. This is not
+a claim about other readers or complete tokenization/numeric grammar. **[bin]**
+Evidence: `DEV-TEXT-BOARD-READER-20261201`.
+
+The selected signed comparisons require column and row from zero through 63, positive
+width, column plus width at most 64, and an encoded string length at least twice
+the width. The sum and doubling are machine-width arithmetic; these checks are not a mathematical bounds guarantee for all inputs. For each pair, the reader looks up each character through the same
+initialized alphabet pointer chain described above, subtracts one from each
+lookup result, and leaves the row branch if either result is negative. It
+combines the first index shifted left six bits with the second index and writes
+the resulting sixteen-bit tile at `row*64 + column + pair_index`. **[bin]**
+
+Stores occur inside that pair loop, before later pairs are checked. A later
+failed lookup therefore exits after the earlier stores; the selected branch has
+no row-wide rollback. It consumes only the requested number of pairs, rather
+than requiring the string length to equal that number. These are selected normal
+instruction paths, not a native roundtrip, complete input-domain validation or
+proof of dynamic alphabet invariance. Overflow, conversion failure/recovery,
+delegated helper behavior and file-output success remain open. **[bin]**
+
 ## Selected red-tree mask and stamp mapping
 
 The selected root calls the colour-mask builder with the red-tree selector,
