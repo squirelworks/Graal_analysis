@@ -153,7 +153,7 @@ The lab listserver in `tools/lab-servers/listserver.py` logs the identity it rec
 
 ## Open
 
-- [ ] **G285 — original listserver assignment rule. Blocked on historical evidence.** The server-side assignment is established. Which fields were used and how the value was selected remain unknown.
+- [ ] **G285 — original listserver assignment rule. Blocked on historical evidence.** Tracked in [Appendix E#406](../manual/app-e-open-questions.md#e406-how-the-official-listserver-assigns-pc-ids). The server-side assignment is established. Which fields were used and how the value was selected remain unknown.
 - [x] ~~Whether the Windows MAC digest is over raw bytes or hex text.~~ Raw bytes, in every build read.
 - [x] **G286 — registry-view comparison.** Static analysis of the retained client binary found that it requests the default registry view. **[bin]** A read-only comparison on a separate 64-bit Windows 10 build 19045 guest found both product-ID value names absent from the 32-bit view of both queried keys. Both names were present in the 64-bit view of the Windows NT key. The comparison checked value names only. **[lab]** This supports the registry-view explanation. **[inf]** The client was not run for this check.
 - [ ] **G286 follow-up — original capture environment.** The original Windows 10 capture has no verified link to the comparison guest.
