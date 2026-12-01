@@ -57,6 +57,16 @@ The added source key `LNX304-NATIVE-CALL-REVIEW-DOC` identifies the actual retai
 - [x] ~~Separate the selected static native-call paths from complete argument/result fidelity.~~
 - [ ] Obtain a separately qualified retained contract before asserting callback representation/results, registry policy or builtin behavior.
 
+## Selected callback argument and pointer-result handling
+
+[bin] A separate direct retained-source follow-up reads the executor's selected call packing and indirect-call instructions. On that packing path, at most twenty stored argument offsets are selected. The first pointer slot receives the command pointer; each following selected slot receives the shared string-storage base plus its stored frame offset. The accompanying count is the selected-entry count plus one. This is a local packing bound, not a universal command-arity limit, argument-coercion rule or string-lifetime guarantee.
+
+[bin] One selected indirect-call instruction sequence pushes the argument-array address, that count and the current context value before calling through the resolved entry. The selected continuation interprets the returned machine word as a pointer. This states the observed call boundary, not a complete callback ABI, a recovered context class, a freshly bound dispatch-table kind number or the behavior of every registered callback.
+
+[bin] If the returned pointer equals the current string base plus position, the immediate branch updates the tracked result length from a helper result and bypasses the other-pointer transfer call. A null result instead clears the tracked length and writes a zero byte at the current destination. For another nonnull pointer, the selected path obtains a reported length, compares the required span with tracked capacity, may call a buffer helper and update the base, then passes the returned pointer and current destination to another helper. Those helper implementations are not independently bound here; no particular library API, successful allocation/copy, termination, ownership or later invalidation contract is asserted.
+
+[doc] Evidence `LNX304-CALLBACK-ADAPTER-20261202` identifies this selected retained-record review in the [evidence index](../docs/evidence-index.tsv). The original executor and instruction-record digests were matched to the existing source index, and their recorded subject agrees with the analysis identity above. Unlike the earlier document-only native-call summary, this follow-up reads selected source and instructions in place. It acquires no new executable and runs no client, callback, script, debugger, provider or server. Argument encoding, dispatch-table binding, other result branches, registry policy, helper behavior, storage lifetime and runtime remain open; G352 is partial.
+
 ## Evidence lineage
 
 The exact sanitized handoff digest and vector-document digest are registered in `docs/evidence-index.tsv` under `LNX304-SEVEN-OP-HANDOFF` and `LNX304-SEVEN-OP-VECTORS`. They identify owner-held editorial inputs, not invented raw evidence carriers. Exact executable identities are supplied by the sanitized input identity record under `LNX304-SEVEN-OP-IDENTITIES`.
