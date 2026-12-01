@@ -836,7 +836,7 @@ torque/g3d-5007.md	cited	10	10	static read of the 5.0.0.7 Graal3DEngine.dll; §1
 torque/lab-2026-11-12-udp-trace.md	cited	10; E	10; E	
 torque/lab-2026-11-25-g3d-worlds.md	pending		10	Linux 4.206 one-change world lab (GameObject section 2 is the scale, malformed .3ds crashes, .dts/.dif version bounds); to fold into §10 beside wire-by-build.md
 torque/launcher-5007.md	cited	10	10	static read of the 5.0.0.7 Delphi launcher; §10.1.6 carries what it loads, and the setter split is cited from torque/engine-5007.md
-torque/linux-304-seven-operation-contract.md	cited	10	10	exact-input identities and static-derived vectors remain in source note; operation contract and limits carried
+torque/linux-304-seven-operation-contract.md	cited	10	10	exact-input identities and static-derived vectors remain in source note; operation contract and limits carried Selected retained-source shared-storage return and forwarding/discard caller edges carried; exact ownership, invalidation and runtime remain open.
 torque/network.md	cited	10	10	
 torque/open-source-lineage.md	cited	10	10	comparison with the open Torque2D, Torque3D, dso-sharp and Marble Blast code; §10.4.3 cites the v33 opcode match, the wire and format findings stay in the note
 torque/protocol19-server.md	cited	10; E	10; E	
