@@ -192,6 +192,18 @@ instruction paths, not a native roundtrip, complete input-domain validation or
 proof of dynamic alphabet invariance. Overflow, conversion failure/recovery,
 delegated helper behavior and file-output success remain open. **[bin]**
 
+## Selected non-board record lifecycle
+
+Evidence: `DEV-TEXT-RECORD-LIFECYCLE-20261201`.
+
+For LINK, the selected reader constructs a record and calls a dedicated parser before submitting it to the link collection on normal return. That parser requires a nonnull list with at least five remaining items; its shorter path calls error-construction and exception helpers with `Wrong link data!`. Item zero passes through a separate name helper, and items one through four pass through a floating-conversion helper into four fields. Optional items five and six supply destination-coordinate strings; an absent item defaults to `-1`, and exact `-1` is replaced with `playerx` or `playery` respectively. Full name conversion, numeric grammar and exception outcomes are not established. **[bin]**
+
+The same exact generator's selected text reader handles active SIGN and NPC blocks before ordinary command dispatch. After removal of the command token, a SIGN header needs at least two remaining items to allocate a pending record and pass its two coordinates to the integer helper. An NPC header needs at least three to allocate a pending record: its first item supplies the image string unless it is `-`, and the next two pass through a floating-conversion helper into coordinate fields. These are call/store observations, not complete numeric grammar or exception-recovery rules. **[bin]**
+
+The selected SIGN and NPC branches set their block-active flags even when those item-count gates prevent allocation. Thus insufficient fields do not by themselves prove whole-file rejection or immediate return to command parsing. While active, SIGN body lines are appended with LF only when a pending record exists. NPC body lines accumulate with LF separately. Their selected end-marker comparisons lead to different finalizers: SIGNEND submits a nonnull pending sign to its collection; NPCEND passes accumulated text through another helper, assigns its result to the pending record and submits that record to its collection. Both then clear their selected pending state. **[bin]**
+
+The selected normal loop-exit path instead calls cleanup on nonnull pending SIGN/NPC records without the collection submissions shown at their terminators. This is a boundary on explicit calls, not a complete EOF/I/O contract or proof about destructor side effects, universal memory ownership, all malformed blocks or other format readers. A nested command-looking line remains governed by the active block branch; full end-marker normalization, delegated helpers, exception behavior and native roundtrip remain open. **[bin]**
+
 ## Selected red-tree mask and stamp mapping
 
 The selected root calls the colour-mask builder with the red-tree selector,
