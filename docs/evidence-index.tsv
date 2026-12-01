@@ -226,3 +226,4 @@ MAC-PPC-404-HEIGHTS-INIT-20261201	macos-ppc	selected-exact-input-per-level-heigh
 DEV-EDITOR-OUTPUT-DISPATCH-20261201	windows	selected-exact-editor-recorded-class-text-CRLF-file-stream-and-imported-output-call-static-binding
 WIN205R2-OVERLAY-SURFACE-20261201	windows	selected-exact-input-surface-call-interface-metadata-and-stored-result-fallback-static-review
 LNX304-INDEXED-ASSIGNMENT-20261202	linux	selected-retained-assignment-converted-index-guard-and-store-review
+LNX304-CALLBACK-ADAPTER-20261202	linux	selected-retained-executor-argument-packing-and-pointer-result-continuation-review
