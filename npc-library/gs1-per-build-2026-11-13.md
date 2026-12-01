@@ -68,7 +68,7 @@ no source). `seteffect` is absent from 1.34 to 1.41r1 and returns in NewMain 1.4
 | Word | Builds | Tag |
 | --- | --- | --- |
 | `while` | from 1.25 | [bin] |
-| `function`, `return`, `break`, `continue` | from 1.41r1 | [bin] |
+| `function`, `return`, `break`, `continue` | present by the [selected 1.40 builds](../client-internals/graal2002-and-140-builds.md#what-the-140-builds-settle) | [bin] |
 | `with` | 2.17.1 to 3.04 only | [bin] |
 
 A build without the word does not run the statement.
