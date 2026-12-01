@@ -276,9 +276,9 @@ order. It submits `SETBACKTO ` plus the target only when the string length is
 positive. Thus these flags are not a mutually exclusive writer choice. **[bin]**
 
 The selected tail submits `ANIEND`, then dispatches the assembled line list
-with the object's filename. The virtual output operation and all file-system
-effects have not been traced or executed: this is not proof of a successful
-disk write. No complete animation/movie grammar, timing, renderer or runtime
+with the object's filename. The [selected recorded-class output path](#selected-line-list-output-dispatch)
+now binds text/stream methods and imported I/O calls, without an executed save
+or a successful-disk-write guarantee. No complete animation/movie grammar, timing, renderer or runtime
 round-trip claim follows from these selected branches. **[bin]**
 
 ## Selected sprite, default and frame serialization
@@ -514,6 +514,17 @@ execution or format support. No editor execution or filesystem-search experiment
 was performed. Global state, multibyte name boundaries, fallback-root derivation,
 file-open/read behavior, full grammar and runtime remain open. **[bin]**
 
+### Selected line-list output dispatch
+
+A later exact-input static read binds the writer's previously untraced virtual output operation through its recorded class table. The selected list-construction path initializes the object's class pointer; the recorded table links the output operation to a file-stream wrapper and its stream/text methods. These are recorded static bindings, not a guarantee about every possible runtime class or mutable global state. **[bin]** Evidence: `DEV-EDITOR-OUTPUT-DISPATCH-20261201`.
+
+The selected text accessor obtains a count and indexed strings through its list interface. It computes a requested string length by adding each item length plus two, then visits those items again. For each nonempty item span it calls a copy helper; after each item, including an empty or final one, it writes literal CR then LF bytes. This binds the shown CRLF assembly, not the complete copy/allocation primitives, encoding, embedded-NUL policy, arithmetic domain or byte-for-byte native output. **[bin]**
+
+The recorded output target forwards the filename into a file-stream constructor with its create-mode value. That selected branch calls imported `CreateFileA` with `CREATE_ALWAYS`: the documented operation requests creation or truncation of an existing writable file. This is an API request, not an observed filesystem result. A negative returned handle takes the shown error-construction/dispatch path. See [Microsoft's CreateFileA contract](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea). **[bin][doc]**
+
+The next selected method obtains the assembled text and its stored length. For a nonzero count, the counted-write wrapper reaches imported `WriteFile` through the recorded stream method. The file wrapper maps API failure to a sentinel and the stream adapter maps that to zero; the outer wrapper compares the resulting count with the requested count and takes an error-construction/dispatch path on mismatch. A zero count skips that write call, not the earlier stream construction. The selected argument and result roles agree with [Microsoft's WriteFile contract](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile). **[bin][doc]**
+
+No editor or filesystem experiment was run. Full virtual-method/global-state coverage, primitive semantics, stream destruction, exception recovery, successful or durable output, native round trips and playback remain open. Stored text can still contribute arbitrary lines; this does not promote the earlier absence of a dedicated signature-submission branch into a universal saved-file claim. G340 remains partial. **[inf]**
 ## Limits and implementation use
 
 - [x] Trace the selected Generate World action to the colour classifier and
@@ -533,6 +544,7 @@ file-open/read behavior, full grammar and runtime remain open. **[bin]**
 - [x] ~~Bind the shared file-input candidate helper and its selected GANI/PLAYSOUND callers.~~ [Candidate paths](#shared-file-input-candidate-paths).
 - [x] ~~Trace selected explicit signature construction and the selected resource-result gate.~~ [Selected boundaries](#selected-signature-and-resource-result-boundary).
 - [x] ~~Bind the selected floating-conversion status boundary and caller pair defaults.~~ [Conversion boundary](#selected-floating-conversion-boundary).
+- [x] ~~Bind the selected recorded-class line-list output and text/stream wrappers.~~ [CRLF and I/O request paths](#selected-line-list-output-dispatch); successful/durable output and runtime remain open.
 - [ ] Establish the wider exact-build animation/movie grammar, tokenization,
   errors, output effects and runtime behavior; no later-editor grammar is transferred.
 
