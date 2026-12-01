@@ -219,3 +219,4 @@ DEV-TEXT-RECORD-LIFECYCLE-20261201	windows	selected-exact-level-generator-static
 LNX304-RETURN-STORAGE-20261201	linux	selected-retained-executor-return-storage-and-forwarding-discard-caller-review
 DEV-CLASSIC-BOARD-CONSUMER-20261201	windows	selected-exact-level-generator-static-packed-token-and-incremental-board-store-paths
 MAC-PPC-404-GMAP-CALLER-20261201	macos-ppc	selected-exact-input-gmap-caller-input-materialization-and-constructor-field-instruction-review
+GS2-RETAINED-AGGREGATE-20261201	retained-reports	conditional-selected-side-aggregate-arithmetic-and-lexical-method-receipt-review
