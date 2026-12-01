@@ -97,6 +97,28 @@ Untruncated value-flow within the selected body does not establish cross-functio
 effects, exception behavior, successful image loading or native generation.
 **[bin]** Evidence: `DEV-GENERATOR-SEEDED-ROOT`.
 
+## Selected image-factory extension choice
+
+The generation path supplies its stored input-image name to a factory and
+retains the returned object. The selected factory applies the existing extension
+helper, folds ASCII uppercase letters to lowercase, then tests whole-string
+equality with `.gif`. A match selects one object-construction path; other results
+select a second path. Both receive the original input string. On the shown
+normal cleanup continuation, the factory returns the chosen constructor's result.
+This establishes the filename-derived choice only; content recognition and successful decoding remain unproved.
+**[bin]** Evidence: `DEV-IMAGE-FACTORY-20261202`.
+
+The selected fallback constructor creates a temporary object and passes the
+input string to a helper on it. A second helper's positive result admits a
+virtual operation on the constructed image object with that temporary object;
+a nonpositive result takes the separate cleanup/helper path. The helper and
+virtual implementations remain unreviewed here. Their filenames, formats,
+exceptions, allocation and I/O effects must not be inferred from this gate.
+In particular, the non-GIF branch does not establish MNG recognition or loading,
+and the chooser's MNG label remains an interface declaration rather than a
+successful decoder result. No image loading, generation or rendering was executed.
+**[bin]**
+
 ## Selected existing-level reader boundary
 
 The initializer assigns its generated name to a level object, constructs a path
