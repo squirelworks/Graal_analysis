@@ -13,6 +13,13 @@ Every open research gap in the repository, in one table that anyone can claim fr
 Three new gaps found while building the board are added at the end (5.12, 2.02 and 6.037
 probe coverage). Four `open-questions.tsv` rows already closed by a later batch were left out.
 
+2026-12-02 update: G069's status now matches its existing partial description
+and the published [eight-command later-fork reference](../server-notes/gs1-eight-server-commands-2026-11-22.md).
+The original server-build and runtime questions remain open; the source lead
+stays unchecked. This corrects queue classification only: no new native source read,
+execution, gap ID or closure is credited. The Appendix E continuation inventory
+remains a snapshot of its pinned board revision, not a live status table.
+
 ## Columns
 
 2026-11-30 update: G409 now shares G050's already-published
