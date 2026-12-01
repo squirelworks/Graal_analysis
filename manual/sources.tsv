@@ -813,7 +813,7 @@ tools/token-scan/README.md	excluded			repository tooling for the notes (the stat
 tools/tools-coverage-2026-11-14.md	excluded		11	coverage audit of the tools folder; a status table, not a source
 torque/304-adventure.md	cited	10	10	§10.1.4 carries the session in one row; mouse, chat, the local-level magic gate, gmap keys and the console methods stay in the note
 torque/304-audio-ui.md	cited	10	10	§10.1.4 carries fmod in one row; the extension split, volume prefs and the microphone control stay in the note
-torque/304-draw.md	cited	10	10	§10.1.4 carries the type family in one row; gani words, single-direction names and polygon rules stay in the note; exact304 wrapper constants/key-container limits and selected flag-dependent argument paths carried in10.11
+torque/304-draw.md	cited	10	10	§10.1.4 carries the type family in one row; gani words, single-direction names and polygon rules stay in the note; exact304 wrapper constants/key-container limits and selected flag-dependent argument paths carried in10.7.5 Shared decompiler-grouped mode-zero/one numeric sources carried with independent dispatch/field/ABI/runtime limits.
 torque/304-net.md	cited	10	10	§10.1.4 carries the Torque split and the login ids; file logs, the server-list fields and the profile rows stay in the note
 torque/304-npcs.md	cited	10	10	§10.1.4 carries the triggers in one row; baddy types, the weapon cut and the file-name rule stay in the note; selected304 local value-helper branches/limits carried in10.12
 torque/304-tile-types.md	cited	10; E	10; E	compiled-in 3.04 tile lists / sheet-type walk rules; 2026-11-24 loopback G3D03014 login showed no addtiledef on the wire (G344)
