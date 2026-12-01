@@ -19,6 +19,7 @@ Exit status 1 when the file is truncated. Other failures exit 2.
 """
 
 import sys
+import tempfile
 from pathlib import Path
 
 from errors import ConvertError, Truncated
@@ -121,7 +122,7 @@ def main(argv=None):
     except Truncated as exc:
         print(f'truncated: {exc}', file=sys.stderr)
         return 1
-    except ConvertError as exc:
+    except (ConvertError, OSError) as exc:
         print(f'error: {exc}', file=sys.stderr)
         return 2
     for warning in warnings:
@@ -188,9 +189,10 @@ def _write_bytes(path, data):
     if path.exists() and path.is_dir():
         raise ConvertError(f'{path} is a directory')
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + '.tmp')
-    tmp.write_bytes(data)
-    tmp.replace(path)
+    with tempfile.TemporaryDirectory(prefix='.' + path.name + '.', dir=path.parent) as work:
+        tmp = Path(work) / 'output'
+        tmp.write_bytes(data)
+        tmp.replace(path)
 
 
 def _write_dir(path, gmap):

@@ -43,12 +43,27 @@ read from this level: it is the neighbour in a gmap, or a fixed tile outside a
 gmap.
 
 **What blocks a point.** In this order: a list of objects with two flags and a
-body box like the player's (only when a client option is on); the level's NPCs
+body box like the player's (subject to a separate test gate); the level's NPCs
 that have a blocking shape or image; a list of 1.5 x 2 boxes with an enabled
 flag (x + 0.25 to x + 1.75, y to y + 2); the chests (each record x, y to x + 2,
 y + 2, edges included, opened or not); then the tile, which blocks unless its
 id is in one of the two passable lists of `arrays.dat` (arrays 0 and 1). The
-first list and the 1.5 x 2 list were not identified.
+original batch did not identify the first list or the 1.5 x 2 list.
+
+For **2.05 rev 2**, the later published
+[E303 producer trace](../static-reads-appendix-e-2026-11-20-c.md#the-two-lists-in-the-205-blocked-point-test-e303)
+identifies them as the level's players and bombs respectively. The player test
+also requires online state and a clear level condition; either of two player
+state flags skips that player. Its enabling flag is temporary movement state,
+not a user option: selected routines set it around probes, while the ordinary
+walking step clears it after its probes. The exact enabling moves remain open.
+The bomb test uses its enabled flag and the stated 1.5 x 2 box.
+
+This reconciles the selected-build identities already marked settled in
+`open-questions.tsv`; it adds no native read or runtime result. The earlier
+cross-build table/constant comparison above does not independently establish
+these producer identities or state gates in the other builds. The remaining
+NPC rectangle/per-tile shape and wire-rounding questions stay open.
 
 The tile-list question in this batch's original open list is settled by the
 later [2.05 rev 2 tile-type study](../decomp-findings-2026-10-28-b/01-tile-type-tests.md#the-default-tileset):

@@ -15,6 +15,21 @@ probe coverage). Four `open-questions.tsv` rows already closed by a later batch 
 
 ## Columns
 
+2026-11-30 update: G409 now shares G050's already-published
+[selected 2.22 port-conversion boundary](../client-internals/decomp-findings-2026-10-25-g/03-id178-comma-text.md#selected-222-port-conversion-boundary).
+Its source question had already been revised to partial, while the board still
+listed the original unanswered wording. Conversion-failure recovery, other
+inputs and runtime remain open. This reconciles duplicate tracking, with
+no new native read, connection test, validation guarantee or closure credit.
+No gap ID was added or removed.
+
+2026-11-30 update: G051's row now matches the already-published
+[default-weapon evidence reconciliation](../client-internals/decomp-findings-2026-10-25-k/02-save-folders-by-build.md#existing-default-weapon-evidence).
+The 2.05 rev 2 static item table binds seven IDs to GIF images; the separate
+2.22 lab isolates six image requests and leaves ID 8 unisolated. G051 remains
+partial. This is tracker maintenance, with no new native read, capture, rendered
+icon result, cross-build equivalence or closure credit. No gap ID was added.
+
 2026-11-29 update: G207 is partial. The [public GS2 ledger slice](gs2-claim-ledger.md) connects selected published Linux delivery, reader, executor and cache claims to evidence IDs/manual questions and adds authored structural vectors. It introduces no native result or original-executed fixture; wider input/lifecycle scope remains open. All 426 IDs remain.
 
 2026-11-28 update: G053 is partial. Three selected early clients share a [conditional form-creation Interval write](../client-internals/early-form-timers-2026-11-09.md#selected-form-creation-interval-write); this does not identify the condition, enumerate all timer or idle-handler writes, or establish runtime cadence under it. The prior elapsed-frame lab remains separate; all 426 IDs remain.

@@ -357,8 +357,8 @@ issues unless the owner asks.
 ## 10. Compile pass rates vs runtime bites
 
 World / weapon corpus surveys grade **compilers** (strict vs legacy, GS1 lowering).
-They do not change a client's opcode set, slot rule or clock. Mode-split counts stay
-in those notes:
+They do not change a client's opcode set, slot rule or clock. Their historical mode-split counts remain
+in those notes; a separate retained selected-report refresh follows below:
 [../npc-library/gs2-weapon-corpus-2026-11-14.md](../npc-library/gs2-weapon-corpus-2026-11-14.md),
 [../npc-library/gs2-world-corpus-2026-11-12.md](../npc-library/gs2-world-corpus-2026-11-12.md),
 [../npc-library/gs2-strict-probes-2026-11-13.md](../npc-library/gs2-strict-probes-2026-11-13.md).
@@ -369,8 +369,58 @@ in those notes:
 | Strict mode below legacy on GS2 tiers | Strict rejects legacy constructs | — |
 | GS1 strict ≈ legacy | Lowering table, not strictness | Server / client command coverage |
 | Top GS1 breakers (`putexplosion`, `puthorse`, …) | No GS2 lowering | N/A to the opcode matrix |
-| Event casing splits (`onTimeOut`, …) | Source spelling | **§5** — runtime miss if lookup is exact |
+| Event casing splits (`onTimeOut`, …) | Source spelling only | See [§5’s selected case-insensitive matching evidence](#focus-build-matrix-g087-2026-11-25); lexical counts do not establish runtime misses |
 | GS1-only hard tiers | Pre-GS2 / mixed | Out of GS2 VM scope |
+
+### Retained selected-report refresh (2026-12-01)
+
+The corrected retained analysis selects **2,199 distinct side units** that were
+historically counted, conservatively classified as GS2, have both recorded GS2
+mode outcomes and have recorded legacy GS2 success. Their recorded strict
+outcomes are **2,045 successes and 154 failures**. This is a conditional
+distribution, not an overall compiler pass rate or a replacement denominator for
+the earlier world/weapon surveys. Evidence: `GS2-RETAINED-AGGREGATE-20261201`.
+**[lab][inf]**
+
+The spelling metric counts plain top-level lexical function-form candidates at
+statement boundaries, with a lower-case `on` prefix, outside comments and quoted
+strings. Unsupported or ambiguous lexical units are excluded. This is not a full
+parser, a census of all handlers or proof that a candidate was attached or ran.
+The historical heuristic representative/deduplication policy is retained; distinct
+side keys do not mean cryptographically unique raw programs or an exhaustive
+world census. Repeated occurrences of the same spelling within a side count once.
+Family unions count a side once per family; sides can occur in both families.
+**[lab][inf]**
+
+| Family / source spelling | Selected side units | Recorded strict success | Recorded strict failure |
+| --- | ---: | ---: | ---: |
+| Timeout family union | 511 | 452 | 59 |
+| `onTimeout` | 444 | 398 | 46 |
+| `onTimeOut` | 66 | 53 | 13 |
+| `ontimeout` | 1 | 1 | 0 |
+| Action-server-side family union | 454 | 441 | 13 |
+| `onActionServerside` | 258 | 255 | 3 |
+| `onActionServerSide` | 141 | 136 | 5 |
+| `onActionserverside` | 53 | 48 | 5 |
+| `onactionserverside` | 2 | 2 | 0 |
+
+The timeout union contains 423 client and 88 server sides; the action-server-side
+union contains 454 server sides. Do not add the family totals to obtain a corpus
+denominator. These are source-spelling associations with recorded whole-side
+outcomes, not evidence that casing caused any strict failure. **[lab][inf]**
+
+The historical compiler revision is unestablished. Historical result rows also
+lack per-side source-content digests: the corrected analysis binds currently
+retained selected text, not proof of identical bytes at historical compilation.
+The retained method review records twenty authored lexical/side-isolation
+controls passing; this publication checks the retained aggregate arithmetic and
+method receipts without a new corpus scan, compiler run or client execution.
+**[lab][inf]**
+
+Runtime interpretation remains with [§5's existing selected case-insensitive
+matching evidence](#focus-build-matrix-g087-2026-11-25), not these lexical counts.
+Historical content/build binding, broader corpus coverage and runtime conclusions
+remain open; G091 is partial. **[inf]**
 
 **Era-specific runtime (not a compile %):**
 

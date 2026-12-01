@@ -34,6 +34,9 @@ The conversion/store sequence has a local exception frame. This follow-up does n
 
 G050 remains partial: this answers the selected 2.22 normal conversion/range-check question, not the real service's text or item 0, the other two historical inputs, all paths or runtime behavior. The static receipt is indexed as `V222-SERVERWARP-PORT-BOUNDARY-20261128` in the [evidence index](../../docs/evidence-index.tsv). **[bin]**
 
+G409 tracks the same port-conversion subquestion and shares this bounded partial
+result. Its board reconciliation adds no separate finding or closure credit.
+
 ## What the writers send
 
 - GServer-v2: forwards the listserver's answer to `PLI_SERVERWARP` (41) as 178, unchanged, and only to clients from 2.1 on. The server's own code calls this a hack to let the new clients serverwarp.

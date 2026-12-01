@@ -33,6 +33,8 @@ The four corrected entries give stored letters only; argument conversion is sett
 | Settled | `toinventory` (`S`) and `replaceani` (`MM`) take their arguments as raw text: codes not expanded, quotes and spaces kept. A third `replaceani` argument stops the command and the rest of its line. Online, 2.05 runs `replaceani` only after server message 44 | [lab] (protocol/lab-appe-hostb-2026-11-20c.md#gs1-argument-conversion-on-205-e201); [lab] (protocol/lab-appe-hostb-2026-11-20d.md#replaceani-and-showimg-on-205-e201) |
 | Verdict | Verified on 2.05 rev 2. The best guess (the older descriptions are equivalent) is refuted: `M` letters convert differently in different commands | [lab] (protocol/lab-appe-hostb-2026-11-20d.md#replaceani-and-showimg-on-205-e201) |
 
+**Selected compiler distinction.** In the same exact 2.05 rev 2 input, `M` and `S` share a guarded string-storage branch and the usage label string; `R` uses a separate helper/result-storage path and label real. Before storage, the final-signature-letter path takes a diagnostic/failure path when the separator helper reports another comma unless that letter is `S`. This is a finite parser distinction, not complete comma/quote/nesting grammar or runtime coercion. The four-command labs above remain separate prior evidence [bin] (npc-library/gs1-signatures-205-followup.md#selected-compiler-distinction).
+
 ## 8.2.2 Name tables
 
 Several commands take a number that stands for a name. The table gives each name table with its index-to-name list [2.05][doc][srv] (npc-library/gs1-command-reference-205.md#name-tables; npc-library/gs1-reference-205.md#constants-doc).

@@ -489,3 +489,114 @@ def test_cli_chain_from_zelda_through_seihai(tmp_path):
     assert package.loads(packed.read_bytes())[0] == 'gmap'
     note = (ROOT / 'tools' / 'level-convert' / 'SEIHAI-FORMAT.md').read_text(encoding='utf-8')
     assert 'SEIHAI01' in note and '[inf]' in note
+
+
+def test_quoted_gmap_name_spaces_survive_rewrite(tmp_path):
+    text = ('GRMAP001\nWIDTH 3\nHEIGHT 1\nLEVELNAMES\n'
+            '" room.nw","room.nw ","room.nw"\nLEVELNAMESEND\n'
+            'LOADATSTART\n" room.nw"\n"room.nw "\nLOADATSTARTEND\n')
+    src, dst = tmp_path / 'names.gmap', tmp_path / 'rewritten.gmap'
+    src.write_bytes(text.encode('latin-1'))
+    expected = [[' room.nw', 'room.nw ', 'room.nw']]
+    assert gmapio.loads(src.read_bytes()).names == expected
+    assert convert.convert(src, dst) == []
+    loaded = gmapio.loads(dst.read_bytes())
+    assert loaded.names == expected
+    assert loaded.load_at_start == [' room.nw', 'room.nw ']
+    assert gmapio.dumps(loaded) == dst.read_bytes()
+
+
+def test_gmap_csv_preserves_quoted_bytes_and_trims_outer_space():
+    row = '  " room.nw "  ,  room.nw  ,"a""b,nw",""'
+    text = ('GRMAP001\nWIDTH 4\nHEIGHT 1\nLEVELNAMES\n'
+            + row + '\nLEVELNAMESEND\n')
+    loaded = gmapio.loads(text)
+    assert loaded.names == [[' room.nw ', 'room.nw', 'a"b,nw', '']]
+    assert gmapio.loads(gmapio.dumps(loaded)).names == loaded.names
+
+
+def test_exported_grid_names_with_internal_spaces_rebuild(tmp_path):
+    names = [['north room.nw', 'plain.nw', 'south  room.nw']]
+    src = tmp_path / 'original.gmap'
+    src.write_bytes(gmapio.dumps(gmapio.Gmap(3, 1, names)))
+    folder = tmp_path / 'exported'
+    assert convert.convert(src, folder) == []
+    # Export writes the index, not the referenced level files.
+    blob = levelio.dumps_level(base_level(), 'nw', [])
+    for name in names[0]:
+        (folder / name).write_bytes(blob)
+    rebuilt = tmp_path / 'rebuilt.gmap'
+    assert convert.convert(folder, rebuilt) == []
+    loaded = gmapio.loads(rebuilt.read_bytes())
+    assert (loaded.width, loaded.height, loaded.names) == (3, 1, names)
+
+
+def test_converter_preserves_existing_temp_named_sibling(tmp_path):
+    src, dst = tmp_path / 'source.gmap', tmp_path / 'output.gmap'
+    source = gmapio.dumps(gmapio.Gmap(1, 1, [['only.nw']]))
+    src.write_bytes(source)
+    dst.write_bytes(b'previous output')
+    unrelated = tmp_path / 'output.gmap.tmp'
+    unrelated.write_bytes(b'unrelated retained file')
+    assert convert.convert(src, dst) == []
+    assert gmapio.loads(dst.read_bytes()).names == [['only.nw']]
+    assert src.read_bytes() == source
+    assert unrelated.read_bytes() == b'unrelated retained file'
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        'output.gmap', 'output.gmap.tmp', 'source.gmap']
+
+
+def test_converter_failed_replace_preserves_files_and_cleans_temp(tmp_path, monkeypatch):
+    src, dst = tmp_path / 'source.gmap', tmp_path / 'output.gmap'
+    source = gmapio.dumps(gmapio.Gmap(1, 1, [['only.nw']]))
+    src.write_bytes(source)
+    dst.write_bytes(b'previous output')
+    unrelated = tmp_path / 'output.gmap.tmp'
+    unrelated.write_bytes(b'unrelated retained file')
+
+    def fail_replace(_source, _target):
+        raise OSError('authored replacement failure')
+
+    monkeypatch.setattr(Path, 'replace', fail_replace)
+    with pytest.raises(OSError, match='authored replacement failure'):
+        convert.convert(src, dst)
+    assert src.read_bytes() == source
+    assert dst.read_bytes() == b'previous output'
+    assert unrelated.read_bytes() == b'unrelated retained file'
+    assert sorted(p.name for p in tmp_path.iterdir()) == [
+        'output.gmap', 'output.gmap.tmp', 'source.gmap']
+
+
+def test_cli_output_io_error_is_not_reported_as_truncation(tmp_path):
+    src = tmp_path / 'source.gmap'
+    source = gmapio.dumps(gmapio.Gmap(1, 1, [['only.nw']]))
+    src.write_bytes(source)
+    blocker = tmp_path / 'not-a-directory'
+    blocker.write_bytes(b'existing unrelated file')
+    result = run(src, blocker / 'output.gmap')
+    assert result.returncode == 2
+    assert result.stderr.startswith('error: ')
+    assert 'Traceback' not in result.stderr
+    assert 'truncated:' not in result.stderr
+    assert src.read_bytes() == source
+    assert blocker.read_bytes() == b'existing unrelated file'
+
+
+@pytest.mark.parametrize('board', [
+    pytest.param(list(range(4096)), id='every-tile-id'),
+    pytest.param([4095] * 4096, id='long-single-runs'),
+    pytest.param([2048, 4095] * 2048, id='long-paired-runs'),
+])
+def test_full_range_boards_survive_text_binary_text_conversion(tmp_path, board):
+    level = base_level()
+    level.board = board
+    src = tmp_path / 'source.nw'
+    binary = tmp_path / 'binary.graal'
+    restored = tmp_path / 'restored.nw'
+    src.write_bytes(levelio.dumps_level(level, 'nw', []))
+    assert levelio.load_path(src, []).board == board
+    assert convert.convert(src, binary) == []
+    assert binary.read_bytes().startswith(b'GR-V1.03')
+    assert levelio.load_path(binary, []).board == board
+    assert convert.convert(binary, restored) == []
+    assert levelio.load_path(restored, []).board == board

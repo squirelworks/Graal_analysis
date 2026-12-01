@@ -205,7 +205,7 @@ def _placements_from_grid(grid):
         line = raw.strip()
         if not line or line.startswith('#'):
             continue
-        parts = line.split()
+        parts = line.split(maxsplit=2)
         if parts[0] == 'WIDTH' and len(parts) >= 2:
             width = _side(parts[1], 'WIDTH')
             continue
@@ -315,6 +315,15 @@ def _quote(name):
     return '"' + name.replace('"', '""') + '"'
 
 
+def _csv_field(chars):
+    # Trim whitespace outside quotes; quoted bytes belong to the file name.
+    start, end = 0, len(chars)
+    while start < end and not chars[start][1] and chars[start][0].isspace():
+        start += 1
+    while end > start and not chars[end - 1][1] and chars[end - 1][0].isspace():
+        end -= 1
+    return ''.join(ch for ch, _quoted in chars[start:end])
+
 def _split_csv(line):
     fields = []
     cur = []
@@ -325,23 +334,23 @@ def _split_csv(line):
         if in_quote:
             if ch == '"':
                 if i + 1 < len(line) and line[i + 1] == '"':
-                    cur.append('"')
+                    cur.append(('"', True))
                     i += 2
                     continue
                 in_quote = False
             else:
-                cur.append(ch)
+                cur.append((ch, in_quote))
         elif ch == '"':
             in_quote = True
         elif ch == ',':
-            fields.append(''.join(cur).strip())
+            fields.append(_csv_field(cur))
             cur = []
         else:
-            cur.append(ch)
+            cur.append((ch, in_quote))
         i += 1
     if in_quote:
         raise Truncated('LEVELNAMES quote is not closed')
-    tail = ''.join(cur).strip()
+    tail = _csv_field(cur)
     if line.rstrip().endswith(',') and tail == '':
         return fields
     fields.append(tail)

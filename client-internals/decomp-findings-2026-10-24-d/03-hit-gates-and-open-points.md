@@ -13,7 +13,7 @@ The hurt packet (40) handler checks the no-kill level flag, a per-player field t
 - `sparringzone` (NPC script command) sets a second level flag that lets a player in the editor or paused state be hurt; the "can be hurt" check is: not in hurt mode, not dead, not swimming, hearts above 0, and (normal play or that flag).
 
 ## Open
-See open-questions.tsv. Main ones: the per-player field in the hurt-packet path; bit 0x20's meaning; the remaining exact sword-argument/fallback comparisons (see the follow-up below); which other callers (bombs, arrows, baddies) use the hurt routine with which power; remaining hurt-packet cases beyond the selected guild/lab follow-up below; the gmap list's order and the timing of its update against the entry save; the end-of-respawn save; the entry rule in the 2.1 test builds; remaining lab confirmation beyond the selected cases below.
+See open-questions.tsv. Main ones: the per-player field in the hurt-packet path; bit 0x20's meaning; the remaining exact sword-argument/fallback comparisons (see the follow-up below); which other callers (bombs, arrows, baddies) use the hurt routine with which power; remaining hurt-packet cases beyond the selected guild/lab follow-up below; the gmap list's order and the timing of its update against the entry save; the end-of-respawn save; remaining entry-rule questions beyond the selected E315 test-build answer; remaining lab confirmation beyond the selected cases below.
 
 ## Existing sword-direction follow-up
 
