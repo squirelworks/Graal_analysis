@@ -300,7 +300,7 @@ board × count            one 64 × 64 board per layer, 13-bit codes as in → �
 | heights on the wire | no heights message was seen for a `HEIGHTS` level of either 1.04 or 1.05; which message, if any, carries them is open | [lab][srv] (formats/gr-v105-fuzz-2026-11-19.md#what-this-settles) |
 | older readers | the classic 2.x clients and the 2.22 `GraalEditor` do not know the magic | [bin] (formats/gr-v105-500r7.md#limits) |
 | repaired-server positive serve | native Linux 6.03r7 receives full-board 107 layers with raw headers and little-endian cells: two-layer upper board has 64 cells of tile 332 and 4032 empty; an explicit hole changes this to 63 and 4033, with (30,30) empty. RLE adds a layer with 16 cells of tile 333 and 4080 empty. Painted regions and the hole are visible; the separate parser/HUD, Wine and physical-return follow-up is described below | [lab] (formats/gr-v105-native603-2026-11-21.md#delivered-layers); [lab] (formats/gr-v105-native603-2026-11-21.md#drawing-and-session-observations) |
-| samples | no real on-disk `GR-V1.05` file is held; the two server backups searched hold none (→ §3.1.3.3) | [file] (formats/gr-v105-empty-tiles-2026-11-16.md#sample-hunt-limits) |
+| samples | historical standalone-file provenance remains open; decoded stock-produced cache bodies from authored levels and generated served fixtures do not settle that gate (→ §3.1.3.3) | [file] (formats/gr-v105-empty-tiles-2026-11-16.md#sample-hunt-limits) |
 
 The rules below give how the clients draw an injected `PLO_BOARDLAYER` (107). They were measured with the probe proxy on loopback, a bomb-count canary after each message [lab] (formats/gr-v105-fuzz-2026-11-19.md#plo_boardlayer-107-on-the-client-lab).
 
