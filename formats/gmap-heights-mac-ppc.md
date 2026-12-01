@@ -89,6 +89,15 @@ unopened setup helper.
 [bin] With an association, the pair is combined again as remainder plus quotient times the same stride to select a candidate-side collection slot. On the selected nonnull-slot path, the routine makes a conditional call on the receiver's prior stored pointer, stores the selected slot pointer into that receiver field, then calls another helper with the slot index and zero. Those calls alone do not establish destruction, ownership transfer or reference-count policy. Later field guards can call an unread postprocessor. A reverse iteration over another receiver-side collection copies the pair into each selected item's two fields and calls an item helper with the association.
 
 [inf] No direct store to the previously identified dimension or seed-buffer fields appears in this selected helper body. Its nested calls, earlier constructor calls and possible aliases remain unreviewed, so this does not prove final dimension values, null seed storage, immutable initialization or safe reuse. Association/class identity, pair units, lookup semantics, downstream helper effects, changed-dimension policy and runtime remain open. No original client was executed. G223 remains partial.
+### Selected 4.04r2 HEIGHTS record initialization
+
+[bin] A later static read in the same exact 4.04r2-labelled input binds the initializer used on the selected named `HEIGHTS` path. Input identity, mapped instruction windows and the clear import binding are retained under `MAC-PPC-404-HEIGHTS-INIT-20261201`. This is a per-level sample record, separate from the whole-gmap constructor and its seed buffer.
+
+[bin] After the existing name/index lookup, a nonnull record skips this initializer. The missing-record path allocates a new record, explicitly clears its source-link field and calls the initializer before the later numeric sample stores. A null source link, or a null backing pointer reached through it, takes a tail call to the imported `memset` with zero and a count of 324 bytes. That span is the same contiguous 81 four-byte sample cells later addressed as row times nine plus column. This establishes the selected fresh-record clear before supplied values are stored; it is not a reset on every named block, a short-file acceptance rule or a guarantee about final values after unread callees.
+
+[bin] The initializer's other branch, with both source pointers nonnull, performs nine outer by nine inner single-precision loads and stores. In four-byte-element indices, outer `i` and inner `j` select source `8*i + 520*j` and destination `i + 9*j`, for `i,j` from zero through eight. This is a selected strided copy, not proof of a particular physical grid size, source extent, coordinate units or interpolation/rendering behavior. The selected new-record caller described above clears the source link and therefore does not take this copy branch; other callers and source-link setup remain unbound.
+
+[inf] Complete numeric conversion, reused-record state, source lifetime/ownership, exceptional paths, final constructor effects, other builds and runtime behavior remain open. These observations do not settle the `RANDOMSEEDS` boundary, do not establish missing-cell defaults for the Windows input and do not transfer to v5's unopened setup helper. No client or authored input was executed. G223 remains partial.
 ## A v3 height writer
 
 [bin] A second body in shared v3 writes height data. It does the following:
@@ -229,6 +238,7 @@ paths, complete EOF/file validity and runtime acceptance remain open. No reader 
 - [x] ~~Bind the selected line-token builder and its boundary-trim predicate.~~ [Token construction](#selected-text-token-construction).
 - [x] ~~Bind selected in-memory header/remainder line acquisition and its empty-result condition.~~ [Input acquisition](#selected-in-memory-header-and-line-acquisition).
 - [ ] Establish the remaining text-record callees, mapping alphabet, complete numeric-domain/reader behavior and runtime acceptance separately.
+- [x] ~~Bind the selected 4.04r2 per-level `HEIGHTS` initializer and its new-record call.~~ [Finite initialization and copy branches](#selected-404r2-heights-record-initialization); reused/final state and runtime remain open.
 
 ## Evidence
 
