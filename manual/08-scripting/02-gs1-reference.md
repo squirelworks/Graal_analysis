@@ -334,6 +334,8 @@ Expressions resolve names through a table of functions and variables with numeri
 
 The seven families above have 36 exact compiled records / 35 distinct family/member spellings. The parser matches stored suffixes and exits on its first successful record: arrow `dx=663` shadows the duplicate `dx=664` vertical getter, with no builtin `dy` spelling. This replaces the documentation-order inference for the exact checked build → §8.2.5. Expression IDs are language identifiers, not binary addresses or serialized bytecode [bin] (npc-library/gs1-object-members-205r2.md#parser-binding).
 
+A selected exact-2.05r2 static path writes doubles for member IDs 600/601 after index bounds and ordinary finite value checks of zero inclusive to 64 exclusive. A node-757 caller is bound, but its parser construction remains unread. These IDs retain the earlier compus x/y mapping; this is neither a new runtime acceptance result nor a complete setter/collection-identity audit [bin] (npc-library/gs1-object-members-205r2.md#selected-numeric-member-write-path).
+
 **Settled question, formerly E#204: Writing to GS1 object members.** What writing to a GS1 object member does, and how the members change across builds, was open; a write-and-read-back scene on four builds settled the main part [lab] (protocol/lab-appe-hosta-2026-11-20.md#gs1-member-writes-e204).
 
 | Part | Discussion | Source |

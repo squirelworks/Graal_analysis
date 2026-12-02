@@ -347,7 +347,7 @@ These checks credit the named merged notes and manual carry, not whole research-
 - [x] **Link the exact 2.05r2 #p producer.** ~~Trace dispatch to its shared parameter list.~~ [Source](../npc-library/gs1-event-parameters-205r2.md) corrects callnpc delivery and retains queue/lifetime limits.
   - [ ] Extend event-parameter checks to nested contexts, scheduling, case/escaping, other event/source categories and builds; other E#203 field/format/render gaps remain.
 - [x] **Resolve E#204 checked-build name-to-ID mapping.** ~~Replace documentation-order inference.~~ [Source](../npc-library/gs1-object-members-205r2.md) preserves first-match duplicate arrow dx and bounded getter semantics.
-  - [ ] Extend object-member research to writes, fallback/scanner behavior, enum meanings, specialized getters and other builds.
+  - [ ] Extend the [selected numeric-member write paths](../npc-library/gs1-object-members-205r2.md#selected-numeric-member-write-path) to parser binding and other members; fallback/scanner behavior, enum meanings, specialized getters and other builds remain open.
 - [x] **Catalog the exact 2.05r2 outer message selectors.** ~~Extract outer membership and bounded effects.~~ [Source](../npc-library/gs1-message-codes-205r2.md) separates catalog coverage from runtime/helper semantics.
   - [x] ~~Complete E#203 field identities (#6/#a/#L).~~ [Field identities](../npc-library/gs1-message-codes-205r2.md#field-identities-a-l-e-and-a-positive-carry-control): #a account name, #L recorded level name, positive #6 carry control.
   - [ ] Trace the #E writer; quoted scanners, numeric formatting and downstream rendering remain.

@@ -234,3 +234,4 @@ FIRST-GRAAL-KNOCKBACK-20261202	windows	selected-exact-input-knockback-stores-con
 EARLY-NPC-FIELD-LENGTHS-20261202	windows	selected-two-client-static-npc-field-length-slice-and-continuation-review
 EARLY-COMPONENT-CONSUMER-20261202	windows	selected-two-client-static-component-consumer-and-direct-update-helper-review
 DEV-WRITER-EXTENSION-20261202	windows	selected-exact-generator-extension-result-normalization-and-comparison-static-review
+GS1-MEMBER-WRITES-20261202	windows	selected-exact-input-numeric-member-write-and-caller-static-review
