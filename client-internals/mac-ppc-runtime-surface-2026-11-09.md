@@ -110,6 +110,16 @@ These are packaged defaults. They say nothing about the hardware of any guest.
 - The send helper needs a ready state, polls for writability and sends once, again with no whole-buffer loop.
 - The symbolic names of these flags and error codes were not checked.
 
+### Selected v5 positive-count buffer update
+
+[bin] A further finite static read in the same shared-v5 input binds one caller of the single-send wrapper and the buffer helper reached from it. Fresh executable identity and selected mapped instructions were checked; exact Mach-O import metadata binds the memory operations named below. This is a caller-specific count-handling boundary. Evidence: MAC-PPC-V5-SEND-COUNT-20261202.
+
+[bin] After its object/state/helper-result and positive-buffer-length gates, the selected caller passes its buffer to the sender. Only a positive signed returned count reaches the buffer-update helper with that same buffer and count. A nonpositive result returns without this update call. There is no repeated send call in this selected caller body; that does not establish the program's scheduling or general retry policy.
+
+[bin] The buffer helper requires non-null storage, positive stored length and a positive supplied count. It caps the count to the stored length and computes the remainder by subtraction. With a positive remainder, it first calls an unreviewed preparation helper, then requests memmove of that many bytes from data plus the capped count back to data. It requests realloc to remainder plus one, writes a zero byte at the remainder position and stores the remainder as the new length. The no-remainder branch performs separate cleanup/counter handling and clears the buffer slot.
+
+[inf] These are selected copy/resize requests and explicit stores, not a guarantee that suffix contents are preserved successfully. Preparation, allocation-failure behavior, ownership, other callers, later scheduling, complete retry/delivery behavior and runtime observations remain open. The mission-acknowledgement question is separate and unchanged. G127 remains partial; no socket, client, network fixture or VM was run for this follow-up.
+
 ## Machine identity
 
 [bin] **What the match helper does.** In 4.04r2, 4.20r6 and v5, one helper does the following:
@@ -281,7 +291,7 @@ In v5, the GANI lookup does the following:
 ## Remaining work
 
 - [ ] Extend the [selected caller-argument sources](#selected-v5-context-caller-argument-sources) to upstream values, remaining caller policy and the initial refresh writer; runtime graphics remains separate.
-- [ ] Trace how callers handle a partial send, and how mission acknowledgements reach the wire.
+- [ ] Extend the [selected send-count buffer-update path](#selected-v5-positive-count-buffer-update) through preparation/allocation, scheduling and other callers; trace mission acknowledgements separately.
 - [ ] Extend the [selected record stores and payload boundary](#selected-v5-record-stores-and-payload-boundary) through the remaining constructor/delegated-helper semantics and tag/class bindings.
 - [x] ~~Open the routines that read and hash the machine-identity property.~~ [G129 result](mac-ppc-machine-identity-property.md).
 - [ ] Trace the full call graph from those routines into the login field builder.
