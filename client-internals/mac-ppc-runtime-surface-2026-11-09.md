@@ -77,6 +77,16 @@ If paletted textures are not supported and the forced-paletted preference is on,
 
 These are packaged defaults. They say nothing about the hardware of any guest.
 
+### Selected v5 context-caller argument sources
+
+[bin] A finite follow-up in the same shared-v5 input binds three direct calls from one selected routine: one to the fullscreen helper and two to the window helper. Fresh executable identity, the caller prefix and the selected call windows were checked. This is argument-source evidence for these sites, not a full caller or startup contract. Evidence: MAC-PPC-V5-CONTEXT-CALLER-20261202.
+
+[bin] At entry, the routine retains two incoming request values and derives an effective third value. A nonzero third input is retained; zero instead selects a field reached through a global pointer. The selected fullscreen call forwards the request pair and effective third value along with a prior helper result. The selected window calls pass a global object's field, a prior helper result and that same effective value. The helper output-holder address is supplied separately. These observations do not independently name every request, object or delegated helper.
+
+[bin] Selected continuations store the helper return in a field and test it for zero. That binds local branch behavior, not measured successful context creation or a visible frame. The first refresh used inside the fullscreen helper still comes from a separate global; the selected argument windows do not establish its runtime value. The diagnostic text saying zero Hz is not evidence that the first call actually used zero.
+
+[inf] Complete caller policy, upstream request values, the fallback field's meaning, initial refresh writers, additional fallback routes, other builds and runtime graphics remain open. No original client, context helper, window or VM was run for this follow-up. G126 remains partial.
+
 ## Transport wrappers
 
 [bin] **4.04r2.** These are socket wrappers, not the Graal frame parser.
@@ -270,7 +280,7 @@ In v5, the GANI lookup does the following:
 
 ## Remaining work
 
-- [ ] Open the callers of the context helpers and record the real arguments, including the first refresh value.
+- [ ] Extend the [selected caller-argument sources](#selected-v5-context-caller-argument-sources) to upstream values, remaining caller policy and the initial refresh writer; runtime graphics remains separate.
 - [ ] Trace how callers handle a partial send, and how mission acknowledgements reach the wire.
 - [ ] Extend the [selected record stores and payload boundary](#selected-v5-record-stores-and-payload-boundary) through the remaining constructor/delegated-helper semantics and tag/class bindings.
 - [x] ~~Open the routines that read and hash the machine-identity property.~~ [G129 result](mac-ppc-machine-identity-property.md).

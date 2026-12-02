@@ -5936,3 +5936,4 @@ npc-library/gs1-object-members-205r2.md	GS1-MEMBER-WRITES-20261202	Owner-held ev
 npc-library/gs1-message-codes-205r2.md	GS1-NUMERIC-WRAPPER-20261202	Owner-held evidence identifier for selected numeric formatter-wrapper review; metadata only, not a script token or whole-source exemption.
 client-internals/mac-ppc-runtime-surface-2026-11-09.md	MAC-PPC-V5-RECORDS-20261202	Owner-held evidence identifier for selected record-store and payload-boundary review; metadata only, not an opcode or whole-source exemption.
 client-internals/macos-v5-animation-group-lifecycle.md	MAC-PPC-V5-ENDPOINTS-20261202	Owner-held evidence identifier for selected endpoint-predicate review; metadata only, not a grammar token or whole-source exemption.
+client-internals/mac-ppc-runtime-surface-2026-11-09.md	MAC-PPC-V5-CONTEXT-CALLER-20261202	Owner-held evidence identifier for selected context-caller review; metadata only, not an API argument or whole-source exemption.
