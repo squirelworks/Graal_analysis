@@ -240,3 +240,4 @@ MAC-PPC-V5-RECORDS-20261202	macos	selected-same-input-record-initializer-stores-
 MAC-PPC-V5-ENDPOINTS-20261202	macos	selected-same-input-gani-helper-endpoint-byte-predicate-static-review
 MAC-PPC-V5-CONTEXT-CALLER-20261202	macos	selected-same-input-context-helper-caller-argument-and-result-static-review
 MAC-PPC-V5-SEND-COUNT-20261202	macos	selected-same-input-send-count-buffer-update-and-import-metadata-static-review
+MAC-PPC-V5-RANGE-REQUEST-20261202	macos	selected-same-input-endpoint-to-range-construction-request-static-review

@@ -5938,3 +5938,4 @@ client-internals/mac-ppc-runtime-surface-2026-11-09.md	MAC-PPC-V5-RECORDS-202612
 client-internals/macos-v5-animation-group-lifecycle.md	MAC-PPC-V5-ENDPOINTS-20261202	Owner-held evidence identifier for selected endpoint-predicate review; metadata only, not a grammar token or whole-source exemption.
 client-internals/mac-ppc-runtime-surface-2026-11-09.md	MAC-PPC-V5-CONTEXT-CALLER-20261202	Owner-held evidence identifier for selected context-caller review; metadata only, not an API argument or whole-source exemption.
 client-internals/mac-ppc-runtime-surface-2026-11-09.md	MAC-PPC-V5-SEND-COUNT-20261202	Owner-held evidence identifier for selected send-count buffer review; metadata only, not a wire field or whole-source exemption.
+client-internals/macos-v5-animation-group-lifecycle.md	MAC-PPC-V5-RANGE-REQUEST-20261202	Owner-held evidence identifier for selected range-request review; metadata only, not an index convention or whole-source exemption.

@@ -128,7 +128,9 @@ The public 2.1.0.0 image uses the same direction count: a step starts at four ro
 WAIT adds duration to an existing group. PLAYSOUND stores a resource reference, the current duration and two default fields; both optional numeric arguments must exist to replace those defaults. These storage observations do not prove units, scheduling, audible playback or rendering. SCRIPT collects text through SCRIPTEND or end of input; this loader body does not run an interpreter. Native runtime acceptance, full placement grammar, numeric/tokenizer helpers and GS1/GS2 execution remain untested here. [bin] (client-internals/macos-v5-animation-group-lifecycle.md)
 
 
-A selected helper before shared-v5 GANI comparisons scans both endpoints for source bytes whose low seven bits equal 32, matching in-range byte values 32 and 160. It passes candidate positions to an unread extraction delegate; final returned-string behavior, fallback state, tokenization, quoting, encoding, numeric conversion and runtime remain open [bin] (client-internals/macos-v5-animation-group-lifecycle.md#selected-endpoint-byte-predicate).
+A selected helper before shared-v5 GANI comparisons scans both endpoints for source bytes whose low seven bits equal 32, matching in-range byte values 32 and 160 [bin] (client-internals/macos-v5-animation-group-lifecycle.md#selected-endpoint-byte-predicate).
+
+Its range delegate adjusts negative start and excessive end, clears the output slot and forwards a construction request only when end minus start is positive. The next construction helper is unread; copied/returned text, fallback state, ownership, encoding, tokenization, numeric conversion and runtime remain open [bin] (client-internals/macos-v5-animation-group-lifecycle.md#selected-extraction-range-request).
 
 ## 3.3.8 Direct symbolic placement evidence
 
