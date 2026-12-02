@@ -162,9 +162,19 @@ Any other number takes a default path that builds a string.
 [inf] These numbers belong to the helper. They are not published script event ids or wire codes.
 
 **[inf] What is not known.**
-- The record layout and what the tags mean.
+- The remaining record layout and tag meanings beyond the [selected explicit stores](#selected-v5-record-stores-and-payload-boundary).
 - Whether the records come from GS1, GS2 or Flash. The executable has both `TGraalScript` and `TFlash` type names, and that is only a lead.
 - Whether any of this runs.
+
+### Selected v5 record stores and payload boundary
+
+[bin] A further finite static read follows two record-initialization helpers and the payload processor called by the selected bridge in the same shared v5 PowerPC input. Fresh executable identity checks match the earlier study, and the selected mapped instructions reach their normal returns. This does not authenticate the archive's release labels. Evidence: MAC-PPC-V5-RECORDS-20261202.
+
+[bin] Both helpers store the low byte of an incoming integer at relative record byte 0. One writes marker zero at byte 1 and zeroes the two four-byte words beginning at bytes 8 and 12. The other writes marker one at byte 1 and stores an incoming floating argument as a double beginning at byte 8. These are explicit in-memory stores, not a complete serialized record format. Both first call the same unreviewed helper with the member address at byte 4; its type and effects, padding, allocation extent, ownership and lifetime remain open.
+
+[bin] The selected payload processor gates its delegated processing call on a non-null input, a positive nested integer, a non-null output argument and a nonzero result from another helper. On that path it sets up temporary work state and supplies that state and fixed arguments to a further processor. The full body and tail were read through the normal return, but these delegated helpers' meanings and effects were not established.
+
+[inf] The floating initializer's incoming value is not independently bound to a specific call-site value by the recovered caller pseudocode. The prior collection-size patch is separate evidence, not proof of that initial value. Record-tag/opcode meanings, class or language identity, complete construction/finalization, exception behavior and runtime execution remain open. These paths do not identify GS1, GS2 or Flash merely from numeric tags or nearby type names. G128 remains partial; no original client, event or script was executed.
 
 ## Where resources go
 
@@ -262,7 +272,7 @@ In v5, the GANI lookup does the following:
 
 - [ ] Open the callers of the context helpers and record the real arguments, including the first refresh value.
 - [ ] Trace how callers handle a partial send, and how mission acknowledgements reach the wire.
-- [ ] Open the record constructor and payload processor behind the v5 event-name bridge.
+- [ ] Extend the [selected record stores and payload boundary](#selected-v5-record-stores-and-payload-boundary) through the remaining constructor/delegated-helper semantics and tag/class bindings.
 - [x] ~~Open the routines that read and hash the machine-identity property.~~ [G129 result](mac-ppc-machine-identity-property.md).
 - [ ] Trace the full call graph from those routines into the login field builder.
 
