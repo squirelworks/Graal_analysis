@@ -30,14 +30,21 @@ sound fields do not prove scheduling, units, audible playback or rendering.
 returns text. The opened loader body does not execute an interpreter.
 This is not evidence that GS1 or GS2 ran successfully.
 
+## Selected endpoint-byte predicate
+
+[bin] A further finite static read in the same shared-v5 input opens one helper used before selected GANI line comparisons. Fresh executable identity matches the earlier study, and the complete selected helper was mapped and read. This adds an endpoint-scan rule, not a complete preprocessing or grammar contract. Evidence: MAC-PPC-V5-ENDPOINTS-20261202.
+
+[bin] The helper scans forward and backward using the same predicate: the examined byte's low seven bits must equal 32. For an in-range source byte, that matches exactly byte values 32 and 160. The forward position advances and the backward position retreats on a match. This is not a general whitespace-less-than-or-equal-to-space test or a lowercase conversion.
+
+[bin] The helper then delegates using the original source and candidate positions: the first position minus one and the remaining backward position are passed onward. The delegated helper's extraction/count conventions and the fallback-state cell used outside the selected source range have not been bound here. The scan therefore does not by itself prove which string is returned or removed, including for empty input. Tokenization, quoting, comments, encoding, numeric conversion and runtime acceptance remain open; G132 stays partial. No original client or authored line was executed.
+
 ## Limits and decisive next test
 
 - [ ] Observe one unchanged-loader positive control reach consumption and a
   successful return before testing incomplete groups with authored fixtures.
 - [ ] Compare a complete one-direction group with one missing its terminator,
   keeping loader return, retained group state and rendering as separate results.
-- [ ] Trace tokenizer and numeric helpers before defining quoting, comments,
-  exact numeric conversions or malformed-input compatibility.
+- [ ] Bind the extraction delegate beyond the [selected endpoint predicate](#selected-endpoint-byte-predicate), then trace tokenizer and numeric helpers before defining quoting, comments, exact numeric conversions or malformed-input compatibility.
 
 The original placement grammar, actor tables, timing/playback consumers and v6
 implementation remain outside this result. No reproduction implementation,
