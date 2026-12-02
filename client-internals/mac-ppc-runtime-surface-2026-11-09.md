@@ -196,6 +196,16 @@ Any other number takes a default path that builds a string.
 
 [inf] The floating initializer's incoming value is not independently bound to a specific call-site value by the recovered caller pseudocode. The prior collection-size patch is separate evidence, not proof of that initial value. Record-tag/opcode meanings, class or language identity, complete construction/finalization, exception behavior and runtime execution remain open. These paths do not identify GS1, GS2 or Flash merely from numeric tags or nearby type names. G128 remains partial; no original client, event or script was executed.
 
+### Selected output-constructor stores
+
+[bin] A further same-input read follows the selected output constructor through its normal return. The recorded function-index extent ended mid-body, so the bounded continuation was included before interpreting the store sequence. Fresh executable identity checks match the shared v5 study; archive release labels remain unauthenticated. Evidence: MAC-PPC-V5-CONSTRUCTOR-20261202.
+
+[bin] On the selected normal path, three calls supply a literal size request of 16 to the same unread helper, pass each result to another helper and store the resulting pointers in three receiving-object slots. One is the slot used by the previously traced caller's append/count paths. Separate requests of 28 and 116 precede two other pointer stores. The latter nested object receives a back-reference to the receiving object and three explicit zero words; one of those words is subsequently explicitly set to one. These are observed arguments and stores, not proof of allocation success, collection types or ownership.
+
+[bin] The constructor also explicitly zeroes a word that the selected caller later explicitly sets to one after the constructor call. These are separate ordered stores, not a guaranteed final state: delegated calls may affect the object. Other visible initialization includes further zero stores and a helper-returned floating value stored as a double; that value's meaning is unbound.
+
+[inf] No later direct store in the selected normal body replaces the early pointer stores, but effects through helpers and aliases remain open. This does not establish complete defaults, object extent, padding, type or language identity, allocation/ownership/lifetime, finalization, exception recovery or runtime behavior. G128 remains partial.
+
 ## Where resources go
 
 [bin] **v3: 3D files by extension.** A helper builds paths under `levels3d` and chooses a subfolder from the file extension:
@@ -292,7 +302,7 @@ In v5, the GANI lookup does the following:
 
 - [ ] Extend the [selected caller-argument sources](#selected-v5-context-caller-argument-sources) to upstream values, remaining caller policy and the initial refresh writer; runtime graphics remains separate.
 - [ ] Extend the [selected send-count buffer-update path](#selected-v5-positive-count-buffer-update) through preparation/allocation, scheduling and other callers; trace mission acknowledgements separately.
-- [ ] Extend the [selected record stores and payload boundary](#selected-v5-record-stores-and-payload-boundary) through the remaining constructor/delegated-helper semantics and tag/class bindings.
+- [ ] Extend the [selected record stores and payload boundary](#selected-v5-record-stores-and-payload-boundary) beyond the [selected constructor stores](#selected-output-constructor-stores) into delegated-helper semantics and tag/class bindings.
 - [x] ~~Open the routines that read and hash the machine-identity property.~~ [G129 result](mac-ppc-machine-identity-property.md).
 - [ ] Trace the full call graph from those routines into the login field builder.
 
