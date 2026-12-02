@@ -155,6 +155,14 @@ loading or other generation helpers, nor that arbitrary input names are retained
 Dynamic stream effects, merge correctness, exception paths and native file output
 remain open. No generator was executed for this follow-up. **[bin]**
 
+## Selected writer extension comparison
+
+A further finite static audit of the same exact level-generator input follows the serializer's extension-selection call chain. Fresh executable and literal checks match the retained input; each byte of the selected extension, lowercase and whole-string-comparison helper spans was also matched to that executable. Evidence: DEV-WRITER-EXTENSION-20261202. **[file][bin]**
+
+After its non-null output-argument gate, the selected serializer obtains the current name's extension through a helper, converts ASCII uppercase letters in that result to lowercase, and compares the complete resulting string with `.nw`. Equality selects the previously described text writer and bypasses the classic branch. A different result enters the already described branch requesting output of the eight-byte `GR-V1.03` signature. The new observation is the explicit ASCII normalization and whole-result comparison, not a new format-support finding. **[bin]**
+
+This comparison does not establish arbitrary path parsing, Unicode case folding, global filename equivalence, name preservation, complete serialization or successful stream/file output. Its scope is the selected extension-result dispatch in this writer; G339 remains partial. No original program or authored filename was executed. **[bin]**
+
 ## Selected text-board construction
 
 The selected `.nw` serializer branch reaches a separate text writer in the

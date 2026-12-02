@@ -5931,3 +5931,4 @@ version-profiles/matrix/rules-1st-graal.md	FIRST-GRAAL-SWORD-EDGES-20261202	Owne
 version-profiles/matrix/rules-1st-graal.md	FIRST-GRAAL-KNOCKBACK-20261202	Owner-held evidence identifier for selected knockback store/consumer review; metadata only, not a field or whole-source exemption.
 client-internals/gserv-125-127-builds.md	EARLY-NPC-FIELD-LENGTHS-20261202	Owner-held evidence identifier for selected NPC field-length review; metadata only, not a field or whole-source exemption.
 client-internals/gserv-125-127-builds.md	EARLY-COMPONENT-CONSUMER-20261202	Owner-held evidence identifier for selected component consumer review; metadata only, not a field or whole-source exemption.
+tools/classic-tools/developer-component-2001.md	DEV-WRITER-EXTENSION-20261202	Owner-held evidence identifier for selected writer extension comparison; metadata only, not a filename or whole-source exemption.
