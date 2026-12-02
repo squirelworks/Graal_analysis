@@ -350,7 +350,7 @@ These checks credit the named merged notes and manual carry, not whole research-
   - [ ] Extend the [selected numeric-member write paths](../npc-library/gs1-object-members-205r2.md#selected-numeric-member-write-path) to parser binding and other members; fallback/scanner behavior, enum meanings, specialized getters and other builds remain open.
 - [x] **Catalog the exact 2.05r2 outer message selectors.** ~~Extract outer membership and bounded effects.~~ [Source](../npc-library/gs1-message-codes-205r2.md) separates catalog coverage from runtime/helper semantics.
   - [x] ~~Complete E#203 field identities (#6/#a/#L).~~ [Field identities](../npc-library/gs1-message-codes-205r2.md#field-identities-a-l-e-and-a-positive-carry-control): #a account name, #L recorded level name, positive #6 carry control.
-  - [ ] Trace the #E writer; quoted scanners, numeric formatting and downstream rendering remain.
+  - [ ] Trace the #E writer and extend the [selected numeric wrapper](../npc-library/gs1-message-codes-205r2.md#selected-numeric-formatter-wrapper) into downstream formatting; quoted scanners and rendering remain open.
 - [x] **Settle E#200 for the checked original 2.05 revision 2.** ~~Resolve the conflicting truth threshold.~~ [Source](../npc-library/gs1-condition-truth-205r2.md) separates zero/nonzero execution, name parsing and constant-comparison folding.
   - [x] ~~Extend condition checks to other builds.~~ [Per-build note](../npc-library/gs1-per-build-2026-11-13.md#conditions-bare-numbers-are-flag-names): bare numbers are false in 1.41r1 to 2.31; constant comparisons are 0 before 2.17.
   - [ ] Nonfinite/malformed values, aliases/precedence and named-flag collisions.

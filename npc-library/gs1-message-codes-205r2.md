@@ -101,6 +101,14 @@ The received ownership-assignment fragment is not used to claim a receiver contr
 
 Evidence `W2052-FIELD6-INDEPENDENT-20261109` and `W2052-FIELD6-SEMANTIC-20261109` resolve to the actual sanitized corroboration receipt, SHA-256 `0a74e6b93a6a7646a151551526172a3aa703383e4b126c9921a22bd15d329e2b`. The publisher matched that document; exact original input matching and native observations are researcher-supplied. Raw instructions, addresses, code, carrier retrieval paths and original assets remain private. Appendix E#203 remains partial for other field identities, scanners, formatting, selectors and rendering.
 
+## Selected numeric formatter wrapper
+
+A further bounded static read follows the exact same 2.05r2 input's `#v` selector to its first numeric formatter wrapper. Fresh executable identity, selector-table mapping, complete wrapper instructions and the selected data constants were checked. The recursive argument expansion and numeric evaluation described above are prior findings; this follow-up narrows the first formatting decision. Evidence: GS1-NUMERIC-WRAPPER-20261202. **[bin]**
+
+For an ordinary finite input, the wrapper compares its absolute magnitude with the stored double constant represented as 0.0001. Strictly below that threshold it selects the one-character ASCII literal `0`. Equality and larger magnitudes take the other branch, which reloads the original value and forwards it in an extended floating representation to a downstream formatter. This is a selected native branch rule, not observed rendered output. **[bin]**
+
+The downstream formatter receives fixed request arguments, but their interpretation as precision, decimal places or notation has not been established here. Full numeric formatting, locale, nonfinite inputs, exceptional paths, glyph rendering and original-client runtime results remain open. The `#E` writer and quoted scanners remain separate unresolved questions. G210 remains partial. No original client or authored numeric input was executed. **[bin]**
+
 ## Field identities: #a, #L, #E and a positive carry control
 
 Static records GRAAL-GS1-FIELD-A-L-20261109-01, GS1-FIELD-A-L-VERIFY-205R2-20261109-02 and GS1-FIELD-E-205R2-20261109-01, with runtime records GS1-FIELD-RUNTIME-205R2-20261109-02 and -03 and GS1-CARRY-CONTROL-205R2-20261109-01, all for the same 2.05r2 executable. Writer chains are static; each runtime control is a single case.

@@ -5933,3 +5933,4 @@ client-internals/gserv-125-127-builds.md	EARLY-NPC-FIELD-LENGTHS-20261202	Owner-
 client-internals/gserv-125-127-builds.md	EARLY-COMPONENT-CONSUMER-20261202	Owner-held evidence identifier for selected component consumer review; metadata only, not a field or whole-source exemption.
 tools/classic-tools/developer-component-2001.md	DEV-WRITER-EXTENSION-20261202	Owner-held evidence identifier for selected writer extension comparison; metadata only, not a filename or whole-source exemption.
 npc-library/gs1-object-members-205r2.md	GS1-MEMBER-WRITES-20261202	Owner-held evidence identifier for selected numeric-member write review; metadata only, not an opcode or whole-source exemption.
+npc-library/gs1-message-codes-205r2.md	GS1-NUMERIC-WRAPPER-20261202	Owner-held evidence identifier for selected numeric formatter-wrapper review; metadata only, not a script token or whole-source exemption.
