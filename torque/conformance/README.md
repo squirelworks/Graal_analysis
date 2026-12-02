@@ -176,6 +176,24 @@ its own VM overlays and work folder, so it can share a lab host with them. A
 new board answer becomes a case (or a changed expectation) in a PR here; a
 case that turns up something new becomes a board row.
 
+### Comparing RGB in retained screenshots
+
+On the lab host, select the same visible patch in two same-size `shot.ppm`
+frames. For example, compare an area wholly inside the same sky face,
+clear of the horizon fog, seams, and UI. Confirm that both clients loaded
+the face before treating a difference as sky colour evidence.
+
+```sh
+python tools/conformance/compare_rgb.py reference/shot.ppm candidate/shot.ppm --region 0.4 0.1 0.6 0.2
+```
+
+Supply the crop as left, top, right, and bottom fractions of the full frame.
+The coordinates above are an example. Use a separately verified crop for
+each capture pair. JSON reports the crop and pixel count, median RGB and
+dominant RGB of each patch, and candidate minus reference RGB medians. A
+low dominant fraction can indicate that the patch spans multiple colours.
+The comparison uses the raw 8-bit channels and leaves case verdicts unchanged.
+
 ## Cases so far
 
 Single-client cases on the rows our server and renderer rely on: entry and

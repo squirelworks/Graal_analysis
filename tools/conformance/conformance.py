@@ -303,13 +303,17 @@ def read_ppm(path: Path) -> tuple[int, int, bytes]:
             i = data.index(b"\n", i) + 1
             continue
         j = i
-        while not data[j:j + 1].isspace():
+        while j < len(data) and not data[j:j + 1].isspace():
             j += 1
+        if j == len(data):
+            raise ValueError("short PPM header")
         parts.append(data[i:j])
         i = j
     if parts[0] != b"P6" or int(parts[3]) != 255:
         raise ValueError("not an 8-bit binary PPM")
     w, h = int(parts[1]), int(parts[2])
+    if w <= 0 or h <= 0:
+        raise ValueError("invalid PPM dimensions")
     pix = data[i + 1:i + 1 + w * h * 3]
     if len(pix) != w * h * 3:
         raise ValueError("short PPM")
