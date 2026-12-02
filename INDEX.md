@@ -387,7 +387,7 @@ When you add a note, add a line for it here in the same pull request.
 - [Gmap terrain: stock LCG and height roles](tools/generators-222/gmap-terrain-stock-2026-11-16.md) — Delphi LCG in TerrainGenerator.exe; HEIGHTMAP/RANDOMSEEDS roles; 65×65 vs 9×9.
 - [Four Windows 2.05 rev 2 GS1 signatures](npc-library/gs1-signatures-205-followup.md) — stored letters, prior four-command runtime labs and selected compiler storage/separator distinctions; complete grammar and general coercion remain open.
 - [Exact 2.05r2 event parameters](npc-library/gs1-event-parameters-205r2.md): #p producer, actor-shared pending text and empty-parameter calls.
-- [Exact 2.05r2 object-member bindings](npc-library/gs1-object-members-205r2.md): explicit suffixes, duplicate arrow dx and bounded getter controls.
+- [Exact 2.05r2 object-member bindings](npc-library/gs1-object-members-205r2.md): explicit suffixes, duplicate arrow dx, bounded getter controls and selected guarded numeric-member writes; parser/runtime scope qualified.
 - [GS2 and GS1 in three playerworld script sets](npc-library/gs2-world-corpus-2026-11-12.md): historical aggregates separated from current form support and selected own-VM object/numeric/member assertions; broader host/native acceptance and E#207 remain open.
 - [What GS2 weapon scripts ask of a 4.x to 6.x client](npc-library/gs2-weapon-corpus-2026-11-14.md): events, commands, opcodes and `player` members in 1,302 compiled weapon client parts from a 2007 and a 2018 world, what `onWeaponFired` does, what graal-client-repro (#359) still lacks, and a seven-step implementation order; aggregates only.
 - [Exact 2.05r2 message-code catalog](npc-library/gs1-message-codes-205r2.md): bounded selector contract and runtime controls; E#203 remains partial.
