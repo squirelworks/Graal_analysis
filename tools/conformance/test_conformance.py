@@ -188,6 +188,15 @@ def test_colour_fraction(tmp_path):
     ppm(p, 100, 100, (10, 10, 10), (0, 0, 50, 100), (220, 0, 0))
     assert abs(cf.colour_fraction(p, (220, 0, 0), 30) - 0.5) < 0.02
     assert cf.colour_fraction(p, (0, 255, 0), 30) == 0.0
+    assert cf.colour_fraction(p, (220, 0, 0), 30, (0.5, 0, 1, 1)) == 0.0
+    assert cf.colour_fraction(p, (220, 0, 0), 30, (0, 0, 0.5, 1)) == 1.0
+
+    p.rename(tmp_path / "shot.ppm")
+    check = cf.Check(id="roi", kind="pixel", colour=(220, 0, 0), tol=30,
+                     min_fraction=0.25, region=(0.5, 0, 1, 1))
+    ok, detail = cf.observe(check, tmp_path)
+    assert ok is False
+    assert str(check.region) in detail
 
 
 def test_hue_fraction(tmp_path):

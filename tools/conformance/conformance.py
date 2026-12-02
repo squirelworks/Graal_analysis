@@ -73,7 +73,7 @@ class Check:
     count: int = 1         # blobs: at least this many separate regions
     client: int = 1        # which client's artefacts (2: the second client of a two-client case)
     against: str = ""      # diff: the baseline case whose screenshot this one is compared with
-    region: tuple = (0.0, 0.0, 1.0, 1.0)   # diff: x0, y0, x1, y1 as fractions of the screen
+    region: tuple = (0.0, 0.0, 1.0, 1.0)   # pixel/hue/diff: x0, y0, x1, y1 as fractions of the screen
     note: str = ""
 
 
@@ -134,6 +134,11 @@ def load_case(path: Path) -> Case:
                 min_pixels=int(c.get("min_pixels", 40)), count=int(c.get("count", 1)),
                 client=int(c.get("client", 1)), against=c.get("against", ""),
                 region=tuple(float(v) for v in c.get("region", (0.0, 0.0, 1.0, 1.0)))))
+            if c["kind"] == "pixel":
+                region = checks[-1].region
+                if len(region) != 4 or not (0 <= region[0] < region[2] <= 1
+                                            and 0 <= region[1] < region[3] <= 1):
+                    raise CaseError(f"{path.name}: check {c['id']}: invalid pixel region")
             if c["kind"] == "hue" and (len(checks[-1].colour) != 3 or len(checks[-1].region) != 4):
                 raise CaseError(f"{path.name}: check {c['id']}: a hue check needs a colour and a 4-value region")
             if c["kind"] == "diff" and (not checks[-1].against or len(checks[-1].region) != 4):
@@ -311,15 +316,18 @@ def read_ppm(path: Path) -> tuple[int, int, bytes]:
     return w, h, pix
 
 
-def colour_fraction(path: Path, rgb: tuple, tol: int) -> float:
+def colour_fraction(path: Path, rgb: tuple, tol: int,
+                    region: tuple = (0.0, 0.0, 1.0, 1.0)) -> float:
     w, h, pix = read_ppm(path)
+    x0, y0, x1, y1 = (int(region[0] * w), int(region[1] * h),
+                      int(region[2] * w), int(region[3] * h))
     r0, g0, b0 = rgb
     hit = 0
     n = 0
     # Every second pixel of every second row is plenty for a solid colour.
-    for y in range(0, h, 2):
+    for y in range(y0, y1, 2):
         row = y * w * 3
-        for x in range(0, w * 3, 6):
+        for x in range(x0 * 3, x1 * 3, 6):
             r, g, b = pix[row + x], pix[row + x + 1], pix[row + x + 2]
             n += 1
             if abs(r - r0) <= tol and abs(g - g0) <= tol and abs(b - b0) <= tol:
@@ -464,8 +472,9 @@ def observe(check: Check, rundir: Path, exe: str = "") -> tuple[bool | None, str
         shot = rundir / "shot.ppm"
         if not shot.exists():
             return None, "no screenshot"
-        f = colour_fraction(shot, check.colour, check.tol)
-        return f >= check.min_fraction, f"{f:.4f} of the screen within {check.tol} of {check.colour}"
+        f = colour_fraction(shot, check.colour, check.tol, check.region)
+        area = "the screen" if check.region == (0.0, 0.0, 1.0, 1.0) else str(check.region)
+        return f >= check.min_fraction, f"{f:.4f} of {area} within {check.tol} of {check.colour}"
     if check.kind == "alive":
         tasks = _read(rundir, "tasks.txt")
         if tasks is None:
