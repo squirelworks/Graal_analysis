@@ -36,7 +36,17 @@ This is not evidence that GS1 or GS2 ran successfully.
 
 [bin] The helper scans forward and backward using the same predicate: the examined byte's low seven bits must equal 32. For an in-range source byte, that matches exactly byte values 32 and 160. The forward position advances and the backward position retreats on a match. This is not a general whitespace-less-than-or-equal-to-space test or a lowercase conversion.
 
-[bin] The helper then delegates using the original source and candidate positions: the first position minus one and the remaining backward position are passed onward. The delegated helper's extraction/count conventions and the fallback-state cell used outside the selected source range have not been bound here. The scan therefore does not by itself prove which string is returned or removed, including for empty input. Tokenization, quoting, comments, encoding, numeric conversion and runtime acceptance remain open; G132 stays partial. No original client or authored line was executed.
+[bin] The helper then delegates using the original source and candidate positions: the first position minus one and the remaining backward position are passed onward. The selected delegate's range/count requests are now traced in the [range-request follow-up](#selected-extraction-range-request); the fallback-state cell used outside the selected source range remains unbound. The scan therefore does not by itself prove which string is returned or removed, including for empty input. Tokenization, quoting, comments, encoding, numeric conversion and runtime acceptance remain open; G132 stays partial. No original client or authored line was executed.
+
+## Selected extraction range request
+
+[bin] A further finite read of the same verified input opens the immediate extraction delegate and follows its selected body through the normal return. This binds how the candidate positions become a construction request, without assigning semantics to its next delegated helper. Evidence: MAC-PPC-V5-RANGE-REQUEST-20261202.
+
+[bin] The delegate replaces a negative signed start with zero and caps an end above the stored descriptor length to that length. It clears the output slot, then computes end minus start. Only a positive result reaches the unreviewed construction helper, with the source-data pointer advanced by the adjusted start and that result supplied as the requested count. A nonpositive result skips that construction call. These are the selected argument and store operations, not a universal index-domain or returned-text contract.
+
+[bin] The preceding endpoint helper supplies first-position-minus-one and the backward position as start and end. When these positions are in range and unchanged by the selected clamps, the requested count is last minus first plus one. This identifies an endpoint-derived count rather than treating the final argument as an independent requested byte count.
+
+[inf] Actual copying and returned contents, construction/allocation behavior, ownership, aliases, fallback state, encoding, tokenization, numeric conversion and runtime acceptance remain open. The selected helper also changes shared state whose purpose is not established by this pass. G132 remains partial; no original client or authored text was executed.
 
 ## Limits and decisive next test
 
@@ -44,7 +54,7 @@ This is not evidence that GS1 or GS2 ran successfully.
   successful return before testing incomplete groups with authored fixtures.
 - [ ] Compare a complete one-direction group with one missing its terminator,
   keeping loader return, retained group state and rendering as separate results.
-- [ ] Bind the extraction delegate beyond the [selected endpoint predicate](#selected-endpoint-byte-predicate), then trace tokenizer and numeric helpers before defining quoting, comments, exact numeric conversions or malformed-input compatibility.
+- [ ] Bind returned-text construction beyond the [selected range request](#selected-extraction-range-request), then trace tokenizer and numeric helpers before defining quoting, comments, exact numeric conversions or malformed-input compatibility.
 
 The original placement grammar, actor tables, timing/playback consumers and v6
 implementation remain outside this result. No reproduction implementation,
