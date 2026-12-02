@@ -61,6 +61,8 @@ The table lists every open entry with its outlook and a one-line best guess, so 
 | E#615 | v7 Worlds login token and quit reason | Owner | the connector supplies a `G3D2204D`-family token | [inf] (client-internals/v7-il2cpp-names-and-startup-gate.md#still-open) |
 | E#616 | v7 connector script plaintext and related partials | Maybe never / Partial | RSA container block is signature-only (not AES key wrap); stock trust-anchor swap is NO-GO (G156); payload cipher, plaintext and `?p=` DES key still open | [bin][inf] (protocol/v7-connector-trust-anchor.md; protocol/v7-connector-payload-cipher.md) |
 | E#618 | Whether Mac 6.004 and 6.015 draw a game frame | Lab | Partial. Mac 6.015 drew no game frame in the tested Lion and Sequoia guests, including Sequoia with software OpenGL initialized. Mac 6.004 exited at its beta gate in the tested setup; its game-frame result remains unverified. | [lab][bin] (client-internals/mac-6004-beta-gate.md) |
+| E#621 | Independent verification of 1998 beta movement | Read | the published step, probe and nudge numbers will match an independent re-read of the held build | [inf] (client-internals/1998-beta-movement-verification.md) |
+| E#622 | OpenGraal-derived claims in Seihai protocol notes | Read | many framing and login facts already match existing notes; the OpenGraal-sourced subset is not yet inventoried | [inf] (protocol/seihai-protocol-opengraal-claims.md) |
 
 ## E.2 Builds, identity and protection
 
@@ -144,6 +146,18 @@ These questions are about which build is which, who built it and how it protects
 ## E.3 Transport: frames, ciphers and logins
 
 These questions are about the layer under the messages: how a frame is cut, ciphered and compressed, and what the first exchange looks like. They come first among the protocol questions because a wrong frame rule makes every later byte unreadable (→ §2.1, → §2.2, → §2.3) [srv] (protocol/codec-and-framing.md#encryption-generations-gs2lib-numbering).
+
+### E#622 OpenGraal-derived claims in Seihai protocol notes
+
+**Question.** Which statements in the Seihai protocol overview that name OpenGraal connection code as a source can be confirmed from our own analysis before they count as settled here (→ §2.1) [doc] (protocol/seihai-protocol-opengraal-claims.md).
+
+| Part | Discussion | Source |
+| --- | --- | --- |
+| Evidence | The Seihai client protocol overview says it derives partly from OpenGraal connection code, GServer-v2 and cleaned observations of client 2.05 rev 2 | [doc] (protocol/seihai-protocol-opengraal-claims.md) |
+| Tried | Nothing systematic: many framing and login facts already have separate notes tagged from our own reads and captures, but the overview's OpenGraal-sourced subset is not inventoried | [inf] (protocol/seihai-protocol-opengraal-claims.md) |
+| Best guess | Many framing and login facts will match existing notes in this repository; any remainder stays a third-party reading until confirmed. Confidence: moderate | [inf] (protocol/seihai-protocol-opengraal-claims.md) |
+| Settles it | An inventory of OpenGraal-attributed claims in that overview, each matched to a note, capture or static read here, or marked unconfirmed | [inf] (protocol/seihai-protocol-opengraal-claims.md#open) |
+| Outlook | Read | [inf] (protocol/seihai-protocol-opengraal-claims.md#open) |
 
 ### E#3 Public `Login` server session (5.x, 6.x)
 
@@ -303,6 +317,19 @@ These questions are about what a client does in play: timing, walking, combat, i
 | Evidence | Selected registration/getter and pickup reads in the retained recovered Windows image identify the bound with `playerglovepower`, distinct from the carried category; defaults, accepted ranges, older formulas and runtime remain open | [bin] (client-internals/404r2-carry-state.md#selected-pickup-bound-field-identity) |
 | Settles it | Bind the remaining writers and accepted values, then measure the field around actions in a separately authorized scene | [inf] (client-internals/404r2-carry-state.md#open-questions) |
 | Outlook | Read, then Lab | [inf] (client-internals/404r2-carry-state.md#open-questions) |
+
+### E#621 Independent verification of 1998 beta movement
+
+**Question.** Whether the 1998 1st Graal movement behaviour used by the public reproduction has been confirmed from our own evidence, rather than from a third-party analysis-chat record alone (→ §4.2.2.3) [doc] (client-internals/1998-beta-movement-verification.md).
+
+| Part | Discussion | Source |
+| --- | --- | --- |
+| Evidence | The public 1st Graal reproduction attributes its walking geometry to a researcher-supplied behaviour record from another analysis chat, and states that the supervisor has not independently verified the original executable, digest or instruction-level findings | [doc] (client-internals/1998-beta-movement-verification.md) |
+| Evidence | This repository publishes the same geometry from that sanitized handoff, with selected later helper reads; the original geometry handoff remains researcher-supplied | [bin][doc] (client-internals/first-graal-movement-2026-11-09.md#input-and-evidence-boundary) |
+| Tried | Selected follow-up reads of helper paths in the published movement note; they do not re-establish the whole reproduction geometry from first principles | [bin] (client-internals/first-graal-movement-2026-11-09.md#verification-and-limits) |
+| Best guess | The published step, probe and nudge numbers will match an independent re-read of the held build. Confidence: moderate; that match is still required before the reproduction's movement counts as settled from our own analysis | [inf] (client-internals/1998-beta-movement-verification.md) |
+| Settles it | An independent static re-read of the held 1st Graal movement path that does not treat the third-party chat record as authority | [inf] (client-internals/1998-beta-movement-verification.md#open) |
+| Outlook | Read | [inf] (client-internals/1998-beta-movement-verification.md#open) |
 
 ## E.7 Servers, listserver, RC and NC
 

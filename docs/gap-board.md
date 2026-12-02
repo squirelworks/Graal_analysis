@@ -13,6 +13,14 @@ Every open research gap in the repository, in one table that anyone can claim fr
 Three new gaps found while building the board are added at the end (5.12, 2.02 and 6.037
 probe coverage). Four `open-questions.tsv` rows already closed by a later batch were left out.
 
+2026-12-03 update: two Appendix E verification entries are added as new rows.
+**G429** / E#621 tracks independent verification of the 1998 beta movement
+behaviour used by the public reproduction. **G430** / E#622 tracks confirmation
+of OpenGraal-derived claims in the Seihai protocol overview from our own
+analysis. No closures. The board now has 430 IDs. The Appendix E continuation
+inventory remains a snapshot of its pinned board revision, not a live status
+table.
+
 2026-12-02 update: G069's status now matches its existing partial description
 and the published [eight-command later-fork reference](../server-notes/gs1-eight-server-commands-2026-11-22.md).
 The original server-build and runtime questions remain open; the source lead
@@ -329,14 +337,14 @@ the text `000` on both ports.
 
 | Kind | Items |
 |---|---|
-| static | 264 |
-| lab | 100 |
+| static | 266 |
+| lab | 102 |
 | static+lab | 29 |
-| missing | 13 |
+| missing | 10 |
 | owner | 10 |
-| maybe-never | 7 |
+| maybe-never | 8 |
 | umbrella | 5 |
-| **Total** | **428** |
+| **Total** | **430** |
 
 Lab items by where they run: Windows 10 VM on lab host B or Linux VM under Wine 74, Linux VM on lab host B
 with the lab servers 24, Linux VM on lab host B (Linux clients) 14, Android-x86 or mobile 6, lab host B

@@ -26,6 +26,7 @@ ash/OPCODE-MAP.md	excluded		2.4; 2.5; A	a combined id table built from protocol/
 book/0.0.2/README.md	excluded			generated 0.0.2 release files; draft input, not a source
 book/0.0.2/RELEASE-0.0.2.md	excluded			generated 0.0.2 release files; draft input, not a source
 client-internals/141r1-nw-gmap-status.md	cited	1	1; C; E	carried into §1.5 and App. E#617; an App. C row follows a live load
+client-internals/1998-beta-movement-verification.md	cited	E	E	Verification list: public 1st Graal reproduction movement rests on a third-party analysis-chat record; independent confirmation tracked as App. E#621.
 client-internals/404r2-carry-state.md	cited	4.5; E	4.5; E	static interactions, selected recovered-image glove-power binding and second-cut effect/piece/phase and clipping/submission paths carried; asset identity, final output, runtime and other formulas remain open
 client-internals/6037-guest-login-loop.md	cited	2.3	2.3; E	6.037 guest-first Login loop status; C7–C9 form/script gotchas unconfirmed; §2.3 / E
 client-internals/android-classic.md	cited	1; 4.11; E	1; 4.11	Packages, host, frame gate, collision, board, render, chat and resources carried in 1.7 and 4.11.11; proposed tests stay in the source note
@@ -181,7 +182,7 @@ client-internals/feature-specs/14-friends-ignore.md	cited	4.10; 2.8	4.10
 client-internals/feature-specs/README.md	cited	4.10	4.10	
 client-internals/feature-timeline.md	cited	8; 8.1; 8.2; 8.3; 4.11; 2.7	4	Release-note feature attribution; auto-download does not establish a save destination.
 client-internals/first-graal-death-counter-2026-11-09.md	cited	4.4	4.4	Static counter transition and timing limits carried in 4.4; exact-input identity and validation bookkeeping remain in source note.
-client-internals/first-graal-movement-2026-11-09.md	cited	4.2	4.2; E	Movement geometry, selected count-28 grid transition, helper-owned coordinate commits, gated rectangle submission and separately qualified pointer sharing carried in 4.2; prior geometry in E#307. Exact identity and verification bookkeeping remain in source; full state/object identities and cadence stay open.
+client-internals/first-graal-movement-2026-11-09.md	cited	4.2; E	4.2; E	Movement geometry, selected count-28 grid transition, helper-owned coordinate commits, gated rectangle submission and separately qualified pointer sharing carried in 4.2; prior geometry in E#307. Exact identity and verification bookkeeping remain in source; independent reproduction verification tracked as E#621; full state/object identities and cadence stay open.
 client-internals/foot-test.md	excluded		4	superseded single-point wall test measured in an outside reimplementation; the real clients use the box test of §4.2.2
 client-internals/gameboy-demo.md	cited	1; 4.11	4	
 client-internals/graal-2.3-unpacked-package.md	cited	1	1	Client and companion-component identity comparisons carried in 1.8.3; no official-release, whole-executable integrity or original 2.3 runtime claim follows from the repack label.
@@ -627,6 +628,7 @@ protocol/relay-1998.md	cited	2; 2.1; 2.2; 2.3	2.3; 4	Canonical earliest-network 
 protocol/script-fuzz-2026-11-19.md	cited	8.3; E; 8.2; 8.4; 8.1	8.2; 8.3; 8.4; E; 8.1	
 protocol/script-packet-guards.md	cited	2.5	2.5	hard guards: never 132/133/193 to builds that dropped them (5.24+/v6); never 197/140 to pure 4.x; gate on profile plo; §2.5
 protocol/scripted-weapons-5x-status.md	cited	2.5	2.4; E	5.00r7/5.12 script delivery: classic+modern ids; stock path choice open; consolidates script-packet-guards
+protocol/seihai-protocol-opengraal-claims.md	cited	E	E	Verification list: OpenGraal-derived claims in Seihai protocol overview need confirmation from our own analysis; App. E#622.
 protocol/server-fuzz-c2s-targets.md	excluded			C→S server-fuzz targets, harness pointer and per-build run status incl. the 2026-11-19 GServer 1.28b2 run (no crashes), the 2026-11-24 solo no-canary confirm that unauthenticated S→C id 8 is a canary OTHERPLPROPS artifact, and the 2026-11-24 per-case guest-account reset re-run of post-login idsweep+body (no sticky NPCWEAPONADD); framing/login facts are already cited from gserv-1999.md and listserver.md
 protocol/session-opcodes-cleaned.md	excluded		2.4; 2.5; A	early summary of framing and receive ids; superseded by protocol/codec-and-framing.md and protocol/packet-ids.md
 protocol/shoot-5007.md	cited	2.4; 2.5	2.5	

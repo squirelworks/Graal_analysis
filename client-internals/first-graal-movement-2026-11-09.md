@@ -58,5 +58,6 @@ The selected helper can also recursively submit the same region for a related ob
 - [x] ~~Recover the exact 1st Graal step, probe and corner-nudge constants.~~
 - [x] ~~Recover the 1.39 tables separately.~~ The [later published comparison](static-reads-appendix-e-2026-11-20-b.md#139-movement-tables-e307) supplies the 1.39 step, probe and nudge tables separately; this earlier exact-input read did not establish them. The later comparison does not compare the 1.39 branch code instruction by instruction.
 - [ ] The selected count-28 helper/caller path is followed above; complete exceptional state gates, object-list identities and input-to-update cadence remain open.
+- [ ] Independent verification of the geometry as used by the public 1st Graal reproduction, without treating the third-party chat record as authority: [verification note](1998-beta-movement-verification.md) → App. E#621.
 
 The same retained record also contains a death-counter observation. That independent finding is outside this movement note; it must not be inferred from the geometry or converted to a wall-clock death duration.
