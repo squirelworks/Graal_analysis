@@ -87,7 +87,15 @@ def plasma(width, height, seed, base, amplitude, chaos, even_borders):
             field[span - 1][i] = int(base)
             field[i][0] = int(base)
             field[i][span - 1] = int(base)
-    return [row[:width] for row in field[:height]]
+    result = [row[:width] for row in field[:height]]
+    if even_borders:
+        # Cropping can expose interior samples of the padded square.
+        result[0] = [int(base)] * width
+        result[-1] = [int(base)] * width
+        for row in result:
+            row[0] = int(base)
+            row[-1] = int(base)
+    return result
 
 
 def _on_rim(x, y, span):

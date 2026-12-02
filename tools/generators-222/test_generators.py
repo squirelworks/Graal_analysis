@@ -63,6 +63,43 @@ class Terrain(unittest.TestCase):
         self.assertEqual(files['one.gmap'].count('RANDOMSEEDS\n') , 1)
 
 
+    def test_requested_outer_rim_and_shared_edges_survive_cropping(self):
+        for width, height in ((2, 1), (1, 2), (3, 3)):
+            for islands in (False, True):
+                with self.subTest(width=width, height=height, islands=islands):
+                    files = terrain.generate(
+                        'rim', 7, width=width, height=height, base=10,
+                        amplitude=40, chaos=0.5,
+                        even_borders=not islands, islands=islands,
+                    )
+                    grids = {}
+                    for y in range(height):
+                        for x in range(width):
+                            name = 'rim%s%02d.nw' % (nwtext.column_name(x), y)
+                            text = files[name]
+                            body = text.split('HEIGHTS\n', 1)[1].split('HEIGHTSEND', 1)[0]
+                            grid = [list(map(float, line.split()))
+                                    for line in body.strip().splitlines()]
+                            self.assertEqual(len(grid), 9)
+                            self.assertTrue(all(len(row) == 9 for row in grid))
+                            grids[x, y] = grid
+                            if y == 0:
+                                self.assertEqual(grid[0], [10] * 9)
+                            if y == height - 1:
+                                self.assertEqual(grid[-1], [10] * 9)
+                            if x == 0:
+                                self.assertEqual([row[0] for row in grid], [10] * 9)
+                            if x == width - 1:
+                                self.assertEqual([row[-1] for row in grid], [10] * 9)
+                    for (x, y), grid in grids.items():
+                        if x + 1 < width:
+                            self.assertEqual([row[-1] for row in grid],
+                                             [row[0] for row in grids[x + 1, y]])
+                        if y + 1 < height:
+                            self.assertEqual(grid[-1], grids[x, y + 1][0])
+
+
+
 class Dungeon(unittest.TestCase):
     def test_hand_drawn_room_facings_and_gmap(self):
         layout = '\n'.join([
