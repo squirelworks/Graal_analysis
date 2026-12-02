@@ -119,3 +119,49 @@ def test_gr_v105_heights_after_signs():
     import grv105gen
     data = grv105gen.level([[0] * 4096, grv105gen.blank()], heights=[[1, 2], [3, 4]])
     assert grv1.load(data)['heights'] == [[1.0, 2.0], [3.0, 4.0]]
+
+
+def test_complete_gr_v103_level_preserves_sections_in_api_and_json(tmp_path):
+    """One ordinary authored level crosses every decoded section boundary."""
+    import json
+    import subprocess
+
+    codes = []
+    remaining = 4096
+    while remaining:
+        count = min(255, remaining)
+        codes.extend([(1 << 12) | count, 3])
+        remaining -= count
+
+    data = (
+        b'GR-V1.03' + pack(codes, 13)
+        + b'room  two.graal 1 2 3 4 5 6\n#\n'
+        # Zero x is valid; y=10 is data within the three-byte header.
+        + bytes([0, 10, 1]) + b'hello\\world\n\xff\xff\xff\n'
+        + bytes([35, 36]) + b'ordinary image.png#first#part\xa7second\n#\n'
+        + bytes([37, 38, 39, 40]) + b'\n#\n'
+        + bytes([41, 42, 32, 33, 123, 106, 107]) + b'\n\n'
+        + b'HEIGHTS\n1.5,2\n3,4\nHEIGHTSEND\n'
+    )
+    expected = {
+        'magic': 'GR-V1.03',
+        'board': [3] * 4096,
+        'links': [{'level': 'room  two.graal', 'x': '1', 'y': '2',
+                   'w': '3', 'h': '4', 'newx': '5', 'newy': '6'}],
+        'baddies': [{'x': 0, 'y': 10, 'type': 1,
+                     'verses': ['hello', 'world']}],
+        'npcs': [{'x': 3, 'y': 4, 'image': 'ordinary image.png',
+                  'script': 'first#part\nsecond'}],
+        'chests': [{'x': 5, 'y': 6, 'item': 7, 'sign': 8}],
+        'signs': [{'x': 9, 'y': 10, 'text': 'AB#A#h'}],
+        'heights': [[1.5, 2.0], [3.0, 4.0]],
+    }
+    assert grv1.load(data) == expected
+
+    level = tmp_path / 'authored level.graal'
+    level.write_bytes(data)
+    completed = subprocess.run(
+        [sys.executable, str(Path(grv1.__file__)), str(level), '--json', '--board'],
+        check=True, capture_output=True, text=True,
+    )
+    assert json.loads(completed.stdout) == expected
