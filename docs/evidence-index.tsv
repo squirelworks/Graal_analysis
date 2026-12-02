@@ -237,3 +237,4 @@ DEV-WRITER-EXTENSION-20261202	windows	selected-exact-generator-extension-result-
 GS1-MEMBER-WRITES-20261202	windows	selected-exact-input-numeric-member-write-and-caller-static-review
 GS1-NUMERIC-WRAPPER-20261202	windows	selected-exact-input-message-code-numeric-wrapper-and-data-static-review
 MAC-PPC-V5-RECORDS-20261202	macos	selected-same-input-record-initializer-stores-and-payload-delegation-static-review
+MAC-PPC-V5-ENDPOINTS-20261202	macos	selected-same-input-gani-helper-endpoint-byte-predicate-static-review

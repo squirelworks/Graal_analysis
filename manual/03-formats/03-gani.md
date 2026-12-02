@@ -128,6 +128,8 @@ The public 2.1.0.0 image uses the same direction count: a step starts at four ro
 WAIT adds duration to an existing group. PLAYSOUND stores a resource reference, the current duration and two default fields; both optional numeric arguments must exist to replace those defaults. These storage observations do not prove units, scheduling, audible playback or rendering. SCRIPT collects text through SCRIPTEND or end of input; this loader body does not run an interpreter. Native runtime acceptance, full placement grammar, numeric/tokenizer helpers and GS1/GS2 execution remain untested here. [bin] (client-internals/macos-v5-animation-group-lifecycle.md)
 
 
+A selected helper before shared-v5 GANI comparisons scans both endpoints for source bytes whose low seven bits equal 32, matching in-range byte values 32 and 160. It passes candidate positions to an unread extraction delegate; final returned-string behavior, fallback state, tokenization, quoting, encoding, numeric conversion and runtime remain open [bin] (client-internals/macos-v5-animation-group-lifecycle.md#selected-endpoint-byte-predicate).
+
 ## 3.3.8 Direct symbolic placement evidence
 
 Classic+ 1.13 and Era+ 1.0 share two inspected resource forms with uppercase `PARAM1` as the first field of a three-field ANI placement group, followed by two positive integer coordinate spellings. Each form declares `SINGLEDIRECTION` and has two comma-separated groups in one ANI row; the symbolic group occurs first in one form and second in the other. These are direct placements, distinct from symbolic SPRITE sheet references. [file] (formats/ios-gani-param1-placements.md#field-context)
