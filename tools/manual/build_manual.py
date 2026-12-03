@@ -114,8 +114,8 @@ FOOTER = (
 )
 
 
-def chapter_files(manual: Path) -> list[Path]:
-    """The chapter files in manual order, then the appendices."""
+def chapter_files(manual: Path, *, require_complete: bool = True) -> list[Path]:
+    """Select publication inputs; reports may inspect partial chapter trees."""
     files: list[Path] = []
     missing = []
     for entry in ORDER:
@@ -128,9 +128,9 @@ def chapter_files(manual: Path) -> list[Path]:
             files.append(manual / entry)
     files.extend(sorted(manual.glob('app-*.md')))
     missing.extend(str(f) for f in files if not f.is_file())
-    if missing:
+    if missing and require_complete:
         raise SystemExit('missing chapter files: ' + ', '.join(missing))
-    return files
+    return [path for path in files if path.is_file()]
 
 
 def join_chapters(files: list[Path]) -> str:

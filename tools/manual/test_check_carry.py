@@ -17,7 +17,7 @@ NOTE = ''.join(f'`term{i:02d}` ' for i in range(10))
 
 def make_repo(tmp_path: Path, manual: str, row: str, note: str = NOTE) -> Path:
     (tmp_path / 'manual').mkdir()
-    (tmp_path / 'manual' / '01-x.md').write_text(manual, encoding='utf-8')
+    (tmp_path / 'manual' / '01-builds.md').write_text(manual, encoding='utf-8')
     (tmp_path / 'notes').mkdir()
     (tmp_path / 'notes' / 'a.md').write_text(note, encoding='utf-8')
     (tmp_path / 'manual' / 'sources.tsv').write_text(HEADER + row + '\n', encoding='utf-8')
@@ -101,7 +101,7 @@ def test_hex_terms_are_not_carried_by_longer_tokens(tmp_path):
     assert len(errors) == 1 and '0% of 10' in errors[0]
     assert carries == [(0.0, 'notes/a.md', 10)]
 
-    chapter = root / 'manual' / '01-x.md'
+    chapter = root / 'manual' / '01-builds.md'
     chapter.write_text(' '.join(f'(`{literal.upper()}`),' for literal in literals),
                        encoding='utf-8')
     assert check_carry.run(root) == ([], [(1.0, 'notes/a.md', 10)])
