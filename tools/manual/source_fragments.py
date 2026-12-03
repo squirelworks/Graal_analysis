@@ -13,6 +13,10 @@ import unicodedata
 ATX = re.compile(r'^ {0,3}#{1,6}(?:[ \t]+|$)(.*)$')
 SETEXT = re.compile(r'^ {0,3}(?:=+|-+)[ \t]*$')
 FENCE = re.compile(r'^ {0,3}(`{3,}|~{3,})(.*)$')
+SINGLE_REFERENCE = re.compile(
+    r"""^ {0,3}\[((?:\\[^\n]|[^\[\]\\\n])+)\]:[ \t]*(?:<[^<>\n]*>|[^\s<>()]+)"""
+    r"""(?:[ \t]+(?:"[^"\\]*"|'[^'\\]*'|\([^)\\]*\)))?[ \t]*$"""
+)
 HTML_TAG = re.compile(
     r'</[A-Za-z][A-Za-z0-9-]*[ \t\r\n]*>'
     r'|<[A-Za-z][A-Za-z0-9-]*(?:[ \t\r\n]+[A-Za-z_:][A-Za-z0-9_.:-]*'
@@ -161,6 +165,10 @@ def source_anchors(text: str):
     for no, line in visible:
         if line is None:
             paragraph = []
+            continue
+        # Complete single-line definitions may precede, but not interrupt, paragraphs.
+        definition = SINGLE_REFERENCE.fullmatch(line) if not paragraph else None
+        if definition and definition[1].strip():
             continue
         html_scan = re.sub(r'(`+)(.+?)\1(?!`)', '', line)
         html_scan = re.sub(r'\\.', '', html_scan)

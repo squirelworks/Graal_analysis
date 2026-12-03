@@ -362,3 +362,50 @@ def test_authored_fixture_matches_observed_github_anchors(tmp_path):
         'manual/01-x.md': REF + '# 1 X\n\n' + body + '\n',
     }, sources=HEADER + 'protocol/a.md\tcited\t1\t\t\n')
     assert errors(root) == []
+
+
+def test_reference_definition_prefix_is_not_part_of_setext_heading(tmp_path):
+    note = '# A\n\n[ref]: /url\nHeading\n---\n'
+    root = make_repo(tmp_path, {
+        'protocol/a.md': note,
+        'manual/01-x.md': REF + '# 1 X\n\nA fact [doc] (protocol/a.md#heading).\n',
+    }, sources=HEADER + 'protocol/a.md\tcited\t1\t\t\n')
+    assert errors(root) == []
+    index = check_manual.source_anchors(note)
+    assert 'ref-urlheading' not in index['automatic']
+
+
+def test_reference_definition_cannot_interrupt_started_setext_paragraph():
+    index = check_manual.source_anchors('First\n[ref]: /url\nHeading\n---\n')
+    assert index['headings'][0]['title'] == 'First\n[ref]: /url\nHeading'
+
+
+def test_single_line_reference_titles_and_repeated_definitions_are_not_headings():
+    index = check_manual.source_anchors(
+        '[one]: /url "Title"\n[two]: <other>\nHeading\n---\n'
+    )
+    assert index['automatic'] == ['heading']
+    assert index['unsupported'] == []
+
+
+def test_definition_looking_ordinary_text_remains_part_of_heading():
+    index = check_manual.source_anchors('[ref]: not a definition\nHeading\n---\n')
+    assert index['headings'][0]['title'] == '[ref]: not a definition\nHeading'
+
+
+def test_escaped_final_quote_does_not_complete_reference_title():
+    definition = r'[ref]: /url "not closed\"'
+    index = check_manual.source_anchors(definition + '\nHeading\n---\n')
+    assert index['headings'][0]['title'] == definition + '\nHeading'
+
+
+def test_escaped_label_closer_does_not_complete_reference_definition():
+    definition = r'[ref\]: /url'
+    index = check_manual.source_anchors(definition + '\nHeading\n---\n')
+    assert index['headings'][0]['title'] == definition + '\nHeading'
+
+
+def test_reference_labels_allow_escaped_bracket_and_backslash():
+    for definition in (r'[ref\]]: /url', r'[ref\\]: /url'):
+        index = check_manual.source_anchors(definition + '\nHeading\n---\n')
+        assert index['automatic'] == ['heading']
