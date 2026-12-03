@@ -531,6 +531,10 @@ def judge(case: Case, build: str, rundir: Path, exe: str = "") -> dict:
             vals = probe_values(_read(rundir, "gserver.log") or "", c.key)
             if vals:
                 out["checks"][c.id]["value"] = vals[-1]
+                if got:
+                    out["checks"][c.id]["matched_value"] = next(
+                        v for v in reversed(vals) if re.fullmatch(c.value, v)
+                    )
         if got is None:
             if want != OBSERVE:
                 missing.append(c.id)
