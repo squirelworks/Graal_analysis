@@ -21,7 +21,8 @@ class WrappedReferenceFixtures(unittest.TestCase):
             return report.errors, cited
 
     def test_complete_wrapped_code_does_not_create_cross_references(self):
-        for body in ('Example `literal\n§9.9 only`.',
+        for body in ('Example ``literal | prose\n§9.9 only``.',
+                     'Example `literal\n§9.9 only`.',
                      'Example ``literal ` tick\n§9.9 only`` and → §1.1.',
                      'Example ```literal `` pair\nApp. E#99 only```.'):
             with self.subTest(body=body):
@@ -49,6 +50,16 @@ class WrappedReferenceFixtures(unittest.TestCase):
                      'First ``literal\n~~~\nReal §9.9``.'):
             with self.subTest(body=body):
                 self.assertTrue(any('§9.9 does not resolve' in e for e in self.check(body)[0]))
+
+    def test_table_separator_without_outer_pipes_stops_masking(self):
+        body = 'Header ``literal | Other\n--- | ---\nReal §9.9`` | Value'
+        errors, _ = self.check(body)
+        self.assertTrue(any(':6: cross-reference §9.9 does not resolve' in e for e in errors))
+
+    def test_table_body_rows_do_not_share_inline_code_delimiters(self):
+        body = 'Header | Other\n--- | ---\nRow ``literal | Value\nReal §9.9`` | Value'
+        errors, _ = self.check(body)
+        self.assertTrue(any(':7: cross-reference §9.9 does not resolve' in e for e in errors))
 
     def test_original_physical_citation_is_still_collected(self):
         errors, cited = self.check('Example ``literal\n§9.9 only`` and [doc] (protocol/authored.md).', source=True)

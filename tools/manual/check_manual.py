@@ -206,10 +206,25 @@ def iter_body(mf: ManualFile):
 def reference_body(mf: ManualFile):
     """Keep physical diagnostics; mask code across consecutive paragraph lines."""
     body = list(iter_body(mf))
+    table_text = set()
+    start = 0
+    while start < len(body):
+        end = start + 1
+        if body[start][2] == 'text':
+            while (end < len(body) and body[end][2] == 'text'
+                   and body[end][0] == body[end - 1][0] + 1):
+                end += 1
+            segment = body[start:end]
+            if any(TABLE_SEP_RE.match(line.strip()) for _no, line, _kind in segment):
+                # Conservatively retain line-local checks for the entire segment.
+                table_text.update(no for no, _line, _kind in segment)
+        start = end
 
     def plain_paragraph(item):
         _no, line, kind = item
-        if kind != 'text' or line.startswith(('    ', '\t')):
+        if _no in table_text or kind != 'text' or line.startswith(('    ', '\t')):
+            return False
+        if TABLE_SEP_RE.match(line.strip()):
             return False
         # iter_body intentionally has a smaller block vocabulary than Markdown.
         # Do not merge its text records across recognizable nonparagraph syntax.
