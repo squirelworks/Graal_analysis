@@ -432,3 +432,26 @@ def test_commented_headings_do_not_define_manual_references(tmp_path):
     assert any('App. E does not exist' in e for e in errs)
     assert not any('§1.1 does not resolve' in e or 'App. D#1' in e for e in errs)
     assert not any('not listed in its sections column' in e for e in errs)
+
+
+def test_comment_fence_does_not_hide_real_manual_headings(tmp_path):
+    root = make_repo(tmp_path, {'manual/01-x.md': REF + (
+        '<!--\n```\nhidden example\n-->\n'
+        '# 1 Real chapter\n\n## 1.1 Real section\n'
+    )})
+    report = check_manual.Report()
+    [manual] = check_manual.load_manual(root, report)
+    assert manual.number == '1'
+    assert check_manual.collect_anchors([manual]) == ({'1', '1.1'}, set())
+
+
+def test_indented_code_headings_do_not_define_manual_references(tmp_path):
+    root = make_repo(tmp_path, {'manual/01-x.md': REF + (
+        '    # 9 Example chapter\n\n# 1 Real chapter\n\n'
+        '    ## 9.1 Example section\n    ### D#7 Example entry\n\n'
+        '## 1.1 Real section\n'
+    )})
+    report = check_manual.Report()
+    [manual] = check_manual.load_manual(root, report)
+    assert manual.number == '1'
+    assert check_manual.collect_anchors([manual]) == ({'1', '1.1'}, set())
