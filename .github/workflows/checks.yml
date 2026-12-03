@@ -344,7 +344,7 @@ jobs:
         run: python tools/manual/inference_ledger.py --check
 
       - name: pytest tools/manual
-        run: python -m pytest tools/manual -q
+        run: python -m pytest tools/manual -v -rs
 
       - name: pytest tools/navigator
         run: python -m pytest tools/navigator -q
