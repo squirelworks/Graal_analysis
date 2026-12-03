@@ -112,13 +112,17 @@ FOOTER = (
 def chapter_files(manual: Path) -> list[Path]:
     """The chapter files in manual order, then the appendices."""
     files: list[Path] = []
+    missing = []
     for entry in ORDER:
         if isinstance(entry, tuple):
-            files.extend(sorted((manual / entry[0]).glob('*.md')))
+            chapters = sorted((manual / entry[0]).glob('*.md'))
+            if not chapters:
+                missing.append(str(manual / entry[0] / '*.md'))
+            files.extend(chapters)
         else:
             files.append(manual / entry)
     files.extend(sorted(manual.glob('app-*.md')))
-    missing = [str(f) for f in files if not f.is_file()]
+    missing.extend(str(f) for f in files if not f.is_file())
     if missing:
         raise SystemExit('missing chapter files: ' + ', '.join(missing))
     return files
