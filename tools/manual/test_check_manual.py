@@ -409,3 +409,26 @@ def test_reference_labels_allow_escaped_bracket_and_backslash():
     for definition in (r'[ref\]]: /url', r'[ref\\]: /url'):
         index = check_manual.source_anchors(definition + '\nHeading\n---\n')
         assert index['automatic'] == ['heading']
+
+
+def test_commented_headings_do_not_define_manual_references(tmp_path):
+    root = make_repo(tmp_path, {
+        'protocol/example.md': '# Example note\n',
+        'manual/01-x.md': REF + (
+            '<!--\n# 9 Commented chapter\n## 1.9 Fake section\n-->\n'
+            '# 1 X\n\n## 1.1 Real section\n\n'
+            'Example fact [bin] (protocol/example.md).\n\n'
+            'See → §1.1, → §1.9, → App. D#1, → App. D#7 and → App. E.\n'
+        ),
+        'manual/app-d.md': STUB + (
+            '<!--\n# Appendix E. Commented title\n### D#7 Fake entry\n-->\n'
+            '# Appendix D. Real appendix\n\n### D#1 Real entry\n'
+        ),
+    }, sources=HEADER + 'protocol/example.md\tcited\t1\t\t\n')
+
+    errs = errors(root)
+    assert any('§1.9 does not resolve' in e for e in errs)
+    assert any('App. D#7 does not resolve' in e for e in errs)
+    assert any('App. E does not exist' in e for e in errs)
+    assert not any('§1.1 does not resolve' in e or 'App. D#1' in e for e in errs)
+    assert not any('not listed in its sections column' in e for e in errs)

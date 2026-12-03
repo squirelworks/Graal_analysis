@@ -122,8 +122,8 @@ def load_manual(root: Path, report: Report) -> list[ManualFile]:
                     report.add(f'{rel}:1', f'unknown kind {mf.kind!r}')
                 if mf.status not in FILE_STATUSES:
                     report.add(f'{rel}:1', f'unknown status {mf.status!r}')
-        for line in lines:
-            heading = HEADING_RE.match(line)
+        for _no, line, kind in iter_body(mf):
+            heading = HEADING_RE.match(line.strip()) if kind == 'heading' else None
             if heading and len(heading.group(1)) == 1:
                 num = NUM_HEADING_RE.match(heading.group(2))
                 if num:
@@ -137,14 +137,10 @@ def collect_anchors(files: list[ManualFile]) -> tuple[set[str], set[str]]:
     sections: set[str] = set()
     entries: set[str] = set()
     for mf in files:
-        in_code = False
-        for line in mf.lines:
-            if line.startswith('```'):
-                in_code = not in_code
+        for _no, line, kind in iter_body(mf):
+            if kind != 'heading':
                 continue
-            if in_code:
-                continue
-            heading = HEADING_RE.match(line)
+            heading = HEADING_RE.match(line.strip())
             if not heading:
                 continue
             title = heading.group(2)
