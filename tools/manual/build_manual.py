@@ -284,8 +284,14 @@ def move_sources(markdown: str, bib: Bibliography) -> str:
             drop = [k for k, h in enumerate(head) if h in SOURCE_HEADERS
                     and sum(1 for c in body if k < len(c) and CITE_RE.search(c[k]))
                     * 2 >= max(1, sum(1 for c in body if k < len(c) and c[k]))]
+            # Keep a destination for row content when every column is a source.
+            if len(drop) == len(head):
+                drop = drop[:-1]
             for n, row in enumerate(block):
                 cells = split_row(row)
+                if n > 1 and drop:
+                    # Short Markdown rows have empty cells up to the header width.
+                    cells += [''] * max(0, len(head) - len(cells))
                 if n == 1:
                     cells = [c for k, c in enumerate(cells) if k not in drop]
                     out.append('| ' + ' | '.join(cells) + ' |')
