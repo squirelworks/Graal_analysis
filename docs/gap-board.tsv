@@ -357,7 +357,7 @@ G355	torque/protocol19-server.md	line 166	3.153's Camera, CameraData and move la
 G356	torque/rebuild-plan-3.04.md	line 34	Decision: the Torque layer's language (squirelworks/graal-delphi#110)	static	static: cloud or a host (lab host A/B)	medium	free
 G357	torque/rebuild-plan-3.04.md	line 35	Stage 0: reference captures of the real 3.04	lab	Win10 VM on lab host B or Linux VM (Wine)	medium	free
 G358	torque/rebuild-plan-3.04.md	line 36	Stage 1: script VM and sim objects	static	static: cloud or a host (lab host A/B)	medium	free
-G359	torque/rebuild-plan-3.04.md	line 37	Stage 2: GUI canvas, controls, profiles, fonts, theme	static	static: cloud or a host (lab host A/B)	medium	free
+G359	torque/rebuild-plan-3.04.md	Stage 2: GUI canvas, controls, profiles, fonts, theme / Bounded font implementation milestone	Stage 2: GUI canvas, controls, profiles, fonts, theme	static	static: cloud or a host (lab host A/B)	medium	partial — .gft reader and glyph-metric implementation/test definitions reconciled; full Stage 2 shipped-menu/pixel-diff acceptance open
 G360	torque/rebuild-plan-3.04.md	line 38	Stage 3: input, console, prefs	static	static: cloud or a host (lab host A/B)	medium	free
 G361	torque/rebuild-plan-3.04.md	line 39	Stage 4: GuiGraalCtrl (0.0.2 for 3.04)	static	static: cloud or a host (lab host A/B)	medium	free
 G362	torque/rebuild-plan-3.04.md	line 40	Stage 5: 2D parity (0.0.3 for 3.04)	static	static: cloud or a host (lab host A/B)	medium	free

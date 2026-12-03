@@ -67,6 +67,22 @@ Each stage ends in a test that can fail. "Real" means the original `graalexe` 3.
 - **Test:** `Canvas.setContent(mainMenuGui)` from the shipped `init.cs` shows the main menu; pixel diff against the lab shot within a stated tolerance (fonts and theme exact, anti-aliasing tolerated). Same for the server list, options and message boxes.
 - **Proves:** the start screen is the real one, built from 3.04's own files.
 
+#### Bounded font implementation milestone (2026-12-04)
+
+The public rebuild at revision `c7354ff1` implements a `.gft` reader and
+byte-character glyph lookup, advance-based text width and glyph coverage in
+[`gft.hpp`](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/gui/gft.hpp)
+and [`gft.cpp`](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/gui/gft.cpp).
+The authored two-glyph [fixture and assertions](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/gui/tests/gui_test.cpp#L148)
+check header and signed-origin fields, unmapped characters, text widths, coverage
+and cache naming. This reconciliation establishes implementation and test
+coverage definitions; those tests were not rerun for it. **[doc]**
+
+This is a partial G359 milestone, not Stage 2 completion. The stage remains
+unchecked: all required controls, profiles, theme and text-layout behavior, and
+the shipped-menu comparisons with a stated pixel tolerance still need their
+full acceptance evidence. It establishes no native font or menu equivalence.
+
 ### Stage 3: input, console, prefs
 
 - `ActionMap` (`bind`, `bindCmd`, `push`, `pop`, `save`), `GlobalActionMap`, F2 `ConsoleDlg` with `GuiConsole`, the remap dialog writing `config.cs`, keyboard activation and full-screen toggling.
