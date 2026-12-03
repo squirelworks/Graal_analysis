@@ -154,7 +154,7 @@ These questions are about the layer under the messages: how a frame is cut, ciph
 | Part | Discussion | Source |
 | --- | --- | --- |
 | Evidence | The Seihai client protocol overview says it derives partly from OpenGraal connection code, GServer-v2 and cleaned observations of client 2.05 rev 2 | [doc] (protocol/seihai-protocol-opengraal-claims.md) |
-| Tried | Nothing systematic: many framing and login facts already have separate notes tagged from our own reads and captures, but the overview's OpenGraal-sourced subset is not inventoried | [inf] (protocol/seihai-protocol-opengraal-claims.md) |
+| Partial comparison | Selected display/state claims now have a bounded comparison against existing published layouts; RPGWINDOW/STATUSLIST semantics and the per-claim OpenGraal-origin subset remain unconfirmed | [doc] (protocol/seihai-protocol-opengraal-claims.md#selected-displaystate-comparison-2026-12-04) |
 | Best guess | Many framing and login facts will match existing notes in this repository; any remainder stays a third-party reading until confirmed. Confidence: moderate | [inf] (protocol/seihai-protocol-opengraal-claims.md) |
 | Settles it | An inventory of OpenGraal-attributed claims in that overview, each matched to a note, capture or static read here, or marked unconfirmed | [inf] (protocol/seihai-protocol-opengraal-claims.md#open) |
 | Outlook | Read | [inf] (protocol/seihai-protocol-opengraal-claims.md#open) |
