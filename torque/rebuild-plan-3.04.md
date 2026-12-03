@@ -127,6 +127,27 @@ original client remain separate full-stage requirements.
 - **Test:** from the real main menu, log into the lab listserver, pick the lab server on the Classic tab, play: the capture has the same shape as `run1-304-online` (login frame, 37, 34s, props 75 `linux`, no 39), walk/sword/chat screenshots match the real client's, the player list and PM windows open from F7 and the script.
 - **Proves:** 3.04 rebuilt as what it is: a Torque shell with the Graal game in one control. This is the 0.0.2 bar.
 
+#### Bounded movement-method bridge milestone (2026-12-04)
+
+At public rebuild revision `c7354ff1`,
+[`GuiGraal304`](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/guigraal/guigraal304.cpp#L159)
+registers the four script movement methods and forwards their direction and
+state to its abstract `Game304` interface. An authored
+[compiler/evaluator-to-fake-game test](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/guigraal/tests/guigraal_test.cpp#L188)
+checks calls from `moveRight(1)`, `moveRight(0)` and `moveUp(1)`; a separate
+[argument-count assertion](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/guigraal/tests/guigraal_test.cpp#L182)
+rejects an extra movement argument. These are implementation and test-definition
+observations. A subsequent display-free run of the checked-in `guigraal-test`
+target compiled successfully and printed `guigraal-test: all passed`. The 26
+required source/header/Makefile blobs were verified against the pinned public
+revision before building the isolated source export. This authored fake-game
+fixture used no original assets and did not run real-player movement, a window,
+login or gameplay. Evidence: `G361-OWNED-BRIDGE-TEST-20261204`. **[doc][test]**
+
+This partial G361 milestone leaves Stage 4 unchecked: shipped-menu login/play,
+native walk/sword/chat and player-list/PM comparisons still require full-stage
+acceptance. This selected bridge does not establish 0.0.2 completion.
+
 ### Stage 5: 2D parity (0.0.3 for 3.04)
 
 - Draw the game through the texture manager path, the 2.05 UDP channel between players (with the voice payload left out until decoded), GS1's 496 names, offline mode limits, the `GSERVL01` and `GR-V1.04` readers, `GWEBL001` cache, `license.graal` signature check (verification only).
