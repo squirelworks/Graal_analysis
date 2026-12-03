@@ -14,6 +14,8 @@ one can be settled by a read or a lab run, or kept as a labelled guess.
 Appendix E (open questions) is left out; its rows are open by design.
 """
 import argparse
+import csv
+import io
 import pathlib
 import re
 import sys
@@ -74,10 +76,12 @@ def rows():
 
 
 def render():
-    lines = ["file\trow\tcited\ttext"]
+    output = io.StringIO(newline="")
+    writer = csv.writer(output, delimiter="\t", lineterminator="\n")
+    writer.writerow(("file", "row", "cited", "text"))
     for r in rows():
-        lines.append("\t".join(x.replace("\t", " ") for x in r))
-    return "\n".join(lines) + "\n"
+        writer.writerow(x.replace("\t", " ") for x in r)
+    return output.getvalue()
 
 
 def main():

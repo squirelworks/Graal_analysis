@@ -66,12 +66,12 @@ manual/04-behaviour/08-offline.md	GraalEditor 2.3.1.1	client-internals/offline-t
 manual/04-behaviour/10-feature-specs.md	Left over	client-internals/static-reads-appendix-e-2026-11-20.md#the-231-window-blacklist-e321	A lab run with one listed window open, to watch the quit
 manual/04-behaviour/10-feature-specs.md	what the server sees	recovered-hacks/behaviour-models.md#what-a-server-can-see, recovered-hacks/static-2026-11-01/README.md#what-a-checker-can-use	only the resulting actions (dig, use, walk, chat), at the rates the tool's waits allow
 manual/04-behaviour/11-side-builds-labs.md	None of these schemes protect anything; they keep strings out of a casual `strin	client-internals/des-and-hidden-strings.md#notes-for-tool-writers	
-manual/05-servers.md	Left over	server-notes/gserver-1999-rules.md#not-known	The "cannot answer" reply has no reachable target on GServer13; GServer 1.28 beta 2 was not run in this way
+manual/05-servers.md	Left over	server-notes/gserver-1999-rules.md#not-known	"The ""cannot answer"" reply has no reachable target on GServer13; GServer 1.28 beta 2 was not run in this way"
 manual/05-servers.md	A server prints its list only to a client it refuses	server-notes/public-allowed-versions.md#open	
 manual/05-servers.md	A capture that proves the server-side `#n` expansion on a script-running server 	server-notes/setcharprop-hash-n.md#still-open	
 manual/06-listserver.md	What 1.42, 2.01 to 2.04 and 2.1 to 2.16 send is unmeasured (1.41 rev1 sends noth	protocol/login-frames-by-version-2026-10-25.md#real-versus-seihai-per-profile-seihai-main-21a37a5	
 manual/06-listserver.md	Verdict	docs/book/04-where-the-notes-disagree.md#listserver-shapes	Settled by matching the two field layouts against held captures; inferred, not measured, in the sense that no single capture was replayed into the Server Lister ELF
-manual/07-rc-nc.md	Left over	tools/remotecontrol-lineage.md	The 2014 "custom" RC is a player modification of an official RC and the second RC3 build is catalogued only; neither is expected to change the answer
+manual/07-rc-nc.md	Left over	tools/remotecontrol-lineage.md	"The 2014 ""custom"" RC is a player modification of an official RC and the second RC3 build is catalogued only; neither is expected to change the answer"
 manual/07-rc-nc.md	Left over	client-internals/static-reads-appendix-e-2026-11-20-b.md#the-last-byte-of-rc-76-e421	What an older server put in that string
 manual/07-rc-nc.md	The reply id and layout after id 114 (local NPCs) are unmeasured	protocol/npc-control.md#check-on-loopback-inf	
 manual/07-rc-nc.md	Whether 33 carries the script length as `s` or `i3` for large scripts, and wheth	protocol/npc-control.md#check-on-loopback-inf	
