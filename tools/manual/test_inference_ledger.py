@@ -1,5 +1,7 @@
 import importlib.util
 import pathlib
+import csv
+import io
 
 spec = importlib.util.spec_from_file_location(
     "inference_ledger", pathlib.Path(__file__).with_name("inference_ledger.py"))
@@ -11,6 +13,24 @@ def test_inf_only_counts():
     assert "inf" in il.tags("[inf] (a/b.md)")
     t = il.tags("[bin][inf] (a/b.md)")
     assert t == {"bin", "inf"}
+
+
+def test_tsv_export_preserves_literal_quotes_and_backslashes(tmp_path, monkeypatch):
+    manual = tmp_path / "manual"
+    manual.mkdir()
+    (manual / "chapter.md").write_text(
+        '| "quoted key" | "quoted claim" | [inf] (notes/example.md) |\n'
+        '| ordinary | A "quoted" word and a\\b | [inf] (notes/example.md) |\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(il, "ROOT", tmp_path)
+    monkeypatch.setattr(il, "MANUAL", manual)
+    exported = list(csv.reader(io.StringIO(il.render()), delimiter="\t"))
+    assert exported == [
+        ["file", "row", "cited", "text"],
+        ["manual/chapter.md", '"quoted key"', "notes/example.md", '"quoted claim"'],
+        ["manual/chapter.md", "ordinary", "notes/example.md", 'A "quoted" word and a\\b'],
+    ]
 
 
 def test_ledger_is_current():
