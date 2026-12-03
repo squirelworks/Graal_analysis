@@ -29,6 +29,36 @@ class BoardRoundTrip(unittest.TestCase):
         self.assertEqual(nwtext.parse_board(text)[0], 0)
 
 
+    def test_board_examples_in_text_bodies_do_not_change_repaint_tiles(self):
+        expected = [9] * 4096
+        expected[64:128] = [7] * 64
+        expected_rows = [
+            'BOARD 0 %d 64 0 %s' % (y, ('AH' if y == 1 else 'AJ') * 64)
+            for y in range(64)
+        ]
+        example = 'BOARD 0 0 64 0 ' + 'AA' * 64
+        for header, terminator, other in (
+            ('NPC guide.png 1 2', 'NPCEND', ('SIGNEND', 'BADDYEND')),
+            ('SIGN 1 2', 'SIGNEND', ('NPCEND', 'BADDYEND')),
+            ('BADDY 3 4 1', 'BADDYEND', ('NPCEND', 'SIGNEND')),
+        ):
+            with self.subTest(block=header):
+                body = [other[0], example, other[1]]
+                if terminator == 'NPCEND':
+                    body = ['/*'] + body + ['*/']
+                old = nwtext.level_text([9] * 4096) + '\n'.join(
+                    [header] + body + [terminator, expected_rows[1]],
+                ) + '\n'
+                self.assertEqual(nwtext.parse_board(old), expected)
+                files = levelgen.generate(
+                    'world', [(24, 140, 24)] * 4096, 64, 64,
+                    existing={'world_a-01.nw': old},
+                )
+                self.assertEqual(files['world_a-01.nw'].splitlines()[1:65],
+                                 expected_rows)
+
+
+
 class Terrain(unittest.TestCase):
     def test_seed_repeats_and_even_border_stays_at_base(self):
         first = terrain.generate('isle', 7, width=2, height=2, base=10,
