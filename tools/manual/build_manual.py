@@ -17,9 +17,10 @@ placeholder A4 page at each insert's place, so the print set is an A4 run
 plus A3 inserts. Build it into the repo only when the owner
 asks for a build (issue #191, work-plan item 15).
 
-The main PDF is replaced only after generation and validation succeed.
-Print-set files and optional `--html` output are separate publications; a
-publication error can leave those files newer than the main PDF.
+PDF outputs are replaced only after generation and validation succeed.
+Caught promotion failures restore previously replaced PDFs; failed restoration
+retains backups for recovery. Optional `--html` output is separate. This is not
+a crash-atomic transaction or coordination between concurrent builds.
 
 Needs:
   - pandoc on PATH, or the `pypandoc_binary` package (its bundled pandoc);
@@ -640,6 +641,42 @@ def write_print_set(pdf_path: Path, chromium: str | None) -> list[tuple[int, str
     return listed
 
 
+def promote_pdf_outputs(outputs: list[tuple[Path, Path]]) -> None:
+    """Promote staged PDFs, restoring earlier replacements after a caught error."""
+    backup_dir = Path(tempfile.mkdtemp(prefix='.graal-trm-backup-', dir=outputs[-1][1].parent))
+    backups: dict[Path, Path] = {}
+    promoted: list[Path] = []
+    retain_backups = False
+    try:
+        for _source, target in outputs:
+            if target.exists():
+                backup = backup_dir / target.name
+                shutil.copyfile(target, backup)
+                backups[target] = backup
+        try:
+            for source, target in outputs:
+                source.replace(target)
+                promoted.append(target)
+        except OSError as error:
+            restore_errors = []
+            for target in reversed(promoted):
+                try:
+                    if target in backups:
+                        backups[target].replace(target)
+                    else:
+                        target.unlink()
+                except OSError as restore_error:
+                    restore_errors.append(restore_error)
+            if restore_errors:
+                retain_backups = True
+                raise OSError(f'PDF promotion failed and restoration was incomplete; '
+                              f'backups retained in {backup_dir}') from error
+            raise
+    finally:
+        if not retain_backups:
+            shutil.rmtree(backup_dir)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--root', type=Path, default=ROOT, help='repository root')
@@ -680,12 +717,13 @@ def main(argv: list[str] | None = None) -> int:
         if overflow:
             print(f'{len(overflow)} table(s) still wider than their page', file=sys.stderr)
             return 1
-        # Print-set files are separate publications; promote the main PDF last.
+        outputs = []
         for suffix in ('-a3-inserts.pdf', '-print-a4.pdf'):
             extra = staged_out.with_name(staged_out.stem + suffix)
             if extra.exists():
-                extra.replace(out.with_name(out.stem + suffix))
-        staged_out.replace(out)
+                outputs.append((extra, out.with_name(out.stem + suffix)))
+        outputs.append((staged_out, out))
+        promote_pdf_outputs(outputs)
     print(f'built {out} from {commit}: {pages} pages'
           + (f', {marks} bookmarks' if marks >= 0 else ', no bookmarks'))
     for cls, head, least in placed:

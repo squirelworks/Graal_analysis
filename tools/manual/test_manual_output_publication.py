@@ -133,19 +133,60 @@ class OutputPublicationTests(unittest.TestCase):
         self.assertEqual(self.out.read_bytes(), b'old publication')
         self.assert_staging_clean()
 
-    def test_print_set_promotion_is_separate_from_main_replacement(self):
+    def test_partial_print_set_or_main_promotion_restores_prior_files(self):
+        original = Path.replace
+        sidecars = [self.root / 'edition-a3-inserts.pdf', self.root / 'edition-print-a4.pdf']
+        for existing in (False, True):
+            for failed_target in (sidecars[1], self.out):
+                with self.subTest(existing=existing, failed_target=failed_target.name):
+                    self.out.write_bytes(b'old publication')
+                    for sidecar in sidecars:
+                        sidecar.unlink(missing_ok=True)
+                        if existing:
+                            sidecar.write_bytes(b'old sidecar')
+
+                    def replace(source, target):
+                        if Path(target) == failed_target:
+                            raise OSError('authored replacement failure')
+                        return original(source, target)
+
+                    with patch.object(Path, 'replace', replace), self.assertRaises(OSError):
+                        self.invoke('with-inserts')
+                    self.assertEqual(self.out.read_bytes(), b'old publication')
+                    for sidecar in sidecars:
+                        if existing:
+                            self.assertEqual(sidecar.read_bytes(), b'old sidecar')
+                        else:
+                            self.assertFalse(sidecar.exists())
+                    self.assert_staging_clean()
+
+    def test_backup_failure_does_not_promote_any_pdf(self):
         self.out.write_bytes(b'old publication')
-        (self.root / 'edition-a3-inserts.pdf').write_bytes(b'old inserts')
+        with patch.object(build_manual.shutil, 'copyfile', side_effect=OSError('authored backup failure')):
+            with self.assertRaises(OSError):
+                self.invoke('with-inserts')
+        self.assertEqual(self.out.read_bytes(), b'old publication')
+        self.assertFalse((self.root / 'edition-a3-inserts.pdf').exists())
+        self.assert_staging_clean()
+
+    def test_failed_restoration_retains_backup_and_original_error(self):
+        self.out.write_bytes(b'old publication')
+        sidecar = self.root / 'edition-a3-inserts.pdf'
+        sidecar.write_bytes(b'old inserts')
         original = Path.replace
 
         def replace(source, target):
             if Path(target) == self.out:
-                raise OSError('authored main replacement failure')
+                raise OSError('authored promotion failure')
+            if source.parent.name.startswith('.graal-trm-backup-') and Path(target) == sidecar:
+                raise OSError('authored restoration failure')
             return original(source, target)
 
-        with patch.object(Path, 'replace', replace), self.assertRaises(OSError):
-            self.invoke('with-inserts')
+        with patch.object(Path, 'replace', replace):
+            with self.assertRaisesRegex(OSError, 'restoration was incomplete') as caught:
+                self.invoke('with-inserts')
+        self.assertEqual(str(caught.exception.__cause__), 'authored promotion failure')
         self.assertEqual(self.out.read_bytes(), b'old publication')
-        self.assertEqual((self.root / 'edition-a3-inserts.pdf').read_bytes(), b'new inserts')
-        self.assertEqual((self.root / 'edition-print-a4.pdf').read_bytes(), b'new print copy')
-        self.assert_staging_clean()
+        [backup] = self.root.glob('.graal-trm-backup-*')
+        self.assertEqual((backup / sidecar.name).read_bytes(), b'old inserts')
+        self.assertEqual(list(self.root.glob('.graal-trm-*')), [backup])
