@@ -14,7 +14,11 @@ def listed():
     for line in DOC.read_text(encoding='utf-8').splitlines():
         m = ROW.match(line)
         if m:
-            out[m.group(1)] = re.findall(r'`([^`]*)`', m.group(2))
+            name = m.group(1)
+            columns = re.findall(r'`([^`]*)`', m.group(2))
+            if name in out and out[name] != columns:
+                raise ValueError(f'conflicting column declarations for {name}')
+            out[name] = columns
     return out
 
 

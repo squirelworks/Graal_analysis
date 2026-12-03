@@ -11,12 +11,15 @@ import test_citable_data as catalog
 
 
 class CitableHeaderFixtures(unittest.TestCase):
-    def check_header(self, fields, quoting):
+    def check_header(self, fields, quoting, declarations=None):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'data').mkdir()
             doc = root / 'catalog.md'
-            doc.write_text('| `data/authored.tsv` | `name`, `value` |\n', encoding='utf-8')
+            if declarations is None:
+                declarations = ['`name`, `value`']
+            doc.write_text(''.join(f'| `data/authored.tsv` | {columns} |\n'
+                                   for columns in declarations), encoding='utf-8')
             with (root / 'data/authored.tsv').open('w', encoding='utf-8', newline='') as stream:
                 csv.writer(stream, delimiter='\t', quoting=quoting).writerow(fields)
             with patch.object(catalog, 'ROOT', root), patch.object(catalog, 'DOC', doc):
@@ -33,6 +36,19 @@ class CitableHeaderFixtures(unittest.TestCase):
                 with self.subTest(fields=fields, quoting=quoting):
                     with self.assertRaises(AssertionError):
                         self.check_header(fields, quoting)
+
+    def test_conflicting_declarations_are_rejected_in_either_order(self):
+        correct, wrong = '`name`, `value`', '`value`, `name`'
+        for declarations in ([wrong, correct], [correct, wrong]):
+            with self.subTest(declarations=declarations):
+                with self.assertRaisesRegex(ValueError, 'conflicting column declarations'):
+                    self.check_header(['name', 'value'], csv.QUOTE_MINIMAL, declarations)
+
+    def test_identical_repeated_declarations_keep_header_validation(self):
+        declarations = ['`name`, `value`'] * 2
+        self.check_header(['name', 'value'], csv.QUOTE_MINIMAL, declarations)
+        with self.assertRaises(AssertionError):
+            self.check_header(['value', 'name'], csv.QUOTE_MINIMAL, declarations)
 
 
 if __name__ == '__main__':
