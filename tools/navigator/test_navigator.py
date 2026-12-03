@@ -133,6 +133,23 @@ def test_relative_note_queries_keep_reader_links_and_map_edges(tmp_path):
         assert 'plain=1' not in rendered
 
 
+def test_map_links_match_reader_across_multiline_inline_code(tmp_path):
+    (tmp_path / 'b.md').write_text('# B\n', encoding='utf-8')
+    cases = (
+        ('Example `literal\n[Target](b.md)\nend` after', False),
+        ('Example `literal\n[Target](b.md)\nend` then [Real](b.md)', True),
+        ('Example `literal\n\n[Real](b.md)', True),
+        ('Example `literal\n# Heading\n[Real](b.md)', True),
+        ('Example `[Target](b.md)`', False),
+        ('Example `unfinished [Target](b.md)', False),
+        ('[Real](b.md) and [Again](b.md)', True),
+    )
+    for text, linked in cases:
+        rendered = navigator.render_markdown(text, 'a.md', tmp_path)
+        assert ('data-note="b.md"' in rendered) == linked
+        assert navigator.outgoing_links(text, 'a.md', tmp_path) == (['b.md'] if linked else [])
+
+
 def test_real_note_emits_only_known_tags():
     text = (REPO / 'protocol' / 'packet-ids.md').read_text(encoding='utf-8')
     text += '\n\n<script>alert(1)</script>\n'
