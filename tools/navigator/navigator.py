@@ -595,6 +595,7 @@ def _note_target(repo: Path, note_path: str, dest: str) -> str | None:
     if lowered.startswith(('javascript:', 'data:', 'mailto:', 'file:', 'vbscript:')):
         return None
     path_part, _hash, _anchor = dest.partition('#')
+    path_part = path_part.partition('?')[0]
     if not path_part:
         return None
     path_part = urllib.parse.unquote(path_part.replace('\\', '/'))
