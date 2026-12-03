@@ -93,6 +93,28 @@ def outside_blocks(text: str):
         else:
             yield no, line
 
+def mask_inline_code(text: str) -> str:
+    """Blank complete equal-length backtick spans; retain ordinary prose."""
+    chars = list(text)
+    pos = 0
+    while pos < len(text):
+        if text[pos] == '\\' and pos + 1 < len(text):
+            pos += 2
+            continue
+        if text[pos] != '`':
+            pos += 1
+            continue
+        run = re.match(r'`+', text[pos:])[0]
+        close = re.search(r'(?<!`)' + re.escape(run) + r'(?!`)', text[pos + len(run):])
+        if close is None:
+            pos += len(run)
+            continue
+        end = pos + len(run) + close.end()
+        chars[pos:end] = [' ' for _ in range(end - pos)]
+        pos = end
+    return ''.join(chars)
+
+
 def heading_text(title: str, reference_ids=frozenset()):
     issues = []
     protected = []
