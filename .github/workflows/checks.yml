@@ -27,10 +27,10 @@ jobs:
           python-version: '3.12'
       - name: Test conservative docs selector
         run: python -m unittest discover -s .github/scripts -p test_select_docs_macos.py -v
-      - name: Classify complete PR diff (first rollout keeps full coverage)
+      - name: Classify complete PR diff
         id: scope
-        # Deferral is disabled by default. Enabling it requires separate review.
-        run: python .github/scripts/select_docs_macos.py
+        # Only verified allowlisted docs-only PR diffs may defer macOS.
+        run: python .github/scripts/select_docs_macos.py --enable-deferral
 
   leak-and-smoke:
     name: leak-and-smoke (${{ matrix.os }})
@@ -178,7 +178,7 @@ jobs:
     name: leak-and-smoke (macos-15)
     needs: docs-scope
     # Unknown/missing outputs and scope-job failure retain the full Mac job.
-    if: ${{ !cancelled() && needs.docs-scope.outputs.defer_macos != 'true' }}
+    if: ${{ !cancelled() && (needs.docs-scope.result != 'success' || needs.docs-scope.outputs.defer_macos != 'true') }}
     runs-on: macos-15
     defaults:
       run:
