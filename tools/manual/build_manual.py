@@ -186,7 +186,7 @@ def split_row(line: str) -> list[str]:
         body = body[1:]
     if body.endswith('|') and not body.endswith('\\|'):
         body = body[:-1]
-    cells, cur, in_code, i = [], [], False, 0
+    cells, cur, i = [], [], 0
     while i < len(body):
         ch = body[i]
         if ch == '\\' and i + 1 < len(body):
@@ -194,8 +194,18 @@ def split_row(line: str) -> list[str]:
             i += 2
             continue
         if ch == '`':
-            in_code = not in_code
-        if ch == '|' and not in_code:
+            run = re.match(r'`+', body[i:]).group()
+            end = next((m for m in re.finditer(r'`+', body[i + len(run):])
+                        if len(m.group()) == len(run)), None)
+            if end is not None:
+                stop = i + len(run) + end.end()
+                cur.append(body[i:stop])
+                i = stop
+                continue
+            cur.append(run)
+            i += len(run)
+            continue
+        if ch == '|':
             cells.append(''.join(cur).strip())
             cur = []
         else:
