@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
-from source_fragments import source_anchors
+from source_fragments import mask_inline_code, source_anchors
 
 NOTE_SUFFIXES = {'.md', '.tsv', '.toml', '.txt'}
 SKIP_DIRS = {'.git', '__pycache__', '.pytest_cache', 'node_modules', '.venv', 'venv'}
@@ -44,7 +44,6 @@ ENTRY_HEADING_RE = re.compile(r'^([A-G]#\d+)\b')
 SECTION_REF_RE = re.compile(r'§\s?(\d+(?:\.\d+)*)')
 APP_REF_RE = re.compile(r'App\.\s?([A-G])(?:#(\d+))?')
 XREF_ONLY_RE = re.compile(r'→\s*(?:§|App\.)')
-INLINE_CODE_RE = re.compile(r'`[^`]*`')
 TABLE_SEP_RE = re.compile(r'^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$')
 
 LEAK_PATTERNS = (
@@ -263,7 +262,7 @@ def check_files(root: Path, files: list[ManualFile], report: Report) -> dict[str
             check_leaks(line, where, report)
             if kind == 'blank':
                 continue
-            prose = INLINE_CODE_RE.sub('', line)
+            prose = mask_inline_code(line)
             for ref in SECTION_REF_RE.findall(prose):
                 if ref not in sections:
                     report.add(where, f'cross-reference §{ref} does not resolve to a heading')
