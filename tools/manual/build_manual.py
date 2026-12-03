@@ -708,6 +708,14 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     name = f'graal-trm-{args.version}.pdf' if args.version else 'graal-trm.pdf'
     out = (args.out or root / 'manual' / 'pdf' / name).resolve()
+    companions = [out.with_name(out.stem + suffix)
+                  for suffix in ('-a3-inserts.pdf', '-print-a4.pdf')]
+    if args.html:
+        html_target = args.html.resolve()
+        if any(html_target == p.resolve() or
+               (html_target.exists() and p.exists() and html_target.samefile(p))
+               for p in (out, *companions)):
+            ap.error('--html must use a different path from the PDF and print set outputs')
     out.parent.mkdir(parents=True, exist_ok=True)
     commit = commit_of(root)
     bib = Bibliography()
@@ -734,10 +742,10 @@ def main(argv: list[str] | None = None) -> int:
             print(f'{len(overflow)} table(s) still wider than their page', file=sys.stderr)
             return 1
         outputs = []
-        for suffix in ('-a3-inserts.pdf', '-print-a4.pdf'):
-            extra = staged_out.with_name(staged_out.stem + suffix)
+        for companion in companions:
+            extra = staged_out.with_name(companion.name)
             if extra.exists():
-                outputs.append((extra, out.with_name(out.stem + suffix)))
+                outputs.append((extra, companion))
         outputs.append((staged_out, out))
         promote_pdf_outputs(outputs)
     print(f'built {out} from {commit}: {pages} pages'
