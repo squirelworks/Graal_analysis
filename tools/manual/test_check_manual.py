@@ -397,3 +397,15 @@ def test_escaped_final_quote_does_not_complete_reference_title():
     definition = r'[ref]: /url "not closed\"'
     index = check_manual.source_anchors(definition + '\nHeading\n---\n')
     assert index['headings'][0]['title'] == definition + '\nHeading'
+
+
+def test_escaped_label_closer_does_not_complete_reference_definition():
+    definition = r'[ref\]: /url'
+    index = check_manual.source_anchors(definition + '\nHeading\n---\n')
+    assert index['headings'][0]['title'] == definition + '\nHeading'
+
+
+def test_reference_labels_allow_escaped_bracket_and_backslash():
+    for definition in (r'[ref\]]: /url', r'[ref\\]: /url'):
+        index = check_manual.source_anchors(definition + '\nHeading\n---\n')
+        assert index['automatic'] == ['heading']
