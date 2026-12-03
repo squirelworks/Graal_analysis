@@ -103,7 +103,21 @@ never asked for `arrays.dat`, so the 6.x tile tables are built in; every cut and
 same tiles as the 2.22 tables. The walk sends one X2/Y2 update every 50 ms, 0.5 tile per step.
 **[cap]**
 
+## Later chest-art and menu follow-up
+
+The later [published Linux 6.03r7 lab result](../protocol/lab-appe-hostb-2026-11-20.md#603r7-chest-art-and-menu-e327)
+answers the missing-art question for the checked scene: serving `chest.png`
+caused a fetch and closed-chest drawing at entry; opening then fetched
+`chestopen.png` and drew the open chest. The original missing-art observation
+above describes the earlier world without those files. **[lab]**
+
+The same follow-up reports no file request when the menu toggled and identifies
+the orange rectangle as the unskinned GUI baseline. It did not deliver a
+scripted skin, so it does not establish that a particular skin changes the
+window or identify every server-GUI path. This carries existing published
+observations; no new client run was made for this reconciliation. **[lab]**
+
 ## Open
 
-- Where the 6.x chest art comes from.
-- Whether a GUI skin from the server turns the orange rectangle into a weapon window.
+- [x] ~~Identify the missing chest art in the checked Linux 6.03r7 scene.~~ The [published follow-up](#later-chest-art-and-menu-follow-up) identifies the two served images and their fetch/draw order.
+- [ ] Deliver a scripted skin and observe whether it changes the orange menu rectangle.
