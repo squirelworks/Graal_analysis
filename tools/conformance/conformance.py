@@ -461,7 +461,10 @@ def observe(check: Check, rundir: Path, exe: str = "") -> tuple[bool | None, str
         shot = rundir / "shot.ppm"
         if not shot.exists():
             return None, "no screenshot"
-        sizes = colour_blobs(shot, check.colour, check.tol, check.min_pixels)
+        try:
+            sizes = colour_blobs(shot, check.colour, check.tol, check.min_pixels)
+        except ValueError as e:
+            return None, str(e)
         return len(sizes) >= check.count, f"{len(sizes)} regions of {check.colour} (sizes {sizes[:6]})"
     if check.kind == "hue":
         shot = rundir / "shot.ppm"
@@ -476,7 +479,10 @@ def observe(check: Check, rundir: Path, exe: str = "") -> tuple[bool | None, str
         shot = rundir / "shot.ppm"
         if not shot.exists():
             return None, "no screenshot"
-        f = colour_fraction(shot, check.colour, check.tol, check.region)
+        try:
+            f = colour_fraction(shot, check.colour, check.tol, check.region)
+        except ValueError as e:
+            return None, str(e)
         area = "the screen" if check.region == (0.0, 0.0, 1.0, 1.0) else str(check.region)
         return f >= check.min_fraction, f"{f:.4f} of {area} within {check.tol} of {check.colour}"
     if check.kind == "alive":
