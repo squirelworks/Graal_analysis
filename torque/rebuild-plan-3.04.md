@@ -105,6 +105,21 @@ full acceptance evidence. It establishes no native font or menu equivalence.
 - **Test:** a scripted key press goes binding → script → command (log the call chain); the remap dialog saves a `config.cs` that matches the real one; the console accepts `echo("x");`.
 - **Proves:** keys reach the game the way 3.04 routed them.
 
+#### Bounded ActionMap routing milestone (2026-12-04)
+
+The public rebuild at `c7354ff1` implements event-to-script routing in
+[`input304.cpp`](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/console/engine/input304.cpp#L123).
+Its authored [make/release and map-stack assertions](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/console/engine/tests/input_test.cpp#L104)
+check function arguments `1` then `0`, logged dispatch, push/pop routing and a
+release reaching its original binding after that upper map is popped. These
+are implementation and test-definition observations; the tests were not rerun
+for this reconciliation. They do not establish original-client event ordering.
+**[doc]**
+
+This partial G360 milestone leaves Stage 3 unchecked. The complete console,
+remap/config comparison and scripted key-to-command acceptance against the
+original client remain separate full-stage requirements.
+
 ### Stage 4: `GuiGraalCtrl` (0.0.2 for 3.04)
 
 - A GUI control class that hosts the existing 2D game (levels, ganis, GS1, the 3.04 protocol), sized by `GraalGui.gui`, with the `ChatBar` child and the 31 native methods `engine-304.md` lists for this binary: `moveUp/Left/Down/Right`, `doA/S/D/Q/P/M`, `doMicro`, `setChat`, `setPassWord`, `openServerList`, `selectServer`, `selectServerCategory`, `startOfflineMode`, `connectToSelectedServer`, `serverDirectConnect`, `privateMessageSend`, `playerListOpenPlayer`, `playerListProfile`, `updateLoadLevelFields`, `loadLevel` (three script arguments), `updatePlayerProfile` (ten), `updatePlayerMuted`, and the volume and options setters. Nickname, account and language are `$pref::Graal::` variables in 3.04. `setNickName`, `setAccountName`, `setLanguage` and `retrieveAccountFields` are the 3.153 table, not this one.
@@ -122,7 +137,12 @@ state to its abstract `Game304` interface. An authored
 checks calls from `moveRight(1)`, `moveRight(0)` and `moveUp(1)`; a separate
 [argument-count assertion](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/guigraal/tests/guigraal_test.cpp#L182)
 rejects an extra movement argument. These are implementation and test-definition
-observations, not a test rerun or real-player movement. **[doc]**
+observations. A subsequent display-free run of the checked-in `guigraal-test`
+target compiled successfully and printed `guigraal-test: all passed`. The 26
+required source/header/Makefile blobs were verified against the pinned public
+revision before building the isolated source export. This authored fake-game
+fixture used no original assets and did not run real-player movement, a window,
+login or gameplay. Evidence: `G361-OWNED-BRIDGE-TEST-20261204`. **[doc][test]**
 
 This partial G361 milestone leaves Stage 4 unchecked: shipped-menu login/play,
 native walk/sword/chat and player-list/PM comparisons still require full-stage
