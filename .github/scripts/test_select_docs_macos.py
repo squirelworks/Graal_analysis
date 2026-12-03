@@ -53,10 +53,27 @@ class Fixture:
         return self.commit()
 
     def environment(self, base=None, head=None):
-        checked = self.git('rev-parse', 'HEAD').strip()
+        event_base = base or self.base
+        actual = self.git('rev-parse', 'HEAD').strip()
+        if head is None and actual == event_base:
+            actual = self.commit()
+        event_head = head or actual
+        # Invalid-event tests still use a real ordinary checkout, then mutate metadata.
+        try:
+            self.git('cat-file', '-e', event_base + '^{commit}')
+            self.git('cat-file', '-e', event_head + '^{commit}')
+            merge_base, merge_head = event_base, event_head
+        except subprocess.CalledProcessError:
+            merge_base, merge_head = self.base, actual
+        if merge_base == merge_head:
+            merge_head = self.commit()
+        tree = self.git('rev-parse', merge_head + '^{tree}').strip()
+        checked = self.git('commit-tree', tree, '-p', merge_base, '-p', merge_head,
+                           input='authored normal PR merge checkout').strip()
+        self.git('update-ref', 'HEAD', checked)
         event = self.root / 'event.json'
-        event.write_text(json.dumps({'pull_request': {'base': {'sha': base or self.base},
-                                                     'head': {'sha': head or checked}}}), encoding='utf-8')
+        event.write_text(json.dumps({'pull_request': {'base': {'sha': event_base},
+                                                     'head': {'sha': event_head}}}), encoding='utf-8')
         return {'GITHUB_EVENT_NAME': 'pull_request', 'GITHUB_EVENT_PATH': str(event),
                 'GITHUB_SHA': checked}
 
@@ -154,15 +171,39 @@ class SelectorTests(unittest.TestCase):
             other = fixture.git('commit-tree', root_tree, input='authored unrelated root').strip()
             self.assert_full(fixture, fixture.environment(head=other))
 
-    def test_matching_checkout_sha_still_requires_both_event_commits_as_ancestors(self):
+    def test_extra_code_descendant_checkout_is_rejected(self):
         with self.fixture() as fixture:
             head = fixture.change()
-            tree = fixture.git('rev-parse', 'HEAD^{tree}').strip()
-            unrelated = fixture.git('commit-tree', tree, input='authored unrelated checkout').strip()
-            fixture.git('update-ref', 'HEAD', unrelated)
             environment = fixture.environment(head=head)
+            fixture.change('tool.py')
+            checked = fixture.git('rev-parse', 'HEAD').strip()
+            environment['GITHUB_SHA'] = checked
+            # Old ancestor-only binding admitted this graph: both event commits
+            # remain ancestors and their original diff changes only README.md.
+            fixture.git('merge-base', '--is-ancestor', fixture.base, checked)
+            fixture.git('merge-base', '--is-ancestor', head, checked)
+            self.assertEqual(fixture.git('diff', '--name-only', fixture.base, head).strip(), 'README.md')
             self.assertEqual(self.assert_full(fixture, environment)['reason'],
-                             'checkout-lineage-mismatch')
+                             'checkout-parent-mismatch')
+
+    def test_incorrect_merge_parent_forms_are_full(self):
+        for form in ('single', 'none', 'reversed', 'wrong', 'octopus'):
+            with self.subTest(form=form), self.fixture() as fixture:
+                head = fixture.change()
+                environment = fixture.environment(head=head)
+                tree = fixture.git('rev-parse', head + '^{tree}').strip()
+                side = fixture.git('commit-tree', tree, '-p', fixture.base,
+                                   input='authored distinct side commit').strip()
+                parents = {'single': [head], 'none': [], 'reversed': [head, fixture.base],
+                           'wrong': [fixture.base, side], 'octopus': [fixture.base, head, side]}[form]
+                arguments = ['commit-tree', tree]
+                for parent in parents:
+                    arguments += ['-p', parent]
+                checked = fixture.git(*arguments, input='authored wrong checkout').strip()
+                fixture.git('update-ref', 'HEAD', checked)
+                environment['GITHUB_SHA'] = checked
+                self.assertEqual(self.assert_full(fixture, environment)['reason'],
+                                 'checkout-parent-mismatch')
 
     def test_raw_parser_requires_complete_records(self):
         sha = b'1' * 40

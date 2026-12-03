@@ -58,6 +58,9 @@ def select(repo: Path, environment: dict, enabled: bool = False) -> dict:
         for value in (base, head, checked):
             if git(repo, 'cat-file', '-t', value).strip() != b'commit':
                 raise CollectionError('missing-commit')
+        parents = git(repo, 'show', '-s', '--format=%P', checked).decode().split()
+        if [value.lower() for value in parents] != [base.lower(), head.lower()]:
+            raise CollectionError('checkout-parent-mismatch')
         for value in (base, head):
             try:
                 git(repo, 'merge-base', '--is-ancestor', value, checked)
