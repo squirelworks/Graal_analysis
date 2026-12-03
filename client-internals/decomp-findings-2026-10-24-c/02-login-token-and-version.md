@@ -32,4 +32,4 @@ All tokens come from the binaries (the 8 characters are built one byte at a time
 - 2.05 rev1/rev2: changes only in main-form creation and mouse handling.
 
 ## Server consequence
-A lab or Seihai server that wants all of these clients must list all token strings above. Tokens never contain a version number as such, only the date code, so the server cannot derive a build's capabilities from the token alone: see `04` and `05` for what each build can send/handle.
+A lab or Seihai server that wants all of these clients must list all token strings above. Several revisions share a token, and the [date-code interpretation](#reading-the-digits-inferred) remains inferred rather than an established format. A token alone therefore does not identify a unique build or establish its capabilities: see `04` and `05` for what each build can send/handle. The format question remains open in [question 8](10-open-questions-and-corrections.md#open).
