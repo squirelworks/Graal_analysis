@@ -20,6 +20,7 @@ import secrets
 import sys
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from html.parser import HTMLParser
 from pathlib import Path
 
 # Bind address (the loopback address), without a dotted literal.
@@ -379,57 +380,22 @@ def version_columns(source) -> list[tuple[str, list[dict]]]:
     return columns
 
 
-def _mask_unlinked_lines(text: str):
-    """Yield source lines outside fenced code, with inline code blanked."""
-    lines = text.replace('\r\n', '\n').replace('\r', '\n').split('\n')
-    fence = False
-    for line in lines:
-        if line.startswith('```'):
-            fence = not fence
-            continue
-        if fence:
-            continue
-        chars = list(line)
-        index = 0
-        while index < len(chars):
-            if chars[index] != '`':
-                index += 1
-                continue
-            opener = re.match(r'`+', line[index:])
-            if not opener:
-                break
-            ticks = opener.group(0)
-            close = line.find(ticks, index + len(ticks))
-            if close == -1:
-                for cursor in range(index, len(chars)):
-                    chars[cursor] = ' '
-                break
-            for cursor in range(index, close + len(ticks)):
-                chars[cursor] = ' '
-            index = close + len(ticks)
-        yield ''.join(chars)
-
-
 def outgoing_links(text: str, note_path: str, repo: Path) -> list[str]:
-    """Relative markdown links in `text` that resolve to a note in `repo`."""
-    found = []
-    seen = set()
-    for line in _mask_unlinked_lines(text):
-        index = 0
-        while index < len(line):
-            if line[index] != '[':
-                index += 1
-                continue
-            link = _match_link(line, index, image=False)
-            if not link:
-                index += 1
-                continue
-            rel = _note_target(repo, note_path, link[1])
-            if rel and rel != note_path and rel not in seen:
-                seen.add(rel)
-                found.append(rel)
-            index = link[2]
-    return found
+    """Note links actually emitted by the reader, in first-occurrence order."""
+    class NoteLinks(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.found = []
+
+        def handle_starttag(self, tag, attrs):
+            if tag == 'a':
+                rel = dict(attrs).get('data-note')
+                if rel and rel != note_path and rel not in self.found:
+                    self.found.append(rel)
+
+    links = NoteLinks()
+    links.feed(render_markdown(text, note_path, repo))
+    return links.found
 
 
 def build_edges(repo: Path, index: list[dict] | None = None) -> list[tuple[str, str]]:
