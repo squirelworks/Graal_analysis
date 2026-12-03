@@ -827,6 +827,7 @@ def _starts_new_block(lines: list[str], index: int) -> bool:
 def _render_list(lines, index, note_path, repo, slugs):
     first = _list_marker(lines[index])
     indent, kind, _rest = first
+    start = int(LIST_RE.match(lines[index]).group(2)[:-1]) if kind == 'ol' else 1
     items = []
     total = len(lines)
     while index < total:
@@ -865,7 +866,8 @@ def _render_list(lines, index, note_path, repo, slugs):
             else:
                 item += ' ' + extra
         items.append('<li>' + item + '</li>')
-    return f'<{kind}>{"".join(items)}</{kind}>', index
+    start_attr = f' start="{start}"' if kind == 'ol' and start != 1 else ''
+    return f'<{kind}{start_attr}>{"".join(items)}</{kind}>', index
 
 
 def _render_table(lines, index, note_path, repo, slugs):
