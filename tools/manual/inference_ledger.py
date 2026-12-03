@@ -25,6 +25,7 @@ SKIP = {"app-e-open-questions.md"}
 TAG = re.compile(r"\[([^\]\s]+)\]")
 STRONG = {"bin", "cap", "live", "lab", "wire", "src", "shot", "doc", "file", "srv", "test", "checked"}
 BUILD = re.compile(r"^\d+(\.\d+)+")
+FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 CITE = re.compile(r"\(([\w./#-]+\.md[\w#-]*)\)")
 
 
@@ -41,7 +42,19 @@ def rows():
         if path.name in SKIP:
             continue
         rel = path.relative_to(ROOT).as_posix()
-        for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        fence = None
+        for line in path.read_text(encoding="utf-8").splitlines():
+            marker = FENCE.match(line)
+            if marker:
+                run, rest = marker.groups()
+                if fence:
+                    if run[0] == fence[0] and len(run) >= len(fence) and not rest.strip():
+                        fence = None
+                elif run[0] == "~" or "`" not in rest:
+                    fence = run
+                    continue
+            if fence:
+                continue
             s = line.strip()
             if not (s.startswith("|") and s.endswith("|")) or set(s) <= set("|-: "):
                 continue
