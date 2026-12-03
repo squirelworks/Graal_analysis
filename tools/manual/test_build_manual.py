@@ -163,3 +163,33 @@ def test_a3_pages_become_inserts():
     html = build_manual.PLACEHOLDER.format(pages='<div class="p">x</div>')
     assert '@page{size:A4;margin:0}' in html and '<div class="p">x</div>' in html
     assert callable(build_manual.write_print_set)
+
+
+@pytest.mark.parametrize('name', ['manual.pdf', 'manual-a3-inserts.pdf', 'manual-print-a4.pdf'])
+def test_html_cannot_replace_a_pdf_output(tmp_path, monkeypatch, capsys, name):
+    pdf = tmp_path / 'manual.pdf'
+    html_target = tmp_path / name
+    saved_pdf = b'previous PDF output'
+    html_target.write_bytes(saved_pdf)
+
+    def fake_html(markdown, work, *args):
+        html = work / 'manual.html'
+        html.write_text('<p>synthetic manual</p>', encoding='utf-8')
+        return html
+
+    def unexpected_print(*args):
+        assert html_target.read_bytes() == saved_pdf
+        pytest.fail('conflicting outputs reached the PDF renderer')
+
+    monkeypatch.setattr(build_manual, 'commit_of', lambda root: 'fixture')
+    monkeypatch.setattr(build_manual, 'chapter_files', lambda manual: [])
+    monkeypatch.setattr(build_manual, 'find_pandoc', lambda: 'unused')
+    monkeypatch.setattr(build_manual, 'build_html', fake_html)
+    monkeypatch.setattr(build_manual, 'print_pdf', unexpected_print)
+
+    with pytest.raises(SystemExit) as error:
+        build_manual.main(['--root', str(tmp_path), '--out', str(pdf), '--html', str(html_target)])
+
+    assert error.value.code == 2
+    assert '--html must use a different path' in capsys.readouterr().err
+    assert html_target.read_bytes() == saved_pdf
