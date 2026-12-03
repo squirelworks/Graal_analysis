@@ -202,9 +202,29 @@ def split_row(line: str) -> list[str]:
 
 def _outside_code(text: str, fn) -> str:
     """Apply fn to the parts of text that are not inline code."""
-    parts = re.split(r'(`[^`]*`)', text)
-    return ''.join(p if p.startswith('`') and p.endswith('`') and len(p) > 1 else fn(p)
-                   for p in parts)
+    runs = list(re.finditer(r'`+', text))
+    out, start, i = [], 0, 0
+    while i < len(runs):
+        opening = runs[i]
+        backslashes = 0
+        pos = opening.start() - 1
+        while pos >= 0 and text[pos] == '\\':
+            backslashes += 1
+            pos -= 1
+        if backslashes % 2:
+            i += 1
+            continue
+        end = next((j for j in range(i + 1, len(runs))
+                    if len(runs[j].group()) == len(opening.group())), None)
+        if end is None:
+            i += 1
+            continue
+        closing = runs[end]
+        out.append(fn(text[start:opening.start()]))
+        out.append(text[opening.start():closing.end()])
+        start, i = closing.end(), end + 1
+    out.append(fn(text[start:]))
+    return ''.join(out)
 
 
 def footnote_text(text: str, bib: Bibliography) -> str:
