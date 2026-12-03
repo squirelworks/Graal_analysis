@@ -21,7 +21,8 @@ class CitableHeaderFixtures(unittest.TestCase):
             doc.write_text(''.join(f'| `data/authored.tsv` | {columns} |\n'
                                    for columns in declarations), encoding='utf-8')
             with (root / 'data/authored.tsv').open('w', encoding='utf-8', newline='') as stream:
-                csv.writer(stream, delimiter='\t', quoting=quoting).writerow(fields)
+                if fields:
+                    csv.writer(stream, delimiter='\t', quoting=quoting).writerow(fields)
             with patch.object(catalog, 'ROOT', root), patch.object(catalog, 'DOC', doc):
                 catalog.test_listed_columns_match_each_header()
 
