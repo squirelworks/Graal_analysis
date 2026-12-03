@@ -98,8 +98,11 @@ def descriptor_body(payload: bytes, decoded_length: int) -> tuple[int, bytes]:
 def validate_vectors(vectors: list[dict]) -> list[str]:
     errors = []
     seen = set()
-    for row in vectors:
-        name = row.get("id", "<missing>")
+    for index, row in enumerate(vectors, start=1):
+        name = row.get("id")
+        if not isinstance(name, str) or not name.strip():
+            errors.append(f"vector {index}: id must be a nonempty string")
+            continue
         if name in seen:
             errors.append(f"{name}: duplicate vector id")
         seen.add(name)
