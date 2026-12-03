@@ -311,6 +311,18 @@ def test_judge_probe(cases, tmp_path):
     assert v["verdict"] == "FAIL" and set(v["mismatches"]) == {"compiled", "ready", "tick"}
 
 
+def test_judge_probe_retains_the_matching_report(cases, tmp_path):
+    c = case(cases, "C008")
+    d = _run(tmp_path, log=("trigger ignored (gui,ConfProbe,cf,ready,1)\n"
+                            "trigger ignored (gui,ConfProbe,cf,tick,5)\n"
+                            "trigger ignored (gui,ConfProbe,cf,ready,0)\n"))
+    verdict = cf.judge(c, "5.12", d)
+    assert verdict["verdict"] == "PASS"
+    ready = verdict["checks"]["ready"]
+    assert ready["value"] == "0"
+    assert ready["matched_value"] == "1"
+
+
 def test_probe_values_take_quoted_fields():
     log = 'trigger ignored ("gui","ConfProbe","cf","tv3_delta","6")\ntrigger ignored (gui,ConfProbe,cf,tv3_delta,7)'
     assert cf.probe_values(log, "tv3_delta") == ["6", "7"]
@@ -577,4 +589,3 @@ def test_colour_checks_report_incomplete_frame(tmp_path, kind):
     (tmp_path / "shot.ppm").write_bytes(b"P6\n2 2\n255\n" + bytes(3))
     check = cf.Check(id="colour", kind=kind, colour=(0, 0, 0))
     assert cf.observe(check, tmp_path) == (None, "short PPM")
-

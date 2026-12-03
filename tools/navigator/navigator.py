@@ -797,9 +797,23 @@ def _split_cells(line: str) -> list[str]:
     stripped = line.strip()
     if stripped.startswith('|'):
         stripped = stripped[1:]
-    if stripped.endswith('|'):
-        stripped = stripped[:-1]
-    return [cell.strip() for cell in stripped.split('|')]
+    cells = []
+    cell = []
+    escaped = False
+    for char in stripped:
+        if char == '|':
+            if escaped:
+                # An escaped pipe belongs to the cell, even inside a code span.
+                cell[-1] = '|'
+            else:
+                cells.append(''.join(cell).strip())
+                cell = []
+        else:
+            cell.append(char)
+        escaped = char == '\\' and not escaped
+    if cell or not cells:
+        cells.append(''.join(cell).strip())
+    return cells
 
 
 def _is_separator_row(line: str) -> bool:
