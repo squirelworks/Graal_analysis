@@ -60,6 +60,22 @@ Each stage ends in a test that can fail. "Real" means the original `graalexe` 3.
 - **Test:** all 39 3.04 `.dso` and `main.cs` execute without an unknown-opcode or unknown-function error; the sequence of `exec` calls and `echo` lines matches the real `console.log`; `export("$pref::*")` writes a `prefs.cs` that matches the real one for the same settings.
 - **Proves:** the client's own scripts run, so menus and binds can come from the real files from here on.
 
+#### Bounded sim-object implementation milestone (2026-12-04)
+
+At public rebuild revision `c7354ff1`, the selected
+[object implementation](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/console/engine/engine.cpp#L424)
+provides named-child lookup, set/group membership tracking and recursive group
+child deletion. The authored
+[`test_objects` assertions](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/console/engine/tests/engine_test.cpp#L196)
+check a nested object path, child membership/group identity, field lookup and
+removal of both named objects after deleting the group. These implementation
+and test-definition observations were not executed for this reconciliation.
+**[doc]**
+
+This partial G358 milestone leaves Stage 1 unchecked. Execution of all 39
+shipped DSO files and `main.cs`, the required boot-log ordering and the complete
+same-settings prefs comparison still need their full acceptance evidence.
+
 ### Stage 2: GUI canvas, controls, profiles, fonts, theme
 
 - `GuiCanvas` with `setContent`, `pushDialog`, `popDialog`, cursor; the 31 control classes the scripts create, in the order of how often they occur (text, button, profile, plain control, text edit, scroll, window, check box, pop-up menu, text list, ML text, slider, chunked bitmap, then the rest); `GuiControlProfile` fields; theme bitmap arrays from `common/ui/themes/*` and the `.th` scripts; `.gft` reader (study §4) and Torque-style text layout; relative/right/top sizing.
