@@ -1,6 +1,7 @@
 """Authored explicit-break fixtures; no corpus or listener."""
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -34,3 +35,13 @@ class HardBreakFixtures(unittest.TestCase):
     def test_paired_backslashes_remain_literal_without_a_break(self):
         self.assertEqual(self.render('First\\\\\nSecond'), '<p>First\\\\ Second</p>')
         self.assertEqual(self.render('First\\\\\\\nSecond'), '<p>First\\\\<br>\nSecond</p>')
+
+    def test_soft_wrapped_links_keep_existing_navigation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'b.md').write_text('# B\n', encoding='utf-8')
+            for source in ('[First\nSecond](b.md)', '[Target](b.md\n)'):
+                with self.subTest(source=source):
+                    rendered = navigator.render_markdown(source, 'a.md', root)
+                    self.assertIn('data-note="b.md"', rendered)
+                    self.assertEqual(navigator.outgoing_links(source, 'a.md', root), ['b.md'])

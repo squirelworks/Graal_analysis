@@ -668,6 +668,7 @@ def _match_link(text: str, index: int, image: bool = False):
 
 def _inline(text: str, note_path: str, repo: Path, slugs: dict, *, label_escapes=False) -> str:
     out: list[str] = []
+    link_text = text.replace('\n', ' ')
     index = 0
     length = len(text)
     while index < length:
@@ -710,7 +711,7 @@ def _inline(text: str, note_path: str, repo: Path, slugs: dict, *, label_escapes
             index += 1
             continue
         if text.startswith('![', index):
-            image = _match_link(text, index, image=True)
+            image = _match_link(link_text, index, image=True)
             if image:
                 # Alt text only. No <img>, so the page does not fetch the target.
                 label, dest, end = image
@@ -723,7 +724,7 @@ def _inline(text: str, note_path: str, repo: Path, slugs: dict, *, label_escapes
                 index = end
                 continue
         if text[index] == '[':
-            link = _match_link(text, index, image=False)
+            link = _match_link(link_text, index, image=False)
             if link:
                 out.append(_link(link[0], link[1], note_path, repo, slugs))
                 index = link[2]
