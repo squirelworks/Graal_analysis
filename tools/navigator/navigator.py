@@ -699,6 +699,7 @@ def _match_link(text: str, index: int, image: bool = False):
 
 def _inline(text: str, note_path: str, repo: Path, slugs: dict, *, label_escapes=False) -> str:
     out: list[str] = []
+    link_text = text.replace('\n', ' ')
     index = 0
     length = len(text)
     while index < length:
@@ -714,11 +715,34 @@ def _inline(text: str, note_path: str, repo: Path, slugs: dict, *, label_escapes
             if close == -1:
                 out.append(html.escape(text[index:]))
                 break
-            out.append('<code>' + html.escape(text[index + len(ticks):close]) + '</code>')
+            code = re.sub(r'[ \t]*\n[ \t]*', ' ', text[index + len(ticks):close])
+            out.append('<code>' + html.escape(code) + '</code>')
             index = close + len(ticks)
             continue
+        if text[index] in ' \t':
+            end = index
+            while end < length and text[end] in ' \t':
+                end += 1
+            if end < length and text[end] == '\n':
+                out.append('<br>\n' if text[index:end].endswith('  ') else ' ')
+                index = end + 1
+                continue
+        if text[index] == '\\':
+            end = index
+            while end < length and text[end] == '\\':
+                end += 1
+            if end < length and text[end] == '\n':
+                count = end - index
+                out.append('\\' * (count - count % 2))
+                out.append('<br>\n' if count % 2 else ' ')
+                index = end + 1
+                continue
+        if text[index] == '\n':
+            out.append(' ')
+            index += 1
+            continue
         if text.startswith('![', index):
-            image = _match_link(text, index, image=True)
+            image = _match_link(link_text, index, image=True)
             if image:
                 # Alt text only. No <img>, so the page does not fetch the target.
                 label, dest, end = image
@@ -731,7 +755,7 @@ def _inline(text: str, note_path: str, repo: Path, slugs: dict, *, label_escapes
                 index = end
                 continue
         if text[index] == '[':
-            link = _match_link(text, index, image=False)
+            link = _match_link(link_text, index, image=False)
             if link:
                 out.append(_link(link[0], link[1], note_path, repo, slugs))
                 index = link[2]
@@ -1005,12 +1029,13 @@ def _render_blocks(text: str, note_path: str, repo: Path, slugs: dict) -> str:
             block, index = _render_table(lines, index, note_path, repo, slugs)
             parts.append(block)
             continue
-        buf = [stripped]
+        buf = [line.lstrip()]
         index += 1
         while index < total and lines[index].strip() and not _starts_new_block(lines, index):
-            buf.append(lines[index].strip())
+            buf.append(lines[index].lstrip())
             index += 1
-        parts.append('<p>' + _inline(' '.join(buf), note_path, repo, slugs) + '</p>')
+        buf[-1] = buf[-1].rstrip()
+        parts.append('<p>' + _inline('\n'.join(buf), note_path, repo, slugs) + '</p>')
     return '\n'.join(parts)
 
 
