@@ -112,6 +112,27 @@ def test_render_links_other_notes(tmp_path):
     assert 'data-note="protocol/b.md"' in anchored
 
 
+def test_relative_note_queries_keep_reader_links_and_map_edges(tmp_path):
+    notes = tmp_path / 'notes'
+    notes.mkdir()
+    (notes / 'b.md').write_text('# B\n', encoding='utf-8')
+    (notes / 'b copy.md').write_text('# Copy\n', encoding='utf-8')
+    for destination, target, fragment in (
+        ('b.md', 'notes/b.md', ''),
+        ('b.md#section', 'notes/b.md', '#section'),
+        ('b.md?plain=1', 'notes/b.md', ''),
+        ('b.md?plain=1#section', 'notes/b.md', '#section'),
+        ('b%20copy.md?plain=1#section', 'notes/b copy.md', '#section'),
+    ):
+        text = f'[B]({destination})'
+        assert navigator._note_target(tmp_path, 'notes/a.md', destination) == target
+        assert navigator.outgoing_links(text, 'notes/a.md', tmp_path) == [target]
+        rendered = navigator.render_markdown(text, 'notes/a.md', tmp_path)
+        assert f'href="{navigator.note_href(target)}{fragment}"' in rendered
+        assert f'data-note="{target}"' in rendered
+        assert 'plain=1' not in rendered
+
+
 def test_real_note_emits_only_known_tags():
     text = (REPO / 'protocol' / 'packet-ids.md').read_text(encoding='utf-8')
     text += '\n\n<script>alert(1)</script>\n'
