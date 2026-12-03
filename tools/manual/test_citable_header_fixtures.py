@@ -50,6 +50,10 @@ class CitableHeaderFixtures(unittest.TestCase):
         with self.assertRaises(AssertionError):
             self.check_header(['value', 'name'], csv.QUOTE_MINIMAL, declarations)
 
+    def test_missing_column_declaration_cannot_validate_an_empty_header(self):
+        with self.assertRaisesRegex(ValueError, 'no column names declared'):
+            self.check_header([], csv.QUOTE_MINIMAL, ['no columns'])
+
 
 if __name__ == '__main__':
     unittest.main()
