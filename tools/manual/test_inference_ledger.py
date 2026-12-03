@@ -15,3 +15,34 @@ def test_inf_only_counts():
 
 def test_ledger_is_current():
     assert il.OUT.read_text(encoding="utf-8") == il.render()
+
+
+def test_ledger_ignores_fenced_examples(tmp_path, monkeypatch):
+    manual = tmp_path / "manual"
+    manual.mkdir()
+    (manual / "chapter.md").write_text(
+        "| Real before | First claim | [inf] (notes/before.md) |\n"
+        "  ````markdown\n"
+        "| Backtick example | Example claim | [inf] (notes/example.md) |\n"
+        "```\n"
+        "| Still fenced | Example claim | [inf] (notes/example.md) |\n"
+        "~~~~\n"
+        " `````   \n"
+        "| Real between | Second claim | [inf] (notes/between.md) |\n"
+        "~~~markdown\n"
+        "| Tilde example | Example claim | [inf] (notes/example.md) |\n"
+        "~~~ not a closing fence\n"
+        "| Still tilde fenced | Example claim | [inf] (notes/example.md) |\n"
+        "~~~\n"
+        "| Real after | Third claim | [inf] (notes/after.md) |\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(il, "ROOT", tmp_path)
+    monkeypatch.setattr(il, "MANUAL", manual)
+
+    assert il.render().splitlines() == [
+        "file\trow\tcited\ttext",
+        "manual/chapter.md\tReal before\tnotes/before.md\tFirst claim",
+        "manual/chapter.md\tReal between\tnotes/between.md\tSecond claim",
+        "manual/chapter.md\tReal after\tnotes/after.md\tThird claim",
+    ]
