@@ -21,7 +21,8 @@ class CitableHeaderFixtures(unittest.TestCase):
             doc.write_text(''.join(f'| `data/authored.tsv` | {columns} |\n'
                                    for columns in declarations), encoding='utf-8')
             with (root / 'data/authored.tsv').open('w', encoding='utf-8', newline='') as stream:
-                csv.writer(stream, delimiter='\t', quoting=quoting).writerow(fields)
+                if fields:
+                    csv.writer(stream, delimiter='\t', quoting=quoting).writerow(fields)
             with patch.object(catalog, 'ROOT', root), patch.object(catalog, 'DOC', doc):
                 catalog.test_listed_columns_match_each_header()
 
@@ -49,6 +50,10 @@ class CitableHeaderFixtures(unittest.TestCase):
         self.check_header(['name', 'value'], csv.QUOTE_MINIMAL, declarations)
         with self.assertRaises(AssertionError):
             self.check_header(['value', 'name'], csv.QUOTE_MINIMAL, declarations)
+
+    def test_missing_column_declaration_cannot_validate_an_empty_header(self):
+        with self.assertRaisesRegex(ValueError, 'no column names declared'):
+            self.check_header([], csv.QUOTE_MINIMAL, ['no columns'])
 
 
 if __name__ == '__main__':

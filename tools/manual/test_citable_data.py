@@ -16,6 +16,8 @@ def listed():
         if m:
             name = m.group(1)
             columns = re.findall(r'`([^`]*)`', m.group(2))
+            if not columns:
+                raise ValueError(f'no column names declared for {name}')
             if name in out and out[name] != columns:
                 raise ValueError(f'conflicting column declarations for {name}')
             out[name] = columns
