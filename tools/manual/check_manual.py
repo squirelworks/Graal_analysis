@@ -207,11 +207,12 @@ def reference_body(mf: ManualFile):
     """Keep physical diagnostics; mask code across consecutive paragraph lines."""
     body = list(iter_body(mf))
     table_text = set()
+    table_kinds = {'text', 'table-head', 'table-sep', 'table-row'}
     start = 0
     while start < len(body):
         end = start + 1
-        if body[start][2] == 'text':
-            while (end < len(body) and body[end][2] == 'text'
+        if body[start][2] in table_kinds:
+            while (end < len(body) and body[end][2] in table_kinds
                    and body[end][0] == body[end - 1][0] + 1):
                 end += 1
             segment = body[start:end]

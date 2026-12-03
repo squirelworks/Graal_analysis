@@ -61,6 +61,11 @@ class WrappedReferenceFixtures(unittest.TestCase):
         errors, _ = self.check(body)
         self.assertTrue(any(':7: cross-reference §9.9 does not resolve' in e for e in errors))
 
+    def test_outer_pipe_separator_keeps_unprefixed_body_rows_separate(self):
+        body = '| Header | Other |\n| --- | --- |\nRow ``literal | Value\nReal \u00a79.9`` | Value'
+        errors, _ = self.check(body)
+        self.assertTrue(any(':7: cross-reference \u00a79.9 does not resolve' in e for e in errors))
+
     def test_original_physical_citation_is_still_collected(self):
         errors, cited = self.check('Example ``literal\n§9.9 only`` and [doc] (protocol/authored.md).', source=True)
         self.assertEqual(errors, [])
