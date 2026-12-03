@@ -90,4 +90,11 @@ Earlier same-lab Nov 9 dumps for the same profile family match (no `addtiledef` 
 
 ## Not settled
 
-- [ ] What the type-5 flag changes when drawing or walking.
+The later [published correction](../client-internals/static-reads-appendix-e-2026-11-20-hostb-final.md#what-304-uses-for-tile-types-when-no-addtiledef-arrives-e507)
+settles the selected UPX-unpacked Linux 3.04 walking/type-test path: sheet
+selector 5 ignores board tile ids and uses the level's object shapes;
+`tiletype` returns 0 where no shape covers the position. This sheet selector
+is separate from the type-test argument N = 5 and its list G above. The earlier
+per-level-table explanation is superseded by that correction. **[bin]**
+
+- [ ] What the drawing-side type-5 flag changes on screen; its readers and observable effect remain unseparated.
