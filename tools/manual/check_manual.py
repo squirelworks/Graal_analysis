@@ -203,6 +203,33 @@ def iter_body(mf: ManualFile):
             yield no, line, 'text'
 
 
+def reference_body(mf: ManualFile):
+    """Keep physical diagnostics; mask code across consecutive paragraph lines."""
+    body = list(iter_body(mf))
+
+    def plain_paragraph(item):
+        _no, line, kind = item
+        if kind != 'text' or line.startswith(('    ', '\t')):
+            return False
+        # iter_body intentionally has a smaller block vocabulary than Markdown.
+        # Do not merge its text records across recognizable nonparagraph syntax.
+        boundary = r'^(?:\d+[.)][ \t]+|(?:[-*_][ \t]*){3,}$|[=-]+[ \t]*$|`{3,}|~{3,}|<)'
+        return re.match(boundary, line.lstrip(' ')) is None
+
+    index = 0
+    while index < len(body):
+        end = index + 1
+        if plain_paragraph(body[index]):
+            while (end < len(body) and plain_paragraph(body[end])
+                   and body[end][0] == body[end - 1][0] + 1):
+                end += 1
+        text = '\n'.join(line for _no, line, _kind in body[index:end])
+        prose_lines = mask_inline_code(text).split('\n')
+        for (no, line, kind), prose in zip(body[index:end], prose_lines):
+            yield no, line, kind, prose
+        index = end
+
+
 def source_references(group: str) -> list[tuple[str, str | None]]:
     out = []
     for part in group.split(';'):
@@ -257,12 +284,11 @@ def check_files(root: Path, files: list[ManualFile], report: Report) -> dict[str
     repository_root = root.resolve()
     source_boundaries: dict[str, bool] = {}
     for mf in files:
-        for no, line, kind in iter_body(mf):
+        for no, line, kind, prose in reference_body(mf):
             where = f'{mf.rel}:{no}'
             check_leaks(line, where, report)
             if kind == 'blank':
                 continue
-            prose = mask_inline_code(line)
             for ref in SECTION_REF_RE.findall(prose):
                 if ref not in sections:
                     report.add(where, f'cross-reference §{ref} does not resolve to a heading')

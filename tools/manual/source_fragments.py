@@ -110,7 +110,7 @@ def mask_inline_code(text: str) -> str:
             pos += len(run)
             continue
         end = pos + len(run) + close.end()
-        chars[pos:end] = [' ' for _ in range(end - pos)]
+        chars[pos:end] = ['\n' if ch == '\n' else ' ' for ch in text[pos:end]]
         pos = end
     return ''.join(chars)
 
