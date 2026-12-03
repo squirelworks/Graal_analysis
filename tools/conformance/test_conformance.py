@@ -544,3 +544,9 @@ def test_plan_runs_diff_baselines_first(cases):
     picked = [dataclasses.replace(case(cases, i), expect={b: {"source": "test"}}) for i in ("C035", "C036", "C046")]
     order = [c.id for _, c in run.plan(conf, picked, [b])]
     assert order[0] == "C046"
+
+@pytest.mark.parametrize("kind", ["pixel", "blobs"])
+def test_colour_checks_report_incomplete_frame(tmp_path, kind):
+    (tmp_path / "shot.ppm").write_bytes(b"P6\n2 2\n255\n" + bytes(3))
+    check = cf.Check(id="colour", kind=kind, colour=(0, 0, 0))
+    assert cf.observe(check, tmp_path) == (None, "short PPM")
