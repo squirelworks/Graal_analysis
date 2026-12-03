@@ -1,5 +1,6 @@
 """docs/citable-data.md lists every citable data file and its columns (Graal_analysis#653).
 Each listed file must exist and its header row must match the listed columns, in order."""
+import csv
 import re
 from pathlib import Path
 
@@ -30,7 +31,8 @@ def test_listed_columns_match_each_header():
         if not path.exists():
             problems.append(f'{name}: listed but missing')
             continue
-        header = path.read_text(encoding='utf-8').splitlines()[0].rstrip('\r').split('\t')
+        with path.open(encoding='utf-8', newline='') as stream:
+            header = next(csv.reader(stream, delimiter='\t'), [])
         if header != columns:
             problems.append(f'{name}: header {header} but docs/citable-data.md lists {columns}')
     assert problems == [], '\n'.join(problems)

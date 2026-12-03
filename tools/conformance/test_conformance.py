@@ -171,6 +171,33 @@ def test_images():
     assert len({files[f"conf_sky{i}.png"] for i in range(6)}) == 6
 
 
+def test_c004_overlay_serves_sky_face_colours_in_authored_order(tmp_path):
+    case = cf.load_case(cf.CASES / "c004-sky-faces.toml")
+    overlay = cf.build_world(case, tmp_path)
+    world = (overlay / "config" / "graal3dworld.txt").read_text(encoding="utf-8")
+    sky_line = next(line for line in world.splitlines() if line.startswith("sky "))
+    names = sky_line.split()[1].split(",")
+    # The positions are -Y, +X, +Y, -X, zenith and nadir.
+    expected = [(255, 128, 0), (0, 160, 255), (255, 255, 0),
+                (0, 255, 160), (160, 0, 255), (90, 60, 30)]
+    assert len(names) == len(expected)
+    front = next(check for check in case.checks if check.id == "face_front")
+    assert front.colour == expected[2]
+
+    ppm_path = tmp_path / "face.ppm"
+    for name, rgb in zip(names, expected, strict=True):
+        png = (overlay / "files" / f"{name}.png").read_bytes()
+        ppm_path.write_bytes(run.png_to_ppm(png))
+        width, height, pixels = cf.read_ppm(ppm_path)
+        assert (width, height) == (64, 64), name
+        assert pixels == bytes(rgb) * (width * height), name
+
+        gif = (overlay / "files" / f"{name}.gif").read_bytes()
+        assert gif[:6] == b"GIF87a", name
+        assert struct.unpack("<HH", gif[6:10]) == (16, 16), name
+        assert gif[11] == 0 and gif[13:16] == bytes(rgb), name
+
+
 # ------------------------------------------------------------------ judging
 
 def ppm(path: Path, w: int, h: int, fill, box=None, box_colour=(0, 0, 0)):
@@ -282,6 +309,18 @@ def test_judge_probe(cases, tmp_path):
     (d / "gserver.log").write_text("Graal3D: weapon3d ConfProbe: not compiled (x); sending the source\n")
     v = cf.judge(c, "5.12", d)
     assert v["verdict"] == "FAIL" and set(v["mismatches"]) == {"compiled", "ready", "tick"}
+
+
+def test_judge_probe_retains_the_matching_report(cases, tmp_path):
+    c = case(cases, "C008")
+    d = _run(tmp_path, log=("trigger ignored (gui,ConfProbe,cf,ready,1)\n"
+                            "trigger ignored (gui,ConfProbe,cf,tick,5)\n"
+                            "trigger ignored (gui,ConfProbe,cf,ready,0)\n"))
+    verdict = cf.judge(c, "5.12", d)
+    assert verdict["verdict"] == "PASS"
+    ready = verdict["checks"]["ready"]
+    assert ready["value"] == "0"
+    assert ready["matched_value"] == "1"
 
 
 def test_probe_values_take_quoted_fields():
