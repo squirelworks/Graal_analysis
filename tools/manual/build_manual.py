@@ -17,6 +17,11 @@ placeholder A4 page at each insert's place, so the print set is an A4 run
 plus A3 inserts. Build it into the repo only when the owner
 asks for a build (issue #191, work-plan item 15).
 
+PDF outputs are replaced only after generation and validation succeed.
+Caught promotion failures restore previously replaced PDFs; failed restoration
+retains backups for recovery. Optional `--html` output is separate. This is not
+a crash-atomic transaction or coordination between concurrent builds.
+
 Needs:
   - pandoc on PATH, or the `pypandoc_binary` package (its bundled pandoc);
   - the `playwright` package and its Chromium
@@ -636,6 +641,42 @@ def write_print_set(pdf_path: Path, chromium: str | None) -> list[tuple[int, str
     return listed
 
 
+def promote_pdf_outputs(outputs: list[tuple[Path, Path]]) -> None:
+    """Promote staged PDFs, restoring earlier replacements after a caught error."""
+    backup_dir = Path(tempfile.mkdtemp(prefix='.graal-trm-backup-', dir=outputs[-1][1].parent))
+    backups: dict[Path, Path] = {}
+    promoted: list[Path] = []
+    retain_backups = False
+    try:
+        for _source, target in outputs:
+            if target.exists():
+                backup = backup_dir / target.name
+                shutil.copyfile(target, backup)
+                backups[target] = backup
+        try:
+            for source, target in outputs:
+                source.replace(target)
+                promoted.append(target)
+        except OSError as error:
+            restore_errors = []
+            for target in reversed(promoted):
+                try:
+                    if target in backups:
+                        backups[target].replace(target)
+                    else:
+                        target.unlink()
+                except OSError as restore_error:
+                    restore_errors.append(restore_error)
+            if restore_errors:
+                retain_backups = True
+                raise OSError(f'PDF promotion failed and restoration was incomplete; '
+                              f'backups retained in {backup_dir}') from error
+            raise
+    finally:
+        if not retain_backups:
+            shutil.rmtree(backup_dir)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--root', type=Path, default=ROOT, help='repository root')
@@ -657,33 +698,42 @@ def main(argv: list[str] | None = None) -> int:
     markdown = move_sources(join_chapters(chapter_files(root / 'manual')), bib)
     markdown += '\n\n' + bib.chapter()
     pandoc = find_pandoc()
-    with tempfile.TemporaryDirectory(prefix='graal-trm-') as tmp:
-        html = build_html(markdown, Path(tmp), commit, pandoc, args.version)
-        figures = root / 'manual' / 'figures'
-        if figures.is_dir():
-            shutil.copytree(figures, Path(tmp) / 'figures')
-        if args.html:
-            shutil.copyfile(html, args.html)
-        placed = print_pdf(html, out, args.chromium)
-        marks = add_outline(out, html.read_text(encoding='utf-8'))
-    pdf = scrub_browser_version(out.read_bytes())
-    out.write_bytes(pdf)
-    pages = page_count(pdf)
+    with tempfile.TemporaryDirectory(prefix='.graal-trm-', dir=out.parent) as stage:
+        staged_out = Path(stage) / out.name
+        with tempfile.TemporaryDirectory(prefix='graal-trm-') as tmp:
+            html = build_html(markdown, Path(tmp), commit, pandoc, args.version)
+            figures = root / 'manual' / 'figures'
+            if figures.is_dir():
+                shutil.copytree(figures, Path(tmp) / 'figures')
+            if args.html:
+                shutil.copyfile(html, args.html)
+            placed = print_pdf(html, staged_out, args.chromium)
+            marks = add_outline(staged_out, html.read_text(encoding='utf-8'))
+        pdf = scrub_browser_version(staged_out.read_bytes())
+        staged_out.write_bytes(pdf)
+        pages = page_count(pdf)
+        inserts = write_print_set(staged_out, args.chromium)
+        overflow = [p for p in placed if p[0] == 'overflow']
+        if overflow:
+            print(f'{len(overflow)} table(s) still wider than their page', file=sys.stderr)
+            return 1
+        outputs = []
+        for suffix in ('-a3-inserts.pdf', '-print-a4.pdf'):
+            extra = staged_out.with_name(staged_out.stem + suffix)
+            if extra.exists():
+                outputs.append((extra, out.with_name(out.stem + suffix)))
+        outputs.append((staged_out, out))
+        promote_pdf_outputs(outputs)
     print(f'built {out} from {commit}: {pages} pages'
           + (f', {marks} bookmarks' if marks >= 0 else ', no bookmarks'))
     for cls, head, least in placed:
         where = {'page-wide': 'A4 landscape', 'page-wider': 'A3 landscape'}.get(cls, cls)
         print(f'  {where}: {head} (narrowest {least} px)')
-    inserts = write_print_set(out, args.chromium)
     if inserts:
         print(f'  print set: {out.stem}-print-a4.pdf with {len(inserts)} A3 insert(s) '
               f'in {out.stem}-a3-inserts.pdf')
         for page_no, title in inserts:
             print(f'    page {page_no}: {title}')
-    overflow = [p for p in placed if p[0] == 'overflow']
-    if overflow:
-        print(f'{len(overflow)} table(s) still wider than their page', file=sys.stderr)
-        return 1
     return 0
 
 
