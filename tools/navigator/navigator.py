@@ -122,6 +122,37 @@ def _plain_text(raw: str) -> str:
     return re.sub(r'\s+', ' ', text).strip()
 
 
+def _title_text(raw: str) -> str:
+    text = raw.strip()
+    code = {}
+    prefix = '\0code'
+    while prefix in text:
+        prefix += '_'
+
+    def protect(match):
+        key = f'{prefix}{len(code)}\0'
+        code[key] = match.group(1)
+        return key
+
+    text = re.sub(r'`([^`]*)`', protect, text)
+    text = _plain_text(text)
+    plain = []
+    index = 0
+    while index < len(text):
+        if text[index] == '_' and _is_em_open(text, index):
+            close = _find_em_close(text, index, '_')
+            if close != -1:
+                plain.append(text[index + 1:close])
+                index = close + 1
+                continue
+        plain.append(text[index])
+        index += 1
+    text = ''.join(plain)
+    for key, value in code.items():
+        text = text.replace(key, value)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
 def first_heading(text: str) -> str | None:
     lines = text.replace('\r\n', '\n').replace('\r', '\n').split('\n')
     in_fence = False
@@ -134,11 +165,11 @@ def first_heading(text: str) -> str | None:
             continue
         heading = HEADING_RE.match(stripped)
         if heading:
-            title = _plain_text(heading.group(2))
+            title = _title_text(heading.group(2))
             return title or None
         if index + 1 < len(lines) and SETEXT_RE.match(lines[index + 1].strip()):
             if not stripped.startswith(('#', '>', '-', '*', '+')) and not LIST_RE.match(line):
-                title = _plain_text(stripped)
+                title = _title_text(stripped)
                 if title:
                     return title
     return None
