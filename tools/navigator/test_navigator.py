@@ -450,3 +450,16 @@ def test_render_table_keeps_escaped_pipes_in_their_cells(tmp_path):
     assert '<td>without outer pipe</td><td>trailing|</td>' in rendered
     assert rendered.count('<th>') == 2
     assert rendered.count('<td>') == 4
+
+
+def test_render_table_does_not_consume_next_block_with_pipe(tmp_path):
+    table = '| Column | Value |\n| --- | --- |\n| alpha | beta |\n'
+    cases = [
+        ('## Follow-up | summary\n', '<h2 id="follow-up-summary">Follow-up | summary</h2>'),
+        ('> Keep | this quote\n', '<blockquote><p>Keep | this quote</p></blockquote>'),
+    ]
+    for next_block, expected in cases:
+        rendered = navigator.render_markdown(table + next_block, 'example.md', tmp_path)
+        assert '<td>alpha</td><td>beta</td>' in rendered
+        assert '</table>\n' + expected in rendered
+        assert rendered.count('<td>') == 2
