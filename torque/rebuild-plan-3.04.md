@@ -68,9 +68,13 @@ provides named-child lookup, set/group membership tracking and recursive group
 child deletion. The authored
 [`test_objects` assertions](https://github.com/squirelworks/graal-client-repro/blob/c7354ff1161ab9217aecc4b04e190355d144c207/common/torque/console/engine/tests/engine_test.cpp#L196)
 check a nested object path, child membership/group identity, field lookup and
-removal of both named objects after deleting the group. These implementation
-and test-definition observations were not executed for this reconciliation.
-**[doc]**
+removal of both named objects after deleting the group. A subsequent authored
+`engine-test` run compiled successfully and printed `engine tests passed`;
+its checked-in entry point invokes `test_objects`. The required source blobs,
+including the fixture and assembler header, were verified against the pinned
+public revision before building the isolated export. No original assets or
+native client were used. Evidence: `G358-OWNED-OBJECT-TEST-20261204`.
+**[doc][test]**
 
 This partial G358 milestone leaves Stage 1 unchecked. Execution of all 39
 shipped DSO files and `main.cs`, the required boot-log ordering and the complete

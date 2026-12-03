@@ -243,3 +243,4 @@ MAC-PPC-V5-SEND-COUNT-20261202	macos	selected-same-input-send-count-buffer-updat
 MAC-PPC-V5-RANGE-REQUEST-20261202	macos	selected-same-input-endpoint-to-range-construction-request-static-review
 MAC-PPC-V5-CONSTRUCTOR-20261202	macos	selected-same-input-output-constructor-explicit-stores-static-review
 G361-OWNED-BRIDGE-TEST-20261204	windows	authored-owned-source-movement-bridge-fixture-execution
+G358-OWNED-OBJECT-TEST-20261204	windows	authored-owned-source-object-fixture-execution
