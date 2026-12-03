@@ -710,8 +710,12 @@ def main(argv: list[str] | None = None) -> int:
     out = (args.out or root / 'manual' / 'pdf' / name).resolve()
     companions = [out.with_name(out.stem + suffix)
                   for suffix in ('-a3-inserts.pdf', '-print-a4.pdf')]
-    if args.html and args.html.resolve() in {p.resolve() for p in (out, *companions)}:
-        ap.error('--html must use a different path from the PDF and print set outputs')
+    if args.html:
+        html_target = args.html.resolve()
+        if any(html_target == p.resolve() or
+               (html_target.exists() and p.exists() and html_target.samefile(p))
+               for p in (out, *companions)):
+            ap.error('--html must use a different path from the PDF and print set outputs')
     out.parent.mkdir(parents=True, exist_ok=True)
     commit = commit_of(root)
     bib = Bibliography()

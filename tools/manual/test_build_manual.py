@@ -193,3 +193,26 @@ def test_html_cannot_replace_a_pdf_output(tmp_path, monkeypatch, capsys, name):
     assert error.value.code == 2
     assert '--html must use a different path' in capsys.readouterr().err
     assert html_target.read_bytes() == saved_pdf
+
+
+@pytest.mark.parametrize('name', ['manual.pdf', 'manual-a3-inserts.pdf', 'manual-print-a4.pdf'])
+def test_html_hardlink_cannot_replace_a_pdf_output(tmp_path, monkeypatch, name):
+    import os
+    target = tmp_path / name
+    target.write_bytes(b'previous PDF output')
+    alias = tmp_path / 'alias.html'
+    try:
+        os.link(target, alias)
+    except OSError as error:
+        pytest.skip(f'hardlinks unavailable: {error}')
+
+    def unexpected_build(*args):
+        pytest.fail('hardlink collision reached build work')
+
+    monkeypatch.setattr(build_manual, 'commit_of', unexpected_build)
+    with pytest.raises(SystemExit) as error:
+        build_manual.main(['--root', str(tmp_path), '--out', str(tmp_path / 'manual.pdf'),
+                           '--html', str(alias)])
+    assert error.value.code == 2
+    assert target.read_bytes() == b'previous PDF output'
+    assert alias.read_bytes() == b'previous PDF output'
