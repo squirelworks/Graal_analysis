@@ -132,3 +132,20 @@ class OutputPublicationTests(unittest.TestCase):
             self.invoke('success')
         self.assertEqual(self.out.read_bytes(), b'old publication')
         self.assert_staging_clean()
+
+    def test_print_set_promotion_is_separate_from_main_replacement(self):
+        self.out.write_bytes(b'old publication')
+        (self.root / 'edition-a3-inserts.pdf').write_bytes(b'old inserts')
+        original = Path.replace
+
+        def replace(source, target):
+            if Path(target) == self.out:
+                raise OSError('authored main replacement failure')
+            return original(source, target)
+
+        with patch.object(Path, 'replace', replace), self.assertRaises(OSError):
+            self.invoke('with-inserts')
+        self.assertEqual(self.out.read_bytes(), b'old publication')
+        self.assertEqual((self.root / 'edition-a3-inserts.pdf').read_bytes(), b'new inserts')
+        self.assertEqual((self.root / 'edition-print-a4.pdf').read_bytes(), b'new print copy')
+        self.assert_staging_clean()

@@ -17,6 +17,10 @@ placeholder A4 page at each insert's place, so the print set is an A4 run
 plus A3 inserts. Build it into the repo only when the owner
 asks for a build (issue #191, work-plan item 15).
 
+The main PDF is replaced only after generation and validation succeed.
+Print-set files and optional `--html` output are separate publications; a
+publication error can leave those files newer than the main PDF.
+
 Needs:
   - pandoc on PATH, or the `pypandoc_binary` package (its bundled pandoc);
   - the `playwright` package and its Chromium
