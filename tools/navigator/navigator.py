@@ -643,8 +643,16 @@ def _match_link(text: str, index: int, image: bool = False):
         if text[index] != '[':
             return None
         label_at = index + 1
-    close_label = text.find(']', label_at)
-    if close_label == -1 or text[label_at:close_label].find('\n') != -1:
+    close_label = label_at
+    while close_label < len(text):
+        if text[close_label] == '\\' and close_label + 1 < len(text):
+            close_label += 2
+            continue
+        if text[close_label] in ']\n':
+            break
+        close_label += 1
+    if (close_label == len(text) or text[close_label] != ']'
+            or '\n' in text[label_at:close_label]):
         return None
     if close_label + 1 >= len(text) or text[close_label + 1] != '(':
         return None
@@ -692,11 +700,16 @@ def _match_link(text: str, index: int, image: bool = False):
     return label, dest, cursor + 1
 
 
-def _inline(text: str, note_path: str, repo: Path, slugs: dict) -> str:
+def _inline(text: str, note_path: str, repo: Path, slugs: dict, *, label_escapes=False) -> str:
     out: list[str] = []
     index = 0
     length = len(text)
     while index < length:
+        if (label_escapes and text[index] == '\\' and index + 1 < length
+                and text[index + 1] in '\\[]'):
+            out.append(html.escape(text[index + 1]))
+            index += 2
+            continue
         if text[index] == '`':
             opener = re.match(r'`+', text[index:])
             ticks = opener.group(0)
@@ -730,14 +743,16 @@ def _inline(text: str, note_path: str, repo: Path, slugs: dict) -> str:
             marker = text[index:index + 2]
             close = text.find(marker, index + 2)
             if close != -1:
-                inner = _inline(text[index + 2:close], note_path, repo, slugs)
+                inner = _inline(text[index + 2:close], note_path, repo, slugs,
+                                label_escapes=label_escapes)
                 out.append('<strong>' + inner + '</strong>')
                 index = close + 2
                 continue
         if text[index] in '*_' and _is_em_open(text, index):
             close = _find_em_close(text, index, text[index])
             if close != -1:
-                inner = _inline(text[index + 1:close], note_path, repo, slugs)
+                inner = _inline(text[index + 1:close], note_path, repo, slugs,
+                                label_escapes=label_escapes)
                 out.append('<em>' + inner + '</em>')
                 index = close + 1
                 continue
@@ -747,7 +762,7 @@ def _inline(text: str, note_path: str, repo: Path, slugs: dict) -> str:
 
 
 def _link(label: str, dest: str, note_path: str, repo: Path, slugs: dict) -> str:
-    inner = _inline(label, note_path, repo, slugs)
+    inner = _inline(label, note_path, repo, slugs, label_escapes=True)
     target = _unwrap_dest(dest)
     if target.startswith('#'):
         anchor = _slugify(urllib.parse.unquote(target[1:]))
