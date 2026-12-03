@@ -945,9 +945,7 @@ def _render_table(lines, index, note_path, repo, slugs):
     rows = []
     total = len(lines)
     while index < total and lines[index].strip() and '|' in lines[index]:
-        if _starts_new_block(lines, index) and _is_table_start(
-            lines[index], lines[index + 1] if index + 1 < total else None
-        ):
+        if _starts_new_block(lines, index):
             break
         rows.append(_split_cells(lines[index]))
         index += 1
