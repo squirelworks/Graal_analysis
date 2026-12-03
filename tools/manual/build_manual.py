@@ -226,16 +226,21 @@ def move_sources(markdown: str, bib: Bibliography) -> str:
     """
     out: list[str] = []
     lines = markdown.split('\n')
-    in_fence = False
+    fence_char = ''
+    fence_length = 0
     i = 0
     while i < len(lines):
         line = lines[i]
-        if line.lstrip().startswith('```'):
-            in_fence = not in_fence
+        fence = re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$', line)
+        if fence_char:
+            if (fence and fence[1][0] == fence_char
+                    and len(fence[1]) >= fence_length and not fence[2].strip()):
+                fence_char = ''
             out.append(line)
             i += 1
             continue
-        if in_fence:
+        if fence and (fence[1][0] != '`' or '`' not in fence[2]):
+            fence_char, fence_length = fence[1][0], len(fence[1])
             out.append(line)
             i += 1
             continue
