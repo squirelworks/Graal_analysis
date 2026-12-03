@@ -81,6 +81,14 @@ def load_rows(root: Path) -> list[dict[str, str]]:
         return [dict(r) for r in csv.DictReader(fh, delimiter='\t')]
 
 
+def term_present(term: str, mtext: str) -> bool:
+    """Recognized protocol names need whole identifiers; other spans stay substrings."""
+    lowered = term.lower()
+    if IDENT_RE.fullmatch(term):
+        return re.search(r'(?<!\w)' + re.escape(lowered) + r'(?!\w)', mtext) is not None
+    return lowered in mtext
+
+
 def term_carry(root: Path, rel: str, mtext: str) -> tuple[int, float, list[str]] | None:
     path = root / rel
     if path.suffix != '.md' or not path.is_file():
@@ -88,7 +96,7 @@ def term_carry(root: Path, rel: str, mtext: str) -> tuple[int, float, list[str]]
     terms = note_terms(path.read_text(encoding='utf-8', errors='replace'))
     if not terms:
         return None
-    missing = sorted(t for t in terms if t.lower() not in mtext)
+    missing = sorted(t for t in terms if not term_present(t, mtext))
     return len(terms), 1 - len(missing) / len(terms), missing
 
 
