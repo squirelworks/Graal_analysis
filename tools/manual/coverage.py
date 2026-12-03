@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -43,7 +44,11 @@ def part_of(sections: list[str]) -> str:
         head = s.split('.')[0]
         if head in PARTS:
             return PARTS[head]
-    return f'App. {sections[0]}' if sections else '?'
+    if not sections:
+        return '?'
+    first = sections[0]
+    appendix = re.fullmatch(r'([A-G])(?:#\d+|(?:\.\d+)+)?', first)
+    return f'App. {appendix.group(1) if appendix else first}'
 
 
 def load_explained(root: Path) -> dict[str, dict[str, str]]:

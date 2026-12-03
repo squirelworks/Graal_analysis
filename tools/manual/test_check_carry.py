@@ -89,3 +89,19 @@ def test_protocol_name_matching_keeps_case_and_punctuation_rules(tmp_path):
     assert check_carry.run(root)[1] == [(1.0, 'notes/a.md', 10)]
     # The existing heuristic for arbitrary inline spans is deliberately unchanged.
     assert check_carry.term_present('sample', 'sample_detail')
+
+
+def test_hex_terms_are_not_carried_by_longer_tokens(tmp_path):
+    literals = [f'0x{index:02x}' for index in range(160, 170)]
+    manual = ' '.join(f'{literal}F prefixed_{literal} {literal}_suffix'
+                      for literal in literals)
+    root = make_repo(tmp_path, manual, 'notes/a.md\tcited\t1\t1\t',
+                     note=' '.join(f'`{literal}`' for literal in literals))
+    errors, carries = check_carry.run(root)
+    assert len(errors) == 1 and '0% of 10' in errors[0]
+    assert carries == [(0.0, 'notes/a.md', 10)]
+
+    chapter = root / 'manual' / '01-x.md'
+    chapter.write_text(' '.join(f'(`{literal.upper()}`),' for literal in literals),
+                       encoding='utf-8')
+    assert check_carry.run(root) == ([], [(1.0, 'notes/a.md', 10)])

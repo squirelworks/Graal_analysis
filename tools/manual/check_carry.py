@@ -82,9 +82,9 @@ def load_rows(root: Path) -> list[dict[str, str]]:
 
 
 def term_present(term: str, mtext: str) -> bool:
-    """Recognized protocol names need whole identifiers; other spans stay substrings."""
+    """Recognized protocol names and hex literals need whole tokens."""
     lowered = term.lower()
-    if IDENT_RE.fullmatch(term):
+    if IDENT_RE.fullmatch(term) or HEX_RE.fullmatch(term):
         return re.search(r'(?<!\w)' + re.escape(lowered) + r'(?!\w)', mtext) is not None
     return lowered in mtext
 

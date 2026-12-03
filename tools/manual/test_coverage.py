@@ -76,3 +76,18 @@ def test_protocol_prefixes_are_reported_as_missing(tmp_path):
     (root / 'manual/01-x.md').write_text(' '.join(f'(`{name.lower()}`),' for name in names), encoding='utf-8')
     [record] = coverage.run(root)
     assert record['missing'] == record['unexplained'] == []
+
+
+def test_appendix_citations_share_the_parent_report_group(tmp_path, capsys):
+    root = make_repo(tmp_path, '', 'notes/a.md\tcited\tE.2\t\t')
+    for name in ('b', 'c'):
+        (root / f'notes/{name}.md').write_text(NOTE, encoding='utf-8')
+    with (root / 'manual' / 'sources.tsv').open('a', encoding='utf-8') as fh:
+        fh.write('notes/b.md\tcited\tE#13; A\t\t\n')
+        fh.write('notes/c.md\tcited\tF.1; 4.2\t\t\n')
+
+    assert [r['part'] for r in coverage.run(root)] == ['App. E', 'App. E', 'IV']
+    assert coverage.main(['--root', str(root)]) == 0
+    app_rows = [line.split() for line in capsys.readouterr().out.splitlines()
+                if line.startswith('App.')]
+    assert app_rows == [['App.', 'E', '2', '20', '20', '20', '0%']]
