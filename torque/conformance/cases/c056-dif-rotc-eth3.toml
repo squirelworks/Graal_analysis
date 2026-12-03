@@ -14,7 +14,9 @@ object ConfRotc conf_rotc_eth3.dif 0 60 0
 playershape conf_nomat.3ds
 spawn 0 0 1
 """
-files = ["conf_nomat.3ds", "conf_sky*", "conf_dif_out.png", "conf_dif_floor.png", "conf_dif_a.png", "conf_dif_b.png"]
+# Give the wall material a generated color reference. Keep the load verdict unchanged.
+# The 5.12 case asks for the bare material filename.
+files = ["conf_nomat.3ds", "conf_sky*", "conf_dif_out.png", "conf_dif_floor.png", "conf_dif_a.png", "conf_dif_b.png", "wall2=conf_dif_b.png"]
 derive = [
   { pack = "rotc", pick = "eth3/base.dif", out = "conf_rotc_eth3.dif", version = 44 },
 ]
