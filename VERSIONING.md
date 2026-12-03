@@ -19,6 +19,7 @@ same in every Seihai repo.
 - **Release notes:** `docs/releases/vX.Y.Z.md`.
 - **How a release is made:** After the notes merge, someone runs the release workflow with the version. It refuses to run without the notes file. As AGENTS.md says, tags are made only with the owner's go-ahead.
 - **Next milestone:** [#653](https://github.com/squirelworks/Graal_analysis/issues/653) (TRM 0.1.0).
+  The published [v0.0.8](docs/releases/v0.0.8.md#section-numbers-that-changed) and [v0.0.9](docs/releases/v0.0.9.md#section-numbers-that-changed) notes establish that existing sections were not renumbered from v0.0.7 through v0.0.9. The remaining release comparison is v0.0.9 against the fixed v0.1.0 candidate; its renumbering table and the #653 release checklist remain pending.
 - **1.0.0 criteria:** [#370](https://github.com/squirelworks/Graal_analysis/issues/370) (research track toward TRM 1.0.0), with the brief in [#191](https://github.com/squirelworks/Graal_analysis/issues/191).
 - **Long-term roadmap:** [#370](https://github.com/squirelworks/Graal_analysis/issues/370) and [#191](https://github.com/squirelworks/Graal_analysis/issues/191).
 - **Check:** No `version-guard` check: the version isn't kept in a file this repo's PRs change.
