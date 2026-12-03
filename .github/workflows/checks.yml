@@ -195,6 +195,9 @@ jobs:
       - name: pytest tools/gs1-lint
         run: python -m pytest tools/gs1-lint -q
 
+      - name: Test release book workspace ownership
+        run: python -m unittest discover -s tools/release -p test_build_book_workspace.py
+
   # One PDF render on ubuntu-latest only (no Windows/macOS matrix).
   manual-pdf:
     name: manual PDF

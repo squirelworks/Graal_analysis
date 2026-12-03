@@ -34,13 +34,14 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "release" / "0.0.1"
 CSS = ROOT / "tools" / "release" / "book.css"
-WORK = Path("/tmp/graal-book-build")
+WORK: Path
 MAX_PAGES = 100
 # Sum of separately measured piece lengths. The merged PDF is this long or
 # shorter, because each piece was measured with its own closing page.
@@ -1105,17 +1106,22 @@ def publish_one(key: str) -> None:
 
 
 def main() -> None:
+    global WORK
+
     only: str | None = None
     if len(sys.argv) == 3 and sys.argv[1] == "--only":
         only = sys.argv[2]
     elif len(sys.argv) != 1:
         raise SystemExit("usage: python3 tools/release/build_book.py [--only KEY]")
-    if WORK.exists():
-        shutil.rmtree(WORK)
-    WORK.mkdir(parents=True)
     missing = [cmd for cmd in ("pandoc", "weasyprint", "pdfinfo", "pdftotext") if shutil.which(cmd) is None]
     if missing:
         raise SystemExit("missing tools: " + ", ".join(missing))
+    with tempfile.TemporaryDirectory(prefix="graal-book-build-") as work:
+        WORK = Path(work)
+        build(only)
+
+
+def build(only: str | None) -> None:
     if only is not None:
         publish_one(only)
         return
