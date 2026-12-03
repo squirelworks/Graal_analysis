@@ -16,7 +16,7 @@ Each PDF is produced with:
       --resource-path=. \
       -f markdown-raw_html-smart-tex_math_dollars
 
-Requires pandoc, weasyprint, and pdfinfo. No third-party Python packages.
+Requires pandoc, weasyprint, pdfinfo, and pdftotext. No third-party Python packages.
 Page counts in release/0.0.1/README.md come from pdfinfo. A part over 100
 pages is split and measured again.
 

@@ -2,7 +2,8 @@
 
 `build_book.py` writes `release/0.0.1/` from the markdown notes in this
 checkout. Standard library only. Install `pandoc`, a weasyprint binary on
-`PATH` (pandoc's `--pdf-engine=weasyprint`), and `pdfinfo` (poppler).
+`PATH` (pandoc's `--pdf-engine=weasyprint`), and Poppler's `pdfinfo` and
+`pdftotext`. The latter extracts each PDF's text for the existing content check.
 
 From the repository root:
 
