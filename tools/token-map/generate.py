@@ -111,7 +111,8 @@ def parse(text: str) -> list[dict[str, str]]:
         plain = raw_token.strip("`")
         state = "none" if plain == "none" else "unresolved" if plain == "unknown" else "known"
         token = plain if state == "known" else ""
-        if token and (not token.isascii() or any(c.isspace() or c == "`" for c in token)):
+        if state == "known" and (not token or not token.isascii()
+                                 or any(c.isspace() or c == "`" for c in token)):
             raise ValueError(f"catalogue line {number}: token must be one exact ASCII value")
         sources = evidence_sources(details)
         combined = signature(sources)
