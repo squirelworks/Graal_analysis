@@ -62,3 +62,17 @@ def test_excluded_rows_are_not_measured(tmp_path):
 
 def test_runs_on_repo():
     assert coverage.run(REPO)
+
+
+def test_protocol_prefixes_are_reported_as_missing(tmp_path):
+    names = [f'PLO_SAMPLE{i:02d}' for i in range(10)]
+    root = make_repo(tmp_path, ' '.join(name + '_DETAIL' for name in names),
+                     'notes/a.md\tcited\t1\t1\t')
+    (root / 'notes/a.md').write_text(' '.join(f'`{name}`' for name in names), encoding='utf-8')
+    [record] = coverage.run(root)
+    assert record['terms'] == 10
+    assert record['missing'] == sorted(names)
+    assert record['unexplained'] == sorted(names)
+    (root / 'manual/01-x.md').write_text(' '.join(f'(`{name.lower()}`),' for name in names), encoding='utf-8')
+    [record] = coverage.run(root)
+    assert record['missing'] == record['unexplained'] == []

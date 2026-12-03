@@ -68,3 +68,24 @@ def test_file_names_are_not_terms():
 def test_repository_passes():
     errs, _ = check_carry.run(REPO)
     assert errs == [], '\n'.join(errs)
+
+
+def test_protocol_names_are_not_carried_by_longer_identifiers(tmp_path):
+    names = [f'PLO_SAMPLE{i:02d}' for i in range(10)]
+    note = ' '.join(f'`{name}`' for name in names)
+    manual = ' '.join(name + suffix for name in names for suffix in ('_DETAIL', '1'))
+    root = make_repo(tmp_path, manual, 'notes/a.md\tcited\t1\t1\t', note=note)
+    errors, carries = check_carry.run(root)
+    assert len(errors) == 1 and '0% of 10' in errors[0]
+    assert carries == [(0.0, 'notes/a.md', 10)]
+
+
+def test_protocol_name_matching_keeps_case_and_punctuation_rules(tmp_path):
+    names = [f'PLO_SAMPLE{i:02d}' for i in range(10)]
+    root = make_repo(tmp_path, ' '.join(f'(`{name.lower()}`),' for name in names),
+                     'notes/a.md\tcited\t1\t1\t',
+                     note=' '.join(f'`{name}`' for name in names))
+    assert check_carry.run(root)[0] == []
+    assert check_carry.run(root)[1] == [(1.0, 'notes/a.md', 10)]
+    # The existing heuristic for arbitrary inline spans is deliberately unchanged.
+    assert check_carry.term_present('sample', 'sample_detail')
