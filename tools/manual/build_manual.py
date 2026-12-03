@@ -657,33 +657,41 @@ def main(argv: list[str] | None = None) -> int:
     markdown = move_sources(join_chapters(chapter_files(root / 'manual')), bib)
     markdown += '\n\n' + bib.chapter()
     pandoc = find_pandoc()
-    with tempfile.TemporaryDirectory(prefix='graal-trm-') as tmp:
-        html = build_html(markdown, Path(tmp), commit, pandoc, args.version)
-        figures = root / 'manual' / 'figures'
-        if figures.is_dir():
-            shutil.copytree(figures, Path(tmp) / 'figures')
-        if args.html:
-            shutil.copyfile(html, args.html)
-        placed = print_pdf(html, out, args.chromium)
-        marks = add_outline(out, html.read_text(encoding='utf-8'))
-    pdf = scrub_browser_version(out.read_bytes())
-    out.write_bytes(pdf)
-    pages = page_count(pdf)
+    with tempfile.TemporaryDirectory(prefix='.graal-trm-', dir=out.parent) as stage:
+        staged_out = Path(stage) / out.name
+        with tempfile.TemporaryDirectory(prefix='graal-trm-') as tmp:
+            html = build_html(markdown, Path(tmp), commit, pandoc, args.version)
+            figures = root / 'manual' / 'figures'
+            if figures.is_dir():
+                shutil.copytree(figures, Path(tmp) / 'figures')
+            if args.html:
+                shutil.copyfile(html, args.html)
+            placed = print_pdf(html, staged_out, args.chromium)
+            marks = add_outline(staged_out, html.read_text(encoding='utf-8'))
+        pdf = scrub_browser_version(staged_out.read_bytes())
+        staged_out.write_bytes(pdf)
+        pages = page_count(pdf)
+        inserts = write_print_set(staged_out, args.chromium)
+        overflow = [p for p in placed if p[0] == 'overflow']
+        if overflow:
+            print(f'{len(overflow)} table(s) still wider than their page', file=sys.stderr)
+            return 1
+        # Print-set files are separate publications; promote the main PDF last.
+        for suffix in ('-a3-inserts.pdf', '-print-a4.pdf'):
+            extra = staged_out.with_name(staged_out.stem + suffix)
+            if extra.exists():
+                extra.replace(out.with_name(out.stem + suffix))
+        staged_out.replace(out)
     print(f'built {out} from {commit}: {pages} pages'
           + (f', {marks} bookmarks' if marks >= 0 else ', no bookmarks'))
     for cls, head, least in placed:
         where = {'page-wide': 'A4 landscape', 'page-wider': 'A3 landscape'}.get(cls, cls)
         print(f'  {where}: {head} (narrowest {least} px)')
-    inserts = write_print_set(out, args.chromium)
     if inserts:
         print(f'  print set: {out.stem}-print-a4.pdf with {len(inserts)} A3 insert(s) '
               f'in {out.stem}-a3-inserts.pdf')
         for page_no, title in inserts:
             print(f'    page {page_no}: {title}')
-    overflow = [p for p in placed if p[0] == 'overflow']
-    if overflow:
-        print(f'{len(overflow)} table(s) still wider than their page', file=sys.stderr)
-        return 1
     return 0
 
 
