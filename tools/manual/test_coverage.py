@@ -91,3 +91,12 @@ def test_appendix_citations_share_the_parent_report_group(tmp_path, capsys):
     app_rows = [line.split() for line in capsys.readouterr().out.splitlines()
                 if line.startswith('App.')]
     assert app_rows == [['App.', 'E', '2', '20', '20', '20', '0%']]
+
+
+def test_contributor_readme_does_not_count_as_manual_coverage(tmp_path):
+    full = ' '.join(f'term{i:02d}' for i in range(10))
+    root = make_repo(tmp_path, 'term00', 'notes/a.md\tcited\t1\t1\t')
+    (root / 'manual' / 'README.md').write_text(full, encoding='utf-8')
+    [record] = coverage.run(root)
+    assert record['missing'] == [f'term{i:02d}' for i in range(1, 10)]
+    assert coverage.main(['--root', str(root), '--strict']) == 1

@@ -71,8 +71,10 @@ def note_terms(text: str) -> set[str]:
 
 
 def manual_text(root: Path) -> str:
+    manual = root / 'manual'
+    # The manual builder does not include the contributor README.
     parts = [p.read_text(encoding='utf-8', errors='replace')
-             for p in sorted((root / 'manual').rglob('*.md'))]
+             for p in sorted(manual.rglob('*.md')) if p != manual / 'README.md']
     return '\n'.join(parts).lower()
 
 
