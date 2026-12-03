@@ -48,6 +48,19 @@ class LedgerTests(unittest.TestCase):
         self.assertNotEqual(payload[3:], bytes.fromhex("dead"))
     def test_invalid_fixture_hex_is_not_an_expected_boundary_rejection(self):
         self.assertTrue(validate_vectors([dict(id="bad", payload_hex="not-hex", decoded_descriptor_length=0, expected="tool-reject")]))
+    def test_vector_ids_report_metadata_errors_before_set_lookup(self):
+        valid = dict(id="authored", payload_hex="0000", decoded_descriptor_length=0,
+                     expected="slice", body_offset=2, body_hex="")
+        self.assertEqual(validate_vectors([valid]), [])
+        for value in ([], {}, None, True, 7, "", "   "):
+            with self.subTest(value=value):
+                row = dict(valid, id=value)
+                errors = validate_vectors([row])
+                self.assertTrue(any("id must be a nonempty string" in e for e in errors))
+        missing = dict(valid)
+        del missing["id"]
+        self.assertTrue(validate_vectors([missing]))
+        self.assertTrue(any("duplicate vector id" in e for e in validate_vectors([valid, valid])))
     def test_strict_reject_is_tool_policy(self):
         for payload, length in [(b"", 0), (b"00", -1), (b"00", True), (b"00x", 2)]:
             with self.assertRaises(ValueError):
