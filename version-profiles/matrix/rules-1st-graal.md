@@ -118,11 +118,22 @@ See `seihai-gaps.md`. Seihai has no era A profile. When one is added, the 1.39 /
 
 ## 1.32
 
-Not tagged: a listing of the Decompile folder on 2026-11-01, client exports and the Accessories folder, still has no 1.32 export, so no death, hurt or wall number is added.
+The 2026-11-01 no-export status is superseded by the published
+[1.32 study](rules-132.md#summary), dated 2026-11-12. It reports static readings
+for hurt, knockback, death, sword reach and wall/walk tests. This is a reference
+to that study, not a new native read or an authenticated binding to a separately
+catalogued executable. Its measurements and qualifications remain specific to
+its reported input; later First Graal findings above do not fill its gaps.
+
+The [remaining questions](rules-132.md#still-open) include the respawn-heart
+value, numeric walk/knockback probe offsets and the one-heart baddy identity;
+the study also leaves exact sword-span endpoints untagged. The remaining eras
+A–B are not answered by the 1.32 study. **[doc]**
 
 ## Still open
 
 - [x] ~~Locate the dead-state counter increment and cap.~~ [Exact-input follow-up](../../client-internals/first-graal-death-counter-2026-11-09.md) establishes the static 0-to-30 progression; wall-clock duration remains unmeasured.
 - [x] ~~Resolve the selected sword-box endpoints and unit-length question.~~ [Edge comparisons](#selected-exact-input-sword-edges) and the [stored/attempted knockback sequence](#selected-sword-knockback-stores-and-consumer) answer the static question for this exact input; runtime, cadence and wider caller claims remain separate.
 - [x] ~~Read the 1st Graal probe, nudge and step tables.~~ [Static follow-up](../../client-internals/first-graal-movement-2026-11-09.md) supplies exact-input values; 1.39 remains separate.
-- [ ] 1.32 for all five rules, and the rest of eras A and B.
+- [x] ~~Locate a published 1.32 study for the five rule families.~~ [The bounded study](rules-132.md#summary) is available; this does not settle all values or input identity.
+- [ ] Resolve the 1.32 study's remaining qualifications above and the rest of eras A and B.
