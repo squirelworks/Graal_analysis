@@ -356,7 +356,7 @@ G354	torque/protocol19-server.md	line 165	ShapeBase's main update section and Pl
 G355	torque/protocol19-server.md	line 166	3.153's Camera, CameraData and move layouts. They are assumed to match 4.04r2 (same Torque line, same net classes); not checked against the Mac binary.	static	static: cloud or a host (lab host A/B)	medium	free
 G356	torque/rebuild-plan-3.04.md	line 34	Decision: the Torque layer's language (squirelworks/graal-delphi#110)	static	static: cloud or a host (lab host A/B)	medium	free
 G357	torque/rebuild-plan-3.04.md	line 35	Stage 0: reference captures of the real 3.04	lab	Win10 VM on lab host B or Linux VM (Wine)	medium	free
-G358	torque/rebuild-plan-3.04.md	line 36	Stage 1: script VM and sim objects	static	static: cloud or a host (lab host A/B)	medium	free
+G358	torque/rebuild-plan-3.04.md	Stage 1: script VM and sim objects / Bounded sim-object implementation milestone	Stage 1: script VM and sim objects	static	static: cloud or a host (lab host A/B)	medium	partial — named-object/group implementation and authored assertions reconciled; full DSO/log/prefs acceptance open
 G359	torque/rebuild-plan-3.04.md	Stage 2: GUI canvas, controls, profiles, fonts, theme / Bounded font implementation milestone	Stage 2: GUI canvas, controls, profiles, fonts, theme	static	static: cloud or a host (lab host A/B)	medium	partial — .gft reader and glyph-metric implementation/test definitions reconciled; full Stage 2 shipped-menu/pixel-diff acceptance open
 G360	torque/rebuild-plan-3.04.md	line 38	Stage 3: input, console, prefs	static	static: cloud or a host (lab host A/B)	medium	free
 G361	torque/rebuild-plan-3.04.md	line 39	Stage 4: GuiGraalCtrl (0.0.2 for 3.04)	static	static: cloud or a host (lab host A/B)	medium	free
