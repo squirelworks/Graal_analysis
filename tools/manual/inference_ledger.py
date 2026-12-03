@@ -20,6 +20,8 @@ import pathlib
 import re
 import sys
 
+from check_manual import source_references
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MANUAL = ROOT / "manual"
 OUT = MANUAL / "inference-ledger.tsv"
@@ -28,7 +30,8 @@ TAG = re.compile(r"\[([^\]\s]+)\]")
 STRONG = {"bin", "cap", "live", "lab", "wire", "src", "shot", "doc", "file", "srv", "test", "checked"}
 BUILD = re.compile(r"^\d+(\.\d+)+")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
-CITE = re.compile(r"\(([\w./#-]+\.md[\w#-]*)\)")
+CITE = re.compile(r"\(([^()]+)\)")
+CITE_PATH = re.compile(r"[\w./#-]+\.md[\w#-]*")
 
 
 def tags(cell):
@@ -71,7 +74,13 @@ def rows():
                 continue
             key = re.sub(r"\s+", " ", cells[0])[:80]
             text = re.sub(r"\s+", " ", " | ".join(cells[1:-1]))[:240]
-            cites = ", ".join(dict.fromkeys(CITE.findall(src)))
+            references = []
+            for group in CITE.findall(src):
+                for path, fragment in source_references(group):
+                    citation = path + ('#' + fragment if fragment is not None else '')
+                    if CITE_PATH.fullmatch(citation):
+                        references.append(citation)
+            cites = ", ".join(dict.fromkeys(references))
             yield rel, key, cites, text
 
 
