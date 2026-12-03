@@ -409,6 +409,8 @@ class _Headings(HTMLParser):
         self._text: list[str] = []
 
     def handle_starttag(self, tag, attrs):
+        if tag == 'br' and self._cur:
+            self._text.append(' ')
         if tag in ('h1', 'h2') and dict(attrs).get('id'):
             self._cur = (int(tag[1]), dict(attrs)['id'])
             self._text = []
