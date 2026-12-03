@@ -82,13 +82,14 @@ def is_loopback_host(host: str) -> bool:
 def note_matches(entry: dict, query: str) -> bool:
     """Case-insensitive substring of the title or the path.
 
+    Final sigma and ordinary sigma compare alike after lowercasing.
     An empty query matches every note. The browser uses the same rule.
     There is no server-side search.
     """
-    needle = (query or '').strip().lower()
+    needle = (query or '').strip().lower().replace("\u03c2", "\u03c3")
     if not needle:
         return True
-    return needle in entry['title'].lower() or needle in entry['path'].lower()
+    return needle in entry['title'].lower().replace("\u03c2", "\u03c3") or needle in entry['path'].lower().replace("\u03c2", "\u03c3")
 
 
 def filter_notes(entries: list[dict], query: str) -> list[dict]:
@@ -1089,14 +1090,14 @@ APP_SCRIPT = """
   var count = document.getElementById("count");
 
   // Same rule as note_matches(): empty query matches all; otherwise a
-  // case-insensitive substring of the title or the path. No remote search.
+  // case-insensitive substring; final/ordinary sigma compare alike. No remote search.
   function noteMatches(title, path, query) {
-    var q = String(query || "").trim().toLowerCase();
+    var q = String(query || "").trim().toLowerCase().replace(/\u03c2/g, "\u03c3");
     if (!q) {
       return true;
     }
-    title = String(title || "").toLowerCase();
-    path = String(path || "").toLowerCase();
+    title = String(title || "").toLowerCase().replace(/\u03c2/g, "\u03c3");
+    path = String(path || "").toLowerCase().replace(/\u03c2/g, "\u03c3");
     return title.indexOf(q) !== -1 || path.indexOf(q) !== -1;
   }
 
