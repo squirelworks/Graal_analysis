@@ -178,7 +178,7 @@ jobs:
     name: leak-and-smoke (macos-15)
     needs: docs-scope
     # Unknown/missing outputs and scope-job failure retain the full Mac job.
-    if: ${{ !cancelled() && needs.docs-scope.outputs.defer_macos != 'true' }}
+    if: ${{ !cancelled() && (needs.docs-scope.result != 'success' || needs.docs-scope.outputs.defer_macos != 'true') }}
     runs-on: macos-15
     defaults:
       run:
