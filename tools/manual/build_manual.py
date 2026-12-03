@@ -289,6 +289,9 @@ def move_sources(markdown: str, bib: Bibliography) -> str:
                 drop = drop[:-1]
             for n, row in enumerate(block):
                 cells = split_row(row)
+                if n > 1 and drop:
+                    # Short Markdown rows have empty cells up to the header width.
+                    cells += [''] * max(0, len(head) - len(cells))
                 if n == 1:
                     cells = [c for k, c in enumerate(cells) if k not in drop]
                     out.append('| ' + ' | '.join(cells) + ' |')

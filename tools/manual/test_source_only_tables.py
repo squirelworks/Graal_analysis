@@ -30,3 +30,18 @@ class SourceOnlyTables(unittest.TestCase):
         out = bm.move_sources('| Source | Value |\n| --- | --- |\n| lava | 1 |\n', bm.Bibliography())
         self.assertEqual(out.splitlines()[0], '| Source | Value |')
         self.assertIn('lava', out)
+
+    def test_short_source_rows_keep_description_and_citation(self):
+        bib = bm.Bibliography()
+        out = bm.move_sources('| Source | Sources |\n| --- | --- |\n| short [bin] (notes/a.md) |\n| first [bin] (notes/b.md) | second [inf] (notes/c.md) |\n', bib)
+        rows = out.splitlines()
+        self.assertIn('short', rows[2])
+        self.assertIn('href="#src-1"', rows[2])
+        self.assertEqual(set(bib.number), {'notes/a.md', 'notes/b.md', 'notes/c.md'})
+
+    def test_short_descriptive_row_survives_selected_columns(self):
+        bib = bm.Bibliography()
+        out = bm.move_sources('| Source | Sources |\n| --- | --- |\n| plain description |\n| first [bin] (notes/a.md) | second [inf] (notes/b.md) |\n', bib)
+        self.assertIn('plain description', out.splitlines()[2])
+        self.assertIn('href="#src-1"', out)
+        self.assertIn('href="#src-2"', out)
