@@ -397,3 +397,18 @@ def test_server_refuses_non_loopback(tmp_path):
     assert navigator.main(['--host', 'example.invalid', '--repo', str(tmp_path)]) == 2
     assert navigator.is_loopback_host(navigator.LOOPBACK)
     assert navigator.DEFAULT_PORT == 8765
+
+
+def test_render_table_keeps_escaped_pipes_in_their_cells(tmp_path):
+    markdown = (
+        r'| Name \| alias | Example |' + '\n'
+        '| --- | --- |\n'
+        r'| ordinary \| text | `a\|b` |' + '\n'
+        r'without outer pipe | trailing\|' + '\n'
+    )
+    rendered = navigator.render_markdown(markdown, 'fixture.md', tmp_path)
+    assert '<th>Name | alias</th><th>Example</th>' in rendered
+    assert '<td>ordinary | text</td><td><code>a|b</code></td>' in rendered
+    assert '<td>without outer pipe</td><td>trailing|</td>' in rendered
+    assert rendered.count('<th>') == 2
+    assert rendered.count('<td>') == 4
