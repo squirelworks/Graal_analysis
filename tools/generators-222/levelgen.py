@@ -172,7 +172,12 @@ def _tail(text):
     i = 0
     while i < len(lines):
         line = lines[i]
-        if line.startswith('LINK '):
+        if line.startswith(('SIGN ', 'BADDY ')):
+            terminator = 'SIGNEND' if line.startswith('SIGN ') else 'BADDYEND'
+            i += 1
+            while i < len(lines) and lines[i].strip() != terminator:
+                i += 1
+        elif line.startswith('LINK '):
             links.append(line)
         elif line.startswith('NPC '):
             block = [line]
