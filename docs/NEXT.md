@@ -183,7 +183,8 @@ These checks credit the named merged notes and manual carry, not whole research-
   - [x] ~~Compare genuine 5.12 and 5.00r7 per-property value widths; matching case sets do not settle them.~~ Same widths in all four streams; NPC script (1) is dropped by 5.12 except the sparring-zone marker ([note](../protocol/player-props-5x-status.md#genuine-512-has-the-same-widths-g173--g098-2026-11-25)).
 
 - [x] **Carry the measured Linux 6.03r7 item behavior into the manual.** ~~Separate input packets, corrected idle-VM timing and screen effects from server replies.~~ [Study](../client-internals/items-603r7-black-box.md); manual §4.5.8, App. E#327.
-  - [ ] Identify the missing chest art and test the proposed menu-skin dependency (App. E#327).
+  - [x] ~~Identify the missing chest art in the checked Linux 6.03r7 scene.~~ [Existing lab follow-up](../protocol/lab-appe-hostb-2026-11-20.md#603r7-chest-art-and-menu-e327) identifies the served closed/open images and the unskinned menu baseline.
+  - [ ] Deliver a scripted skin and observe its effect on the orange menu rectangle; the published follow-up did not deliver one (App. E#327).
 - [x] **Establish direct symbolic GANI placement context.** ~~Separate ANI PARAM1 references from SPRITE sheet tokens in the inspected mobile resources.~~ [File evidence](../formats/ios-gani-param1-placements.md); manual §3.3.8. Two shared forms, not a native playback test.
   - [x] ~~Reconcile uppercase `PARAM1` preservation and fallback in the named consumers (G231).~~ [Current source and test audit](../formats/ios-gani-param1-placements.md#consumer-reconciliation-2026-11-21); native resolution remains open.
   - [ ] Establish native resolution separately; coordinate/slot/case acceptance and playback remain open in the [same study](../formats/ios-gani-param1-placements.md#limits-and-next-questions).
