@@ -242,5 +242,36 @@ class LevelGen(unittest.TestCase):
         self.assertIn('say 1;', files['world_a-01.nw'])
 
 
+    def test_second_run_does_not_promote_block_text_to_records(self):
+        tiles = [0] * (64 * 64)
+        tiles[2] = 9
+        links = ['LINK kept.nw 1 2 3 4 5 6']
+        npcs = [nwtext.npc_block('kept.png', 4, 5, 'if (created) say 1;')]
+        later_link = 'LINK later.nw 6 5 4 3 2 1'
+        later_npc = nwtext.npc_block('later.png', 6, 7, 'if (created) say 2;')
+        expected = nwtext.level_text(
+            tiles, links=links + [later_link], npcs=npcs + [later_npc],
+        )
+        for header, terminator in (('SIGN 1 2', 'SIGNEND'),
+                                   ('BADDY 3 4 1', 'BADDYEND')):
+            with self.subTest(block=header):
+                body = '\n'.join([
+                    header,
+                    'LINK example.nw 1 2 3 4 5 6',
+                    'NPC example.png 1 2',
+                    'NPCEND',
+                    terminator,
+                ])
+                old = nwtext.level_text(tiles) + '\n'.join(
+                    links + npcs + [body, later_link, later_npc],
+                ) + '\n'
+                files = levelgen.generate(
+                    'world', self._image(64, 64, (24, 140, 24)), 64, 64,
+                    existing={'world_a-01.nw': old},
+                )
+                self.assertEqual(files['world_a-01.nw'], expected)
+
+
+
 if __name__ == '__main__':
     unittest.main()
