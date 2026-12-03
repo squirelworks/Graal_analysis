@@ -50,10 +50,19 @@ def board_lines(tiles):
 
 
 def parse_board(text):
-    """Read BOARD rows back into 4096 tile ids. Missing rows stay 0."""
+    """Read top-level BOARD rows into 4096 tile ids. Missing rows stay 0."""
     tiles = [0] * (LEVEL_W * LEVEL_H)
+    terminator = None
     for line in text.splitlines():
-        parts = line.strip().split(' ')
+        line = line.strip()
+        if terminator is not None:
+            if line == terminator:
+                terminator = None
+            continue
+        if line.startswith(('NPC ', 'SIGN ', 'BADDY ')):
+            terminator = line.split(' ', 1)[0] + 'END'
+            continue
+        parts = line.split(' ')
         if len(parts) < 6 or parts[0] != 'BOARD':
             continue
         y = int(parts[2])
