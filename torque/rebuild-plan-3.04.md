@@ -17,11 +17,13 @@ The graal-delphi 3.04 folder is the 2.22 rebuild with 3.04's wire changes. On th
 
 A folder that only changes the wire is labelled 0.0.1 and says so in its README. Nothing ships as 0.0.2 for era A or B until the checks below pass.
 
-## Decision for Squirrel: which language for the Torque layer
+## Language decision: C++
 
-graal-delphi's rule is "in the language they were written in". 3.x was C++ on Torque. Two honest options:
+The owner selected C++ for `common/torque/` on 2026-11-09, as recorded in [Client Repro #110](https://github.com/squirelworks/graal-client-repro/issues/110). The language-choice discussion below is the historical 2026-11-05 proposal, superseded by that decision. Licensing provenance and runtime acceptance remain separate.
 
-1. **Object Pascal in graal-delphi** (recommended): a shared `common/torque/` layer (script VM, sim objects, GUI, fonts, textures, input) written from public TGE 1.x behaviour and our own notes. It reuses the 2D game already written in Pascal for 2.22 (3.04 speaks 2.22's protocol), and era B's launchers are Delphi anyway. The README rule gets one line: era A's shell is a Pascal re-implementation of a C++ engine, judged by running the client's own files.
+graal-delphi's rule is "in the language they were written in". 3.x was C++ on Torque. The earlier proposal considered two options:
+
+1. **Object Pascal in graal-delphi** (the original recommendation): a shared `common/torque/` layer (script VM, sim objects, GUI, fonts, textures, input) written from public TGE 1.x behaviour and our own notes. It reuses the 2D game already written in Pascal for 2.22 (3.04 speaks 2.22's protocol), and era B's launchers are Delphi anyway. The README rule gets one line: era A's shell is a Pascal re-implementation of a C++ engine, judged by running the client's own files.
 2. **C++** in a separate tree, written to TGE 1.x's structure. Closest in language, but it cannot reuse the Pascal 2D game, so the Graal side is written twice.
 
 Either way the yardstick is the same: the original client's own script, GUI and font files run unmodified and the result matches the lab captures. Torque source may be read for behaviour only under its own licence (Torque3D 1.2+ and Torque2D are MIT; TGE 1.x is proprietary and is not read, see `README.md` § Licences), and no Graal decompile goes into the rebuild, as now.
@@ -31,7 +33,7 @@ Either way the yardstick is the same: the original client's own script, GUI and 
 Tick a stage when its test passes. The rebuild work is tracked in
 squirelworks/graal-client-repro#303, the research follow-ups here in #243.
 
-- [ ] Decision: the Torque layer's language (squirelworks/graal-delphi#110)
+- [x] Decision: C++ for the shared Torque layer (`common/torque/`), selected on 2026-11-09 in [Client Repro #110](https://github.com/squirelworks/graal-client-repro/issues/110). Licensing provenance and runtime parity remain separate.
 - [ ] Stage 0: reference captures of the real 3.04
 - [ ] Stage 1: script VM and sim objects
 - [ ] Stage 2: GUI canvas, controls, profiles, fonts, theme
