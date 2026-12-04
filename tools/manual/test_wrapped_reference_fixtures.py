@@ -46,8 +46,7 @@ class WrappedReferenceFixtures(unittest.TestCase):
                      '- First ``literal\n- Real §9.9``.',
                      '> First ``literal\nReal §9.9``.',
                      'First ``literal\n    Indented boundary\nReal §9.9``.',
-                     'First ``literal\n<div>\nReal §9.9``.',
-                     'First ``literal\n~~~\nReal §9.9``.'):
+                     'First ``literal\n<div>\nReal §9.9``.'):
             with self.subTest(body=body):
                 self.assertTrue(any('§9.9 does not resolve' in e for e in self.check(body)[0]))
 
@@ -70,6 +69,11 @@ class WrappedReferenceFixtures(unittest.TestCase):
         errors, cited = self.check('Example ``literal\n§9.9 only`` and [doc] (protocol/authored.md).', source=True)
         self.assertEqual(errors, [])
         self.assertEqual(cited, {'protocol/authored.md': {'1'}})
+
+
+    def test_unclosed_tilde_fence_keeps_reference_literal(self):
+        errors, _ = self.check('First ``literal\n~~~\nReal \u00a79.9``.')
+        self.assertEqual(errors, [])
 
 if __name__ == '__main__':
     unittest.main()

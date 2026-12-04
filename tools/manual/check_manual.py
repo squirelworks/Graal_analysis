@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
-from source_fragments import mask_inline_code, source_anchors
+from source_fragments import FENCE, mask_inline_code, source_anchors
 
 NOTE_SUFFIXES = {'.md', '.tsv', '.toml', '.txt'}
 SKIP_DIRS = {'.git', '__pycache__', '.pytest_cache', 'node_modules', '.venv', 'venv'}
@@ -159,7 +159,7 @@ def iter_body(mf: ManualFile):
     kind is one of: heading, blank, quote, table-head, table-sep, table-row,
     item, text.
     """
-    in_code = False
+    fence = ''
     in_comment = False
     prev_table = False
     for no, line in enumerate(mf.lines, 1):
@@ -168,11 +168,15 @@ def iter_body(mf: ManualFile):
             if '-->' in stripped:
                 in_comment = False
             continue
-        if stripped.startswith('```'):
-            in_code = not in_code
-            prev_table = False
+        marker = FENCE.match(line)
+        if fence:
+            if (marker and marker[1][0] == fence[0]
+                    and len(marker[1]) >= len(fence) and not marker[2].strip(' \t')):
+                fence = ''
             continue
-        if in_code:
+        if marker and not (marker[1][0] == '`' and '`' in marker[2]):
+            fence = marker[1]
+            prev_table = False
             continue
         if stripped.startswith('<!--'):
             if '-->' not in stripped:

@@ -455,3 +455,27 @@ def test_indented_code_headings_do_not_define_manual_references(tmp_path):
     [manual] = check_manual.load_manual(root, report)
     assert manual.number == '1'
     assert check_manual.collect_anchors([manual]) == ({'1', '1.1'}, set())
+
+
+def test_manual_fence_examples_cannot_define_section_anchors(tmp_path):
+    root = make_repo(tmp_path, {
+        'manual/01-x.md': REF + '# 1 Part\n\n'
+        '~~~~markdown\n## 9.1 Example\n~~~\n## 9.2 Still an example\n~~~~\n\n'
+        '````markdown\n## 9.3 Example\n```\n## 9.4 Still an example\n````\n\n'
+        '## 1.1 Real section\n',
+    })
+    report = check_manual.Report()
+    files = check_manual.load_manual(root, report)
+    sections, entries = check_manual.collect_anchors(files)
+    assert sections == {'1', '1.1'}
+    assert not entries
+
+
+def test_manual_fence_close_matches_canonical_space_tab_suffix(tmp_path):
+    root = make_repo(tmp_path, {
+        'manual/01-x.md': REF + '# 1 Part\n\n'
+        '~~~~markdown\n~~~~\u00a0\n## 9.1 Still fenced\n~~~~ \t\n'
+        '## 1.1 Real section\n',
+    })
+    files = check_manual.load_manual(root, check_manual.Report())
+    assert check_manual.collect_anchors(files) == ({'1', '1.1'}, set())
