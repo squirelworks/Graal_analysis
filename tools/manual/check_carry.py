@@ -31,6 +31,8 @@ import re
 import sys
 from pathlib import Path
 
+from build_manual import chapter_files, join_chapters
+
 CARRY_FLOOR = 0.3
 MIN_TERMS = 8
 
@@ -70,10 +72,13 @@ def note_terms(text: str) -> set[str]:
     return terms
 
 
+def manual_files(root: Path) -> list[Path]:
+    """Use the builder's inputs, allowing partial canonical trees for reports."""
+    return chapter_files(root / 'manual', require_complete=False)
+
+
 def manual_text(root: Path) -> str:
-    parts = [p.read_text(encoding='utf-8', errors='replace')
-             for p in sorted((root / 'manual').rglob('*.md'))]
-    return '\n'.join(parts).lower()
+    return join_chapters(manual_files(root)).lower()
 
 
 def load_rows(root: Path) -> list[dict[str, str]]:
